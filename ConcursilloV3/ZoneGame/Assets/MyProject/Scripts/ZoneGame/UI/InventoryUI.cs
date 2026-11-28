@@ -17,6 +17,8 @@ public class InventoryUI : MonoBehaviour
 
     private CraftingUI craftingUI;
 
+    public CraftingUI GetCraftingUI() => craftingUI;
+
     private GameObject itemTransferControlsGrid, boxesGrid;
 
     private const string boxPrefabPath = "Prefabs/Objects/InventoryBox";

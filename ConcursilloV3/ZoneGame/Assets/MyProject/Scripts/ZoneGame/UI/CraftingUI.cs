@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using static Owl;
 
 public class CraftingUI : MonoBehaviour
 {
@@ -10,10 +11,10 @@ public class CraftingUI : MonoBehaviour
 
     private Image childItemImg, coreItemImg;
     private TextMeshProUGUI itemTextCount;
-    private GameObject boxBtn, childrenObj;
+    private GameObject boxBtn, childrenObj, purificationButton;
     private Button boxItemBtn;
     
-    private Player player;
+    private Player player, otherPlayer;
 
     private const string itemsBasePath = "Prefabs/ItemsImg/";
 
@@ -25,15 +26,39 @@ public class CraftingUI : MonoBehaviour
         boxBtn = craftingUI.transform.Find("CoreItemBtn").gameObject;
         boxItemBtn = boxBtn.GetComponent<Button>();
         childrenObj = craftingUI.transform.Find("ChildItem").gameObject;
+        purificationButton = craftingUI.transform.Find("PurificationButton").gameObject;
         itemTextCount = childrenObj.transform.GetComponentInChildren<TextMeshProUGUI>();
         childItemImg = childrenObj.transform.Find("ItemImg").GetComponent<Image>();
         coreItemImg = craftingUI.transform.Find("CoreItem").Find("ItemIcon").GetComponent<Image>();
+
+        purificationButton.SetActive(false);
     }
 
     public void SetPlayer(Player player)
     {
         this.player = player;
         player.inventory.OnInventoryChanged += UpdateUI;
+
+        if (!player.IsServer)
+            return;
+
+        StartCoroutine(WaitForStartingGame());
+    }
+
+    private IEnumerator WaitForStartingGame()
+    {
+        yield return new WaitUntil(() => GameManager.Instance.IsGameStarted 
+            && MapManager.instance.GetOtherPlayer(player) != null);
+
+        if (MapManager.Instance.enemyType != EnemyType.Owl)
+            yield break;
+
+        otherPlayer = MapManager.instance.GetOtherPlayer(player);
+
+        player.inventory.OnInventoryChanged += UpdateOwlIcon;
+        otherPlayer.inventory.OnInventoryChanged += UpdateOwlIcon;
+
+        UpdateOwlIcon();
     }
 
     public void Init()
@@ -103,6 +128,37 @@ public class CraftingUI : MonoBehaviour
 
 
         itemTextCount.text = $"{itemAmount}/{maxItemAmount}";
+    }
+
+    private void UpdateOwlIcon()
+    {
+        player.GetPurificationsFragments();
+    }
+
+    public void UpdatePurificationButton(int totalFragments)
+    {
+        bool show = false;
+
+        if (MapManager.Instance.enemyType == EnemyType.Owl)
+        {
+            Owl owl = MapManager.Instance.owl;
+
+            bool isBuilder = player.Role.Value == PlayerRole.Builder;
+
+            bool curseActive =
+                owl.State.Value == OwlState.WaitingForPurification;
+
+            show = isBuilder &&
+                   curseActive &&
+                   totalFragments >= CraftingSystem.purificationFragmentsForPurificationAmulet;
+        }
+
+        purificationButton.SetActive(show);
+    }
+
+    public void OnPurificationButtonClicked()
+    {
+        MapManager.Instance.owl.CraftPurificationAmuletRpc();
     }
 
     public void OpenCraftingUI()

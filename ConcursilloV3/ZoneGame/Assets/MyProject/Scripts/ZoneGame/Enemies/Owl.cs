@@ -485,23 +485,51 @@ public class Owl : NetworkBehaviour
         UpdatePlayerCurrentZone();
     }
 
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void CraftPurificationAmuletRpc(RpcParams rpcParams = default)
+    {
+        if (!isCurseActive)
+            return;
+
+        ulong senderId = rpcParams.Receive.SenderClientId;
+
+        Player builder = player1.Role.Value == PlayerRole.Builder
+            ? player1
+            : player2;
+
+        if (senderId != builder.OwnerClientId)
+            return;
+
+        int totalFragments =
+            player1.inventory.GetAmount(ItemType.PurificationFragment) +
+            player2.inventory.GetAmount(ItemType.PurificationFragment);
+
+        if (totalFragments <
+            CraftingSystem.purificationFragmentsForPurificationAmulet)
+            return;
+
+        ClearCursedZonesRpc();
+    }
+
     [Rpc(SendTo.Everyone)]
     private void ClearCursedZonesRpc()
     {
+        Debug.Log($"Zones have been purificated");
+
         cursedZones.Clear();
 
         foreach (var zone in map)
             zone.blockedDirections.Clear();
 
-        if (IsServer)
-        {
-            isCurseActive = false;
-            State.Value = OwlState.Resting;
-            ResetCurseTimer();
-        }
-
         UpdatePlayerCurrentZone();
         RemoveFragments();
+
+        if (!IsServer)
+            return;
+
+        isCurseActive = false;
+        State.Value = OwlState.Resting;
+        ResetCurseTimer();
     }
 
     private void UpdatePlayerCurrentZone()

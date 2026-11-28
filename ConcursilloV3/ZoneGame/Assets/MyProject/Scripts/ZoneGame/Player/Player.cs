@@ -42,6 +42,8 @@ public class Player : NetworkBehaviour
 
     private bool gameplayInitialized, gameplayInitializing;
 
+    public InventoryUI GetInventoryUI() => inventoryUI;
+
     public HashSet<Vector2Int> discoveredZones = new();
 
     private readonly HashSet<Vector2Int> discoveredZonesStats = new();
@@ -232,6 +234,30 @@ public class Player : NetworkBehaviour
             return;
 
         Stats.SaveStats(StatsType.DiscoveredZones, 1);
+    }
+
+    public void GetPurificationsFragments()
+    {
+        if (!IsServer)
+            return;
+
+        Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
+
+        int totalFragments =
+            inventory.GetAmount(ItemType.PurificationFragment) +
+            otherPlayer.inventory.GetAmount(ItemType.PurificationFragment);
+
+        Player builder = Role.Value == PlayerRole.Builder
+            ? this
+            : otherPlayer;
+
+        builder.SendFragmentsToClientRpc(totalFragments);
+    }
+
+    [Rpc(SendTo.Owner)]
+    private void SendFragmentsToClientRpc(int totalFragments)
+    {
+        inventoryUI.GetCraftingUI().UpdatePurificationButton(totalFragments);
     }
 
     public bool AddBuff(ItemType buff)
