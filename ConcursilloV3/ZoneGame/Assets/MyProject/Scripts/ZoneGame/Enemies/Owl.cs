@@ -412,7 +412,9 @@ public class Owl : NetworkBehaviour
 
                 ZoneData zone = map[pos.y, pos.x];
 
-                if (zone.type == ZoneType.Swamp)
+                if (zone.type is ZoneType.Swamp 
+                    or ZoneType.Ruins
+                    or ZoneType.WolfDen)
                     continue;
 
                 if (!zone.chestInventory.HasSpaceFor(ItemType.PurificationFragment))

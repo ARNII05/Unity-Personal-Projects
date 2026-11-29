@@ -194,6 +194,28 @@ public class MapManager : MonoBehaviour
         return null;
     }
 
+    public void MakeRandomMap()
+    {
+        MapSeed = useFixedSeed
+            ? fixedSeed
+            : Random.Range(0, int.MaxValue);
+
+        Random.State previousState = Random.state;
+
+        Random.InitState(MapSeed);
+
+        Debug.Log($"Map Seed: {MapSeed}");
+
+        try
+        {
+            GenerateMap();
+        }
+        finally
+        {
+            Random.state = previousState;
+        }
+    }
+
     public void GenerateMap()
     {
         const int maxAttempts = 100;
@@ -279,28 +301,6 @@ public class MapManager : MonoBehaviour
             default:
                 Debug.Log("Main enemy is None");
                 break;
-        }
-    }
-
-    public void MakeRandomMap()
-    {
-        MapSeed = useFixedSeed
-            ? fixedSeed
-            : Random.Range(0, int.MaxValue);
-
-        Random.State previousState = Random.state;
-
-        Random.InitState(MapSeed);
-
-        Debug.Log($"Map Seed: {MapSeed}");
-
-        try
-        {
-            GenerateMap();
-        }
-        finally
-        {
-            Random.state = previousState;
         }
     }
 
@@ -902,7 +902,6 @@ public class MapManager : MonoBehaviour
                 ZoneType.HorizontalRiver or
                 ZoneType.WolfDen or
                 ZoneType.Camp or
-                ZoneType.Tavern or
                 ZoneType.Ruins or
                 ZoneType.RabbitDen))
             {

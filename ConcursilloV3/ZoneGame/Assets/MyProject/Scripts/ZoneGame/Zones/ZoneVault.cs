@@ -16,7 +16,6 @@ public static class ZoneVault
             ZoneType.Camp => new Camp(),
             ZoneType.VerticalRiver => new VerticalRiver(),
             ZoneType.HorizontalRiver => new HorizontalRiver(),
-            ZoneType.Tavern => new Tavern(),
             ZoneType.FlowerField => new FlowerField(),
             ZoneType.Ruins => new Ruins(),
             ZoneType.RabbitDen => new RabbitDen(),
@@ -37,7 +36,6 @@ public static class ZoneVault
             ZoneType.Camp => "Zona segura",
             ZoneType.VerticalRiver => "Obstáculo",
             ZoneType.HorizontalRiver => "Obstáculo",
-            ZoneType.Tavern => "Zona neutra",
             ZoneType.FlowerField => "Recursos",
             ZoneType.Ruins => "Exploración",
             ZoneType.RabbitDen => "Ayuda",
@@ -70,9 +68,6 @@ public static class ZoneVault
 
             ZoneType.VerticalRiver or ZoneType.HorizontalRiver =>
                 "Un río bloquea el camino. Necesitarás un tronco para construir un puente y cruzarlo.",
-
-            ZoneType.Tavern =>
-                "Una zona sin efectos especiales.",
 
             ZoneType.FlowerField =>
                 "Un campo con mayor probabilidad de encontrar flores.",

@@ -62,9 +62,6 @@ public class RadarUI : MonoBehaviour
             return;
         }
 
-        playerWithRadar.inventory.OnInventoryChanged += UpdateRadar;
-        otherPlayer.inventory.OnInventoryChanged += UpdateRadar;
-
         owl.State.OnValueChanged += OnOwlStateChanged;
     }
 
@@ -161,11 +158,13 @@ public class RadarUI : MonoBehaviour
         UpdateWolfDistanceText();
         UpdateWolfStatusText();
     }
-    
+
     private void UpdateOwlInfo()
     {
         UpdateOwlStatus();
         UpdateOwlExtraInfo();
+
+        playerWithRadar.GetPurificationsFragmentsRpc();
     }
 
     private void UpdateOwlStatus()
@@ -187,8 +186,6 @@ public class RadarUI : MonoBehaviour
 
     private void UpdateOwlExtraInfo()
     {
-        playerWithRadar.GetPurificationsFragmentsRpc();
-
         bool isCurseActive = owl.State.Value == OwlState.WaitingForPurification;
 
         infoText.text = !isCurseActive
@@ -199,6 +196,7 @@ public class RadarUI : MonoBehaviour
     public void SetTotalFragments(int totalFragments)
     {
         this.totalFragments = totalFragments;
+        UpdateOwlExtraInfo();
     }
 
     private void UpdateWolfDistanceText()

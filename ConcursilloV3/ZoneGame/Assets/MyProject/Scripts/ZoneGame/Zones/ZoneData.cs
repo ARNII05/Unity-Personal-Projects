@@ -149,13 +149,6 @@ public class RabbitDen : ZoneData
     }
 }
 
-public class Tavern : ZoneData
-{
-    public Tavern() : base(ZoneType.Tavern, "Taberna")
-    {
-    }
-}
-
 public class FlowerField : ZoneData
 {
     public FlowerField() : base(ZoneType.FlowerField, "Campo florido")
@@ -371,7 +364,6 @@ public enum ZoneType
     MomHouse,
     Forest,
     RabbitDen,
-    Tavern,
     FlowerField,
     Ruins,
     Swamp,

@@ -248,11 +248,7 @@ public class Player : NetworkBehaviour
             inventory.GetAmount(ItemType.PurificationFragment) +
             otherPlayer.inventory.GetAmount(ItemType.PurificationFragment);
 
-        Player builder = Role.Value == PlayerRole.Builder
-            ? this
-            : otherPlayer;
-
-        builder.SendFragmentsToClientRpc(totalFragments);
+        SendFragmentsToClientRpc(totalFragments);
         otherPlayer.SendFragmentsToClientRpc(totalFragments);
     }
 
@@ -485,6 +481,9 @@ public class Player : NetworkBehaviour
         ReproduceSFXSoundClientRpc(SFXType.ItemPickup);
 
         SendItemsToChestClientRpc(item, amount, pos);
+
+        if (item == ItemType.PurificationFragment)
+            GetPurificationsFragmentsRpc();
     }
 
     [Rpc(SendTo.Everyone)]
@@ -528,6 +527,9 @@ public class Player : NetworkBehaviour
         stats.SaveStats(StatsType.ItemsPicked, amount);
 
         SendItemsToPlayerClientRpc(item, amount, pos);
+
+        if (item == ItemType.PurificationFragment)
+            GetPurificationsFragmentsRpc();
     }
 
     [Rpc(SendTo.Everyone)]
