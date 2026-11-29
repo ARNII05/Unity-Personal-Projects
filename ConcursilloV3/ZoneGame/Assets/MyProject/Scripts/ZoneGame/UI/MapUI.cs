@@ -14,7 +14,9 @@ public class MapUI : MonoBehaviour
     
     private GameObject mapZones, grid;
     private TextMeshProUGUI p1Coordinates, p2Coordinates, p1Name, p2Name,
-        grandmaHouseCoordinates, wolfDenCoordinates, momHouseCoordinates;
+        grandmaHouseCoordinates, enemyCoordinates, enemyName, momHouseCoordinates;
+
+    private Image enemyImg;
 
     private Player mapPlayer;
     private Player otherPlayer;
@@ -52,8 +54,11 @@ public class MapUI : MonoBehaviour
         p2Name = mapUI.transform.Find("P2Info").Find("PlayerName").GetComponent<TextMeshProUGUI>();
 
         grandmaHouseCoordinates = grid.transform.Find("GrandmaZell").Find("Coordinates").GetComponent<TextMeshProUGUI>();
-        wolfDenCoordinates = grid.transform.Find("WolfZell").Find("Coordinates").GetComponent<TextMeshProUGUI>();
+        enemyCoordinates = grid.transform.Find("EnemyZell").Find("Coordinates").GetComponent<TextMeshProUGUI>();
         momHouseCoordinates = grid.transform.Find("MomZell").Find("Coordinates").GetComponent<TextMeshProUGUI>();
+        enemyName = grid.transform.Find("EnemyZell").Find("Name").GetComponent<TextMeshProUGUI>();
+
+        enemyImg = grid.transform.Find("EnemyZell").Find("Icon").GetComponent<Image>();
 
         mapUI.SetActive(false);
     }
@@ -68,11 +73,30 @@ public class MapUI : MonoBehaviour
 
         StartCoroutine(WaitForMapReady());
         StartCoroutine(WaitForPlayerRols());
+        StartCoroutine(WaitForEnemyType());
+    }
+
+    private IEnumerator WaitForEnemyType()
+    {
+        yield return new WaitUntil(() => MapManager.Instance.enemyType != EnemyType.None);
+
+        EnemyType enemyType = MapManager.instance.enemyType;
+
+        enemyName.text = enemyType == EnemyType.Wolf ? "Lobo" : "Fragmento cercano";
+        enemyImg.sprite = enemyType == EnemyType.Wolf
+            ? Resources.Load<Sprite>("Prefabs/ZoneIcons/WolfDen")
+            : Resources.Load<Sprite>("Prefabs/ItemsImg/PurificationFragment");
     }
 
     private IEnumerator WaitForMapReady()
     {
-        yield return new WaitUntil(() => MapManager.Instance.IsMapReady);
+        yield return new WaitUntil(() =>
+            MapManager.instance != null &&
+            MapManager.Instance.IsMapReady);
+
+        MapManager.instance.owl.OnCurseStateChanged += UpdateMap;
+
+        map = MapManager.Instance.map;
 
         UpdateMap();
     }
@@ -140,11 +164,6 @@ public class MapUI : MonoBehaviour
         Vector2Int oldPos,
         Vector2Int newPos)
     {
-        if (mapPlayer == null ||
-            MapManager.Instance == null ||
-            !MapManager.Instance.IsMapReady)
-            return;
-
         UpdateMap();
     }
 
@@ -159,7 +178,11 @@ public class MapUI : MonoBehaviour
 
     public void UpdateMap()
     {
-        map = MapManager.Instance.map;
+        if (mapPlayer == null ||
+            MapManager.Instance == null ||
+            !MapManager.Instance.IsMapReady ||
+            MapManager.instance.enemyType == EnemyType.None)
+            return;
 
         UpdateCoordinates();
 
@@ -174,13 +197,47 @@ public class MapUI : MonoBehaviour
         Vector2Int wolfDenPos = MapManager.Instance.wolfDenPos;
 
         Vector2Int startPos = MapManager.Instance.startPos;
+        EnemyType enemyType = MapManager.instance.enemyType;
 
         p1Coordinates.text = $"Y: {playerPos.y + 1} X: {playerPos.x + 1}";
         p2Coordinates.text = $"Y: {otherPlayerPos.y + 1} X: {otherPlayerPos.x + 1}";
 
         grandmaHouseCoordinates.text = $"Y: {grandmaHousePos.y + 1} X: {grandmaHousePos.x + 1}";
-        wolfDenCoordinates.text = $"Y: {wolfDenPos.y + 1} X: {wolfDenPos.x + 1}";
+        enemyCoordinates.text = enemyType == EnemyType.Wolf
+            ? $"Y: {wolfDenPos.y + 1} X: {wolfDenPos.x + 1}"
+            : GetNearestFragment();
         momHouseCoordinates.text = $"Y: {startPos.y + 1} X: {startPos.x + 1}";
+    }
+
+    private string GetNearestFragment()
+    {
+        Vector2Int pos = mapPlayer.NetworkMapPos.Value;
+        Vector2Int nearestDistance = new(-1, -1);
+        
+        int minDistance = int.MaxValue;
+
+        for (int y = 0; y < map.GetLength(0); y++)
+        {
+            for (int x = 0; x < map.GetLength(1); x++)
+            {
+                ZoneData zone = map[y, x];
+
+                if (zone.chestInventory.GetAmount(ItemType.PurificationFragment) <= 0)
+                    continue;
+
+                int distance = Mathf.Abs(pos.y - y) + Mathf.Abs(pos.x - x);
+
+                if (distance < minDistance)
+                {
+                    minDistance = distance;
+                    nearestDistance = new(x, y);
+                }
+            }
+        }
+
+        return nearestDistance == new Vector2Int(-1, -1)
+            ? "Sin fragmentos"
+            : $"Y: {nearestDistance.y + 1} X: {nearestDistance.x + 1}";
     }
 
     private void UpdateZoneIcons()

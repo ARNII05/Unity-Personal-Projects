@@ -7682,7 +7682,7 @@ GameObject:
   m_Component:
   - component: {fileID: 336784577}
   m_Layer: 5
-  m_Name: WolfZell
+  m_Name: EnemyZell
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7705,10 +7705,10 @@ RectTransform:
   - {fileID: 203110684}
   m_Father: {fileID: 654692900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 733.5, y: -136.314}
-  m_SizeDelta: {x: 200, y: 250}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &342102893
 GameObject:
@@ -8783,7 +8783,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &406935162
 RectTransform:
   m_ObjectHideFlags: 0
@@ -11281,7 +11281,7 @@ GameObject:
   - component: {fileID: 514144065}
   - component: {fileID: 514144064}
   m_Layer: 5
-  m_Name: DistanceText
+  m_Name: InfoText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -15868,10 +15868,10 @@ RectTransform:
   - {fileID: 1988052500}
   m_Father: {fileID: 654692900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 433.5, y: -136.314}
-  m_SizeDelta: {x: 200, y: 250}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &731615584
 GameObject:
@@ -19165,10 +19165,10 @@ RectTransform:
   - {fileID: 167894890}
   m_Father: {fileID: 654692900}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 133.5, y: -136.314}
-  m_SizeDelta: {x: 200, y: 250}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &902048530
 GameObject:
@@ -20921,7 +20921,7 @@ GameObject:
   - component: {fileID: 1011642547}
   - component: {fileID: 1011642546}
   m_Layer: 5
-  m_Name: ZoneIcon
+  m_Name: Icon
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -27275,7 +27275,7 @@ GameObject:
   - component: {fileID: 1347215881}
   - component: {fileID: 1347215880}
   m_Layer: 5
-  m_Name: ZoneName
+  m_Name: Name
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -41409,7 +41409,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!114 &2073411863
 MonoBehaviour:
   m_ObjectHideFlags: 0

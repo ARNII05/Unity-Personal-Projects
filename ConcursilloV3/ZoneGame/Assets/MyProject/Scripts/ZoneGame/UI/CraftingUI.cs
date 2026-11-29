@@ -132,7 +132,7 @@ public class CraftingUI : MonoBehaviour
 
     private void UpdateOwlIcon()
     {
-        player.GetPurificationsFragments();
+        player.GetPurificationsFragmentsRpc();
     }
 
     public void UpdatePurificationButton(int totalFragments)

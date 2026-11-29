@@ -236,7 +236,8 @@ public class Player : NetworkBehaviour
         Stats.SaveStats(StatsType.DiscoveredZones, 1);
     }
 
-    public void GetPurificationsFragments()
+    [Rpc(SendTo.Server)]
+    public void GetPurificationsFragmentsRpc()
     {
         if (!IsServer)
             return;
@@ -252,12 +253,17 @@ public class Player : NetworkBehaviour
             : otherPlayer;
 
         builder.SendFragmentsToClientRpc(totalFragments);
+        otherPlayer.SendFragmentsToClientRpc(totalFragments);
     }
 
     [Rpc(SendTo.Owner)]
     private void SendFragmentsToClientRpc(int totalFragments)
     {
-        inventoryUI.GetCraftingUI().UpdatePurificationButton(totalFragments);
+        if (inventory.GetAmount(ItemType.Radar) > 0)
+            RadarUI.Instance.SetTotalFragments(totalFragments);
+
+        if (Role.Value == PlayerRole.Builder)
+            inventoryUI.GetCraftingUI().UpdatePurificationButton(totalFragments);
     }
 
     public bool AddBuff(ItemType buff)
@@ -491,6 +497,9 @@ public class Player : NetworkBehaviour
             zone.chestInventory.Add(item, amount);
         }
 
+        if (item == ItemType.PurificationFragment && MapManager.instance != null)
+            MapUI.Instance.UpdateMap();
+
         Player localPlayer = MapManager.Instance.GetLocalPlayer();
 
         if (localPlayer != null && localPlayer.NetworkMapPos.Value == pos)
@@ -529,6 +538,9 @@ public class Player : NetworkBehaviour
             ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
             zone.chestInventory.Remove(item, amount);
         }
+
+        if (item == ItemType.PurificationFragment && MapManager.instance != null)
+            MapUI.Instance.UpdateMap();
 
         Player localPlayer = MapManager.Instance.GetLocalPlayer();
 

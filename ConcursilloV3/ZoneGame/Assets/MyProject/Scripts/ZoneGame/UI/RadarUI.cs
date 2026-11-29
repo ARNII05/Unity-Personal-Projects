@@ -12,11 +12,15 @@ public class RadarUI : MonoBehaviour
     
     private AudioSource radarAudioSource;
     private VideoPlayer videoPlayer;
-    private TextMeshProUGUI distanceText, wolfStatusText;
+    private TextMeshProUGUI infoText, enemyStatusText;
 
-    private Player playerWithRadar;
+    private Player playerWithRadar, otherPlayer;
 
     private Wolf wolf;
+
+    private Owl owl;
+
+    private int totalFragments = 0;
 
     private void Awake()
     {
@@ -32,24 +36,36 @@ public class RadarUI : MonoBehaviour
     void Start()
     {
         wolf = GameObject.Find("WolfManager").GetComponent<Wolf>();
+        owl = GameObject.Find("OwlManager").GetComponent<Owl>();
 
         radarUI = transform.Find("RadarUI").gameObject;
         radarUI.SetActive(false);
         radarAudioSource = radarUI.transform.Find("AudioSource").GetComponent<AudioSource>();
         videoPlayer = radarUI.transform.Find("ScreenMask").GetComponent<VideoPlayer>();
-        distanceText = videoPlayer.transform.Find("DistanceText").GetComponent<TextMeshProUGUI>();
-        wolfStatusText = videoPlayer.transform.Find("StatusText").GetComponent<TextMeshProUGUI>();
+        infoText = videoPlayer.transform.Find("InfoText").GetComponent<TextMeshProUGUI>();
+        enemyStatusText = videoPlayer.transform.Find("StatusText").GetComponent<TextMeshProUGUI>();
         videoPlayer.Prepare();
     }
 
     public void Init(Player player)
     {
         playerWithRadar = player;
+        otherPlayer = MapManager.instance.GetOtherPlayer(player);
         UpdateRadar();
 
         playerWithRadar.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
-        wolf.NetworkPosition.OnValueChanged += OnPlayerAndWolfPosChanged;
-        wolf.wolfState.OnValueChanged += OnWolfStateChanged;
+
+        if (MapManager.instance.enemyType == EnemyType.Wolf)
+        {
+            wolf.NetworkPosition.OnValueChanged += OnPlayerAndWolfPosChanged;
+            wolf.wolfState.OnValueChanged += OnWolfStateChanged;
+            return;
+        }
+
+        playerWithRadar.inventory.OnInventoryChanged += UpdateRadar;
+        otherPlayer.inventory.OnInventoryChanged += UpdateRadar;
+
+        owl.State.OnValueChanged += OnOwlStateChanged;
     }
 
     private void OnPlayerAndWolfPosChanged(Vector2Int oldPos, Vector2Int newPos)
@@ -58,6 +74,11 @@ public class RadarUI : MonoBehaviour
     }
 
     private void OnWolfStateChanged(WolfState oldState, WolfState newState)
+    {
+        UpdateRadar();
+    }
+
+    private void OnOwlStateChanged(OwlState oldState, OwlState newState)
     {
         UpdateRadar();
     }
@@ -119,23 +140,80 @@ public class RadarUI : MonoBehaviour
 
     private void UpdateRadar()
     {
-        UpdateDistanceText();
-        UpdateStatusText();
+        switch (MapManager.instance.enemyType)
+        {
+            case EnemyType.Wolf:
+                UpdateWolfInfo();
+                break;
+            
+            case EnemyType.Owl:
+                UpdateOwlInfo();
+                break;
+
+            default:
+                Debug.LogWarning("Main enemy is None");
+                break;
+        }
     }
 
-    private void UpdateDistanceText()
+    private void UpdateWolfInfo()
+    {
+        UpdateWolfDistanceText();
+        UpdateWolfStatusText();
+    }
+    
+    private void UpdateOwlInfo()
+    {
+        UpdateOwlStatus();
+        UpdateOwlExtraInfo();
+    }
+
+    private void UpdateOwlStatus()
+    {
+        enemyStatusText.color = Color.white;
+
+        switch (owl.State.Value)
+        {
+            case OwlState.Resting:
+                enemyStatusText.text = "Descansando";
+                break;
+
+            case OwlState.WaitingForPurification:
+                enemyStatusText.text = "Esperando la purificación";
+                enemyStatusText.color = Color.purple;
+                break;
+        }
+    }
+
+    private void UpdateOwlExtraInfo()
+    {
+        playerWithRadar.GetPurificationsFragmentsRpc();
+
+        bool isCurseActive = owl.State.Value == OwlState.WaitingForPurification;
+
+        infoText.text = !isCurseActive
+            ? "Sin maldición"
+            : $"{totalFragments} / {CraftingSystem.purificationFragmentsForPurificationAmulet}";
+    }
+
+    public void SetTotalFragments(int totalFragments)
+    {
+        this.totalFragments = totalFragments;
+    }
+
+    private void UpdateWolfDistanceText()
     {
         int distance = Mathf.Abs(playerWithRadar.NetworkMapPos.Value.y - wolf.NetworkPosition.Value.y)
             + Mathf.Abs(playerWithRadar.NetworkMapPos.Value.x - wolf.NetworkPosition.Value.x);
 
-        distanceText.text = distance switch
+        infoText.text = distance switch
         {
             <= 1 => "Al acecho",
             <= 3 => "Cerca",
             <= 5 => "Lobo detectado",
             _ => "Sin rastro"
         };
-        distanceText.color = distance switch
+        infoText.color = distance switch
         {
             <= 1 => Color.red,
             <= 3 => Color.orange,
@@ -158,24 +236,24 @@ public class RadarUI : MonoBehaviour
         };
     }
 
-    private void UpdateStatusText()
+    private void UpdateWolfStatusText()
     {
-        wolfStatusText.color = Color.white;
+        enemyStatusText.color = Color.white;
         
         switch (wolf.wolfState.Value)
         {
             case WolfState.MovingRandom:
-                wolfStatusText.text = "Merodeando";
+                enemyStatusText.text = "Merodeando";
                 break;
 
             case WolfState.MovingToPlayer:
-                wolfStatusText.text = "Persiguiendo a un jugador";
-                wolfStatusText.color = Color.red;
+                enemyStatusText.text = "Persiguiendo a un jugador";
+                enemyStatusText.color = Color.red;
                 break;
 
             case WolfState.MovingToDen:
-                wolfStatusText.text = "Regresando a la cueva";
-                wolfStatusText.color = new Color32(229, 173, 69, 255);
+                enemyStatusText.text = "Regresando a la cueva";
+                enemyStatusText.color = new Color32(229, 173, 69, 255);
                 break;
         }
     }

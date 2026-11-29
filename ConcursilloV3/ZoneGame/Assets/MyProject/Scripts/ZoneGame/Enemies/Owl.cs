@@ -1,9 +1,11 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UIElements;
+using Random = UnityEngine.Random;
 
 public class Owl : NetworkBehaviour
 {
@@ -25,6 +27,8 @@ public class Owl : NetworkBehaviour
     private const int zonesPerCurse = 4;
 
     private bool isCurseActive = false, isPreparingCurse;
+
+    public event Action OnCurseStateChanged;
 
     public NetworkVariable<OwlState> State = new(
         OwlState.Resting,
@@ -50,7 +54,8 @@ public class Owl : NetworkBehaviour
     
     private void ResetCurseTimer()
     {
-        time = Random.Range(minCurseInterval, maxCurseInterval);
+        //time = Random.Range(minCurseInterval, maxCurseInterval);
+        time = 5f;
     }
 
     private void Update()
@@ -93,6 +98,12 @@ public class Owl : NetworkBehaviour
             if (generatedZones.Count != zonesPerCurse)
                 continue;
 
+            HashSet<Vector2Int> cursed = new(generatedZones);
+
+            if (!HasAvailableExit(player1.NetworkMapPos.Value, cursed) ||
+                !HasAvailableExit(player2.NetworkMapPos.Value, cursed))
+                continue;
+
             if (!DistributePurificationFragments(generatedZones))
             {
                 RemoveFragments();
@@ -115,6 +126,31 @@ public class Owl : NetworkBehaviour
         }
 
         isPreparingCurse = false;
+    }
+
+    private bool HasAvailableExit(Vector2Int playerPos, HashSet<Vector2Int> cursed)
+    {
+        Vector2Int[] directions =
+        {
+            Vector2Int.up,
+            Vector2Int.down,
+            Vector2Int.left,
+            Vector2Int.right
+        };
+
+        foreach (Vector2Int dir in directions)
+        {
+            Vector2Int next = playerPos + dir;
+
+            if (next.x < 0 || next.x >= mapWidth ||
+                next.y < 0 || next.y >= mapHeight)
+                continue;
+
+            if (cursed.Contains(playerPos) == cursed.Contains(next))
+                return true;
+        }
+
+        return false;
     }
 
     private Vector2Int GetCurseStartPosition()
@@ -482,6 +518,8 @@ public class Owl : NetworkBehaviour
             }
         }
 
+        OnCurseStateChanged?.Invoke();
+
         UpdatePlayerCurrentZone();
     }
 
@@ -523,6 +561,8 @@ public class Owl : NetworkBehaviour
 
         UpdatePlayerCurrentZone();
         RemoveFragments();
+
+        OnCurseStateChanged?.Invoke();
 
         if (!IsServer)
             return;
@@ -566,10 +606,10 @@ public class Owl : NetworkBehaviour
             _ => Direction.None
         };
     }
+}
 
-    public enum OwlState
-    {
-        Resting,
-        WaitingForPurification,
-    }
+public enum OwlState
+{
+    Resting,
+    WaitingForPurification,
 }
