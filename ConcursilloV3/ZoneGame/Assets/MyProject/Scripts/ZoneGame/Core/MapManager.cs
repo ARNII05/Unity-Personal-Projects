@@ -274,14 +274,18 @@ public class MapManager : MonoBehaviour
 
     public void SetMainEnemy()
     {
-        int index = 1;
+        if (enemyType == EnemyType.None)
+        {
+            int index = Random.Range(0, 2);
 
-        enemyType = index == 0 ? EnemyType.Wolf : EnemyType.Owl;
+            enemyType = index == 0 ? EnemyType.Wolf : EnemyType.Owl;
+        }
 
-        if (enemyType is EnemyType.Owl)
+        if (enemyType == EnemyType.Owl)
             return;
 
-        PutWolfDenPos(startPos, grandmaPos);
+        if (enemyType == EnemyType.Wolf)
+            PutWolfDenPos(startPos, grandmaPos);
     }
 
     public void InitMainEnemy()

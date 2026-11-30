@@ -199,6 +199,13 @@ public class PlayerInputHandler : MonoBehaviour
             return true;
         }
 
+        if (player.NearbyObjects.cursedArea != null)
+        {
+            player.InteractWithCursedRocks(
+                player.NearbyObjects.cursedArea.GetComponentInParent<Protector>().directionType);
+            return true;
+        }
+
         return false;
     }
 }

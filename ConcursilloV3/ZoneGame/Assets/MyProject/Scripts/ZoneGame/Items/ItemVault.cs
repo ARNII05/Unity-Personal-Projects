@@ -40,6 +40,7 @@ public static class ItemVault
             ItemType.Log => "Tronco",
             ItemType.PurificationFragment => "Fragmento de Purificación",
             ItemType.PurificationAmulet => "Amuleto de Purificación",
+            ItemType.RunicKey => "Llave rúnica",
             ItemType.Radar => "Radar",
             ItemType.Map => "Mapa",
             ItemType.AncientRelic => "Reliquia Antigua",
@@ -61,6 +62,7 @@ public static class ItemVault
             ItemType.Bouquet => "Un ramo de flores para entregárselo a la abuela.",
             ItemType.PurificationFragment => "Un fragmento extraño para poder fabricar el Amuleto de Purificación",
             ItemType.PurificationAmulet => "Un amuleto para poder purificar la maldición del búho",
+            ItemType.RunicKey => "Una antigua llave mágica capaz de romper una barrera de rocas malditas. Se consume al utilizarla.",
             ItemType.Log => "Permite cruzar los ríos.",
             ItemType.Radar => "Detecta el lobo.",
             ItemType.Map => "Muestra las zonas adyacentes a tu posición.",
@@ -85,6 +87,7 @@ public static class ItemVault
             ItemType.Log => "Recurso de fabricación",
             ItemType.PurificationFragment => "Recurso de fabricación",
             ItemType.PurificationAmulet => "Objeto de purificación",
+            ItemType.RunicKey => "Objeto de purificación",
             ItemType.Radar => "Objeto de ayuda",
             ItemType.Map => "Objeto de ayuda",
             ItemType.AncientRelic => "Objeto de misión",
@@ -152,7 +155,7 @@ public static class ItemVault
     {
         return itemType != ItemType.Map && itemType != ItemType.Radar
             && itemType != ItemType.None && itemType != ItemType.AncientRelic 
-            && itemType != ItemType.PurificationFragment;
+            && itemType != ItemType.PurificationFragment && itemType != ItemType.RunicKey;
     }
 
     public static bool IsBuff(ItemType itemType)
@@ -195,7 +198,8 @@ public enum ItemType
     AgilityPotion,
     LuckPotion,
     PurificationFragment,
-    PurificationAmulet
+    PurificationAmulet,
+    RunicKey
 }
 
 public enum BuffApplierType

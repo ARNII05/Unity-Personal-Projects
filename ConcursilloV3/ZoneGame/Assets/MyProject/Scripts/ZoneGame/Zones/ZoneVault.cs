@@ -63,8 +63,7 @@ public static class ZoneVault
             ZoneType.Village =>
                 "Compra y vende recursos utilizando monedas.",
 
-            ZoneType.Camp =>
-                "Un lugar seguro donde el lobo no puede entrar.",
+            ZoneType.Camp => GetCampDesc(),
 
             ZoneType.VerticalRiver or ZoneType.HorizontalRiver =>
                 "Un río bloquea el camino. Necesitarás un tronco para construir un puente y cruzarlo.",
@@ -82,6 +81,16 @@ public static class ZoneVault
                 "La guarida del lobo, donde almacena los objetos robados a los jugadores.",
 
             _ => "No hay información disponible sobre esta zona."
+        };
+    }
+
+    private static string GetCampDesc()
+    {
+        return MapManager.instance.enemyType switch
+        {
+            EnemyType.Wolf => "Un lugar seguro donde el lobo no puede entrar.",
+            EnemyType.Owl => "Un lugar seguro que el búho no puede maldecir.",
+            _ => "Una zona sin valor alguno."
         };
     }
 }

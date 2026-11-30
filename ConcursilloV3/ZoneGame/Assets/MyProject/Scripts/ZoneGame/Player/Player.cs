@@ -174,6 +174,11 @@ public class Player : NetworkBehaviour
         RiverInteractionServerRpc(NetworkMapPos.Value);
     }
 
+    public void InteractWithCursedRocks(Direction dir)
+    {
+        MapManager.Instance.owl.BreakCursedRocksRpc(dir);
+    }
+
     public void SetState(PlayerState newState)
     {
         if (!IsOwner)
@@ -921,8 +926,17 @@ public class Player : NetworkBehaviour
             inventory.Add(ItemType.Map, 1);
             MapUI.Instance.Init(this);
         }
-        
-        inventory.Add(ItemType.Meat, 1);
+
+        switch (MapManager.Instance.enemyType)
+        {
+            case EnemyType.Wolf:
+                inventory.Add(ItemType.Meat, 1);
+                break;
+
+            case EnemyType.Owl:
+                inventory.Add(ItemType.RunicKey, 1);
+                break;
+        }
     }
 
     [Rpc(SendTo.Owner)]

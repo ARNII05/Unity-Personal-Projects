@@ -331,11 +331,6 @@ public class Owl : NetworkBehaviour
         for (int i = 0; i < positions.Count; i++)
         {
             Vector2Int pos = positions[i];
-
-            Debug.Log(
-                $"Added {amounts[i]} purification fragments in " +
-                $"{map[pos.y, pos.x]} (Y: {pos.y + 1}, X: {pos.x + 1})"
-            );
         }
 
         player2.SyncChestItemsRpc(
@@ -525,8 +520,6 @@ public class Owl : NetworkBehaviour
                 actualZone.blockedDirections.Add(dir);
 
                 nextZone.blockedDirections.Add(GetOppositeDirection(dir));
-
-                Debug.Log($"Blocked: (Y: {pos.y + 1}, X: {pos.x + 1}) {dir} <-> (Y: {next.y + 1}, X: {next.x + 1}) {GetOppositeDirection(dir)}");
             }
         }
 
@@ -586,6 +579,63 @@ public class Owl : NetworkBehaviour
         isCurseActive = false;
         State.Value = OwlState.Resting;
         ResetCurseTimer();
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+    public void BreakCursedRocksRpc(Direction direction, RpcParams rpcParams = default)
+    {
+        ulong senderId = rpcParams.Receive.SenderClientId;
+
+        Player player = MapManager.Instance.GetPlayerById(senderId);
+
+        if (player == null || player.State.Value != PlayerState.Normal)
+            return;
+
+        if (direction == Direction.None)
+            return;
+
+        Vector2Int pos = player.NetworkMapPos.Value;
+
+        if (pos.x < 0 || pos.x >= mapWidth ||
+            pos.y < 0 || pos.y >= mapHeight)
+            return;
+
+        Vector2Int nextPos = pos + GetDirectionOffset(direction);
+
+        if (nextPos.x < 0 || nextPos.x >= mapWidth ||
+            nextPos.y < 0 || nextPos.y >= mapHeight)
+            return;
+
+        if (cursedZones.Contains(pos) == cursedZones.Contains(nextPos))
+            return;
+
+        if (!map[pos.y, pos.x].blockedDirections.Contains(direction))
+            return;
+
+        if (player.inventory.GetAmount(ItemType.RunicKey) <= 0)
+            return;
+
+        if (!player.inventory.Remove(ItemType.RunicKey, 1))
+        {
+            Debug.LogError("Cannot remove runic key");
+            return;
+        }
+
+        BreakCursedRocksClientRpc(pos, nextPos, direction);
+
+        player.SetInventory();
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void BreakCursedRocksClientRpc(Vector2Int pos, Vector2Int nextPos, Direction direction)
+    {
+        ZoneData zone = map[pos.y, pos.x];
+        ZoneData nextZone = map[nextPos.y, nextPos.x];
+
+        zone.blockedDirections.Remove(direction);
+        nextZone.blockedDirections.Remove(GetOppositeDirection(direction));
+
+        UpdatePlayerCurrentZone();
     }
 
     private void UpdatePlayerCurrentZone()

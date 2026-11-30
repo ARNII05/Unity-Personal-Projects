@@ -39,7 +39,7 @@ public class Zone : MonoBehaviour
 
             bool canMove = IsValid(neighborPos, map) && !isCursed;
 
-            SetBorderAndProtector(direction, canMove);
+            SetBorderAndProtector(direction, canMove, isCursed);
             SetProtectorColor(direction, isCursed);
         }
     }
@@ -75,7 +75,7 @@ public class Zone : MonoBehaviour
         }
     }
 
-    private void SetBorderAndProtector(Direction direction, bool active)
+    private void SetBorderAndProtector(Direction direction, bool active, bool isCursed)
     {
         foreach (var border in borders)
         {
@@ -90,6 +90,9 @@ public class Zone : MonoBehaviour
             if (protector.directionType == direction)
             {
                 protector.gameObject.SetActive(!active);
+
+                GameObject cursedCollider = protector.transform.Find("CursedArea").gameObject;
+                cursedCollider.SetActive(!active && isCursed);
             }
         }
     }

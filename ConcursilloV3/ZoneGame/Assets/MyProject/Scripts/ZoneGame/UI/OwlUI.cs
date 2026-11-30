@@ -3,6 +3,8 @@ using UnityEngine;
 [RequireComponent(typeof(Animator))]
 public class OwlUI : MonoBehaviour
 {
+    private static readonly int CurseEndHash = Animator.StringToHash("CurseEnd");
+    private static readonly int CurseStartHash = Animator.StringToHash("CurseStart");
     private Animator animator;
 
     private void Awake()
@@ -12,12 +14,12 @@ public class OwlUI : MonoBehaviour
 
     public void PlayCurseStartAnimation()
     {
-        animator.Play("CurseStart", 0, 0f);
+        animator.Play(CurseStartHash, 0, 0f);
     }
 
     public void PlayCurseEndAnimation()
     {
-        animator.Play("CurseEnd", 0, 0f);
+        animator.Play(CurseEndHash, 0, 0f);
     }
 
     public void PlayOwlCurseSound()

@@ -13,6 +13,8 @@ public class PlayerNearbyObjects : MonoBehaviour
 
     public GameObject tradeCollider { get; private set; }
 
+    public GameObject cursedArea { get; private set; }
+
     private Player player;
 
     private void Awake()
@@ -54,6 +56,10 @@ public class PlayerNearbyObjects : MonoBehaviour
             case "Trade":
                 tradeCollider = other.gameObject;
                 break;
+
+            case "CursedArea":
+                cursedArea = other.gameObject;
+                break;
         }
 
         UpdateInteractionTooltip();
@@ -93,6 +99,10 @@ public class PlayerNearbyObjects : MonoBehaviour
             case "Trade":
                 tradeCollider = null;
                 break;
+
+            case "CursedArea":
+                cursedArea = null;
+                break;
         }
 
         UpdateInteractionTooltip();
@@ -129,6 +139,9 @@ public class PlayerNearbyObjects : MonoBehaviour
         if (tradeCollider != null)
             return "E - Comerciar";
 
+        if (cursedArea != null && player.inventory.GetAmount(ItemType.RunicKey) > 0)
+            return "E - Desbloquear camino";
+
         return null;
     }
 
@@ -140,6 +153,7 @@ public class PlayerNearbyObjects : MonoBehaviour
         NearbyGrandma = null;
         CurrentRiverInteraction = null;
         tradeCollider = null;
+        cursedArea = null;
 
         UpdateInteractionTooltip();
     }
