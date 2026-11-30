@@ -173,6 +173,9 @@ public class Owl : NetworkBehaviour
             {
                 Vector2Int pos = new(x, y);
 
+                if (map[y, x].type == ZoneType.Camp)
+                    continue;
+
                 int distance = Mathf.Min(
                     Mathf.Abs(pos.x - p1Pos.x) + Mathf.Abs(pos.y - p1Pos.y),
                     Mathf.Abs(pos.x - p2Pos.x) + Mathf.Abs(pos.y - p2Pos.y)
@@ -627,7 +630,8 @@ public class Owl : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void BreakCursedRocksClientRpc(Vector2Int pos, Vector2Int nextPos, Direction direction)
+    private void BreakCursedRocksClientRpc(
+        Vector2Int pos, Vector2Int nextPos, Direction direction)
     {
         ZoneData zone = map[pos.y, pos.x];
         ZoneData nextZone = map[nextPos.y, nextPos.x];
@@ -636,6 +640,20 @@ public class Owl : NetworkBehaviour
         nextZone.blockedDirections.Remove(GetOppositeDirection(direction));
 
         UpdatePlayerCurrentZone();
+
+        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+
+        if (localPlayer == null)
+            return;
+
+        Vector2Int playerPos = localPlayer.NetworkMapPos.Value;
+
+        if (playerPos == pos || playerPos == nextPos)
+        {
+            AudioManager.Instance.PlaySFXSound(
+                GameSounds.GetSFXSound(SFXType.BreakingCursedRocks)
+            );
+        }
     }
 
     private void UpdatePlayerCurrentZone()

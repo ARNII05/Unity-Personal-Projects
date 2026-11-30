@@ -43,5 +43,6 @@ public enum SFXType
     AncientChest,
     MapOpen,
     OwlCurse,
-    OwlPurification
+    OwlPurification,
+    BreakingCursedRocks
 }
