@@ -239,9 +239,6 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Server)]
     public void GetPurificationsFragmentsRpc()
     {
-        if (!IsServer)
-            return;
-
         Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
 
         int totalFragments =

@@ -41,5 +41,7 @@ public enum SFXType
     TradeFailed,
     WolfSteal,
     AncientChest,
-    MapOpen
+    MapOpen,
+    OwlCurse,
+    OwlPurification
 }

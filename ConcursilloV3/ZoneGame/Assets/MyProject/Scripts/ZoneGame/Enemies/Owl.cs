@@ -28,6 +28,8 @@ public class Owl : NetworkBehaviour
 
     private bool isCurseActive = false, isPreparingCurse;
 
+    private OwlUI owlUI;
+
     public event Action OnCurseStateChanged;
 
     public NetworkVariable<OwlState> State = new(
@@ -56,6 +58,11 @@ public class Owl : NetworkBehaviour
     {
         //time = Random.Range(minCurseInterval, maxCurseInterval);
         time = 5f;
+    }
+
+    private void Awake()
+    {
+        owlUI = GameObject.Find("OwlPanel").GetComponent<OwlUI>();
     }
 
     private void Update()
@@ -468,6 +475,9 @@ public class Owl : NetworkBehaviour
                         candidates.Contains(next))
                         continue;
 
+                    if (map[next.y, next.x].type is ZoneType.Camp)
+                        continue;
+
                     candidates.Add(next);
                 }
             }
@@ -520,6 +530,8 @@ public class Owl : NetworkBehaviour
             }
         }
 
+        owlUI.PlayCurseStartAnimation();
+
         OnCurseStateChanged?.Invoke();
 
         UpdatePlayerCurrentZone();
@@ -554,6 +566,8 @@ public class Owl : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void ClearCursedZonesRpc()
     {
+        owlUI.PlayCurseEndAnimation();
+
         Debug.Log($"Zones have been purificated");
 
         cursedZones.Clear();

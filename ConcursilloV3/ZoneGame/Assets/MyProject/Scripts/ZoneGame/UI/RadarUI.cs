@@ -161,6 +161,10 @@ public class RadarUI : MonoBehaviour
 
     private void UpdateOwlInfo()
     {
+        infoText.color = Color.white;
+        videoPlayer.playbackSpeed = 1f;
+        radarAudioSource.pitch = 1f;
+
         UpdateOwlStatus();
         UpdateOwlExtraInfo();
 
