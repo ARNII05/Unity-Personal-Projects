@@ -32,6 +32,8 @@ public class Owl : NetworkBehaviour
 
     public event Action OnCurseStateChanged;
 
+    public bool IsZoneCursed(Vector2Int pos) => cursedZones.Contains(pos);
+
     public NetworkVariable<OwlState> State = new(
         OwlState.Resting,
         NetworkVariableReadPermission.Everyone,
@@ -182,9 +184,10 @@ public class Owl : NetworkBehaviour
 
                 int weight = distance switch
                 {
-                    0 => 15,
-                    1 => 10,
-                    2 => 6,
+                    0 => 30,
+                    1 => 20,
+                    2 => 10,
+                    3 => 3,
                     _ => 1
                 };
 

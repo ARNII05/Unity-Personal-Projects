@@ -89,6 +89,7 @@ public class RabbitMapUI : MonoBehaviour
         this.player = player;
 
         MapManager.Instance.OnChestOpened += UpdateZoneInfo;
+        MapManager.instance.owl.OnCurseStateChanged += UpdateMap;
 
         InitMap();
     }
@@ -282,6 +283,9 @@ public class RabbitMapUI : MonoBehaviour
 
     private void UpdateMap()
     {
+        bool playerIsCursed = MapManager.Instance.owl
+            .IsZoneCursed(player.NetworkMapPos.Value);
+
         foreach (Transform child in grid.transform)
         {
             Vector2Int zonePos = GetZonePosition(child.name);
@@ -289,8 +293,13 @@ public class RabbitMapUI : MonoBehaviour
             bool isRiver = map[zonePos.y, zonePos.x].type is
                 ZoneType.HorizontalRiver or ZoneType.VerticalRiver;
 
+            bool sameCurseSide = playerIsCursed ==
+                MapManager.Instance.owl.IsZoneCursed(zonePos);
+
             child.gameObject.SetActive(
-                player.discoveredZones.Contains(zonePos) && !isRiver
+                player.discoveredZones.Contains(zonePos) &&
+                !isRiver &&
+                sameCurseSide
             );
         }
     }
@@ -302,9 +311,12 @@ public class RabbitMapUI : MonoBehaviour
         TpAvailable
     }
 
-    private void OnDisable()
+    private void OnDestroy()
     {
         if (MapManager.Instance != null)
             MapManager.Instance.OnChestOpened -= UpdateZoneInfo;
+
+        if (MapManager.Instance != null)
+            MapManager.instance.owl.OnCurseStateChanged -= UpdateMap;
     }
 }
