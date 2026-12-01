@@ -18,8 +18,7 @@ public class PlayerStats
             ItemsCollected = stats.GetValueOrDefault(StatsType.ItemsPicked),
             ItemsCrafted = stats.GetValueOrDefault(StatsType.ObjectsCrafted),
             ZonesExplored = stats.GetValueOrDefault(StatsType.DiscoveredZones),
-            TimesRobbed = stats.GetValueOrDefault(StatsType.TimesStolenByWolf),
-            LostObjectsCount = stats.GetValueOrDefault(StatsType.LostObjectsCount)
+            LostObjectsCount = stats.GetValueOrDefault(StatsType.LostObjectsCount),
         };
     }
 }
@@ -31,6 +30,7 @@ public struct PlayerStatsData : INetworkSerializeByMemcpy
     public int ZonesExplored;
     public int TimesRobbed;
     public int LostObjectsCount;
+    public int PurificationFragmentsCollected;
 
     public readonly int[] GetStatValues()
     {
@@ -50,6 +50,5 @@ public enum StatsType
     ItemsPicked,
     ObjectsCrafted,
     DiscoveredZones,
-    TimesStolenByWolf,
     LostObjectsCount,
 }

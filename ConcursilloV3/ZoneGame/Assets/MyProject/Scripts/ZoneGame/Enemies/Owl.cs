@@ -13,6 +13,8 @@ public class Owl : NetworkBehaviour
     private const float minCurseInterval = 75f;
     private const float maxCurseInterval = 105f;
 
+    private const int zonesPerCurse = 4;
+
     private int mapWidth;
     private int mapHeight;
 
@@ -23,8 +25,6 @@ public class Owl : NetworkBehaviour
     private ZoneData[,] map;
 
     private readonly HashSet<Vector2Int> cursedZones = new();
-
-    private const int zonesPerCurse = 4;
 
     private bool isCurseActive = false, isPreparingCurse;
 
