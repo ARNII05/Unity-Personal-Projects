@@ -140,6 +140,7 @@ public static class ItemVault
             ItemType.Log => 12,
             ItemType.Bouquet => 8,
             ItemType.Meat => 30,
+            ItemType.RunicKey => 30,
             _ => 0
         };
     }
