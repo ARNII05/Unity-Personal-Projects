@@ -26,14 +26,14 @@ public class CraftingSystem : MonoBehaviour
     {
         return player.Role.Value == PlayerRole.Gardener &&
             player.inventory.GetAmount(ItemType.Flower) >= flowersForBouquet &&
-            player.inventory.HasSpaceFor(ItemType.Bouquet);
+            player.inventory.HasSpaceAfterRemoving(ItemType.Flower, flowersForBouquet, ItemType.Bouquet);
     }
 
     public bool CanCraftLog()
     {
         return player.Role.Value == PlayerRole.Builder &&
             player.inventory.GetAmount(ItemType.Branch) >= branchesForLog &&
-            player.inventory.HasSpaceFor(ItemType.Log);
+            player.inventory.HasSpaceAfterRemoving(ItemType.Branch, branchesForLog, ItemType.Log);
     }
 
     public void CraftBouquet()
@@ -77,12 +77,12 @@ public class CraftingSystem : MonoBehaviour
         if (!canCraft)
             return false;
 
-        if (!player.inventory.Add(itemToAdd, 1))
+        if (!player.inventory.Remove(itemToRemove, amountToRemove))
             return false;
 
-        if (!player.inventory.Remove(itemToRemove, amountToRemove))
+        if (!player.inventory.Add(itemToAdd, 1))
         {
-            player.inventory.Remove(itemToAdd, 1);
+            player.inventory.Add(itemToRemove, amountToRemove);
             return false;
         }
 
