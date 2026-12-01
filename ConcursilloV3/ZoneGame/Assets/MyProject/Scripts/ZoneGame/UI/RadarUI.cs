@@ -44,7 +44,6 @@ public class RadarUI : MonoBehaviour
         videoPlayer = radarUI.transform.Find("ScreenMask").GetComponent<VideoPlayer>();
         infoText = videoPlayer.transform.Find("InfoText").GetComponent<TextMeshProUGUI>();
         enemyStatusText = videoPlayer.transform.Find("StatusText").GetComponent<TextMeshProUGUI>();
-        videoPlayer.Prepare();
     }
 
     public void Init(Player player)

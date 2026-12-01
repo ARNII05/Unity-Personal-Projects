@@ -6,7 +6,6 @@ using System.Threading.Tasks;
 using TMPro;
 using Unity.Netcode;
 using Unity.Netcode.Transports.UTP;
-using Unity.Networking.Transport.Relay;
 using Unity.Services.Authentication;
 using Unity.Services.Core;
 using Unity.Services.Relay;
@@ -181,7 +180,7 @@ public class RelayManager : MonoBehaviour
             await RelayService.Instance.GetJoinCodeAsync(allocation.AllocationId);
 
         NetworkManager.Singleton.GetComponent<UnityTransport>()
-            .SetRelayServerData(new RelayServerData(allocation, "dtls"));
+            .SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "dtls"));
 
         PersistentNetworkManager.Instance.PrepareForNewSession();
 
@@ -224,7 +223,7 @@ public class RelayManager : MonoBehaviour
             await RelayService.Instance.JoinAllocationAsync(joinCode);
 
         NetworkManager.Singleton.GetComponent<UnityTransport>()
-            .SetRelayServerData(new RelayServerData(allocation, "dtls"));
+            .SetRelayServerData(AllocationUtils.ToRelayServerData(allocation, "dtls"));
 
         PersistentNetworkManager.Instance.PrepareForNewSession();
 
