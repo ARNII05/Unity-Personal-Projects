@@ -12,7 +12,7 @@ public class MapUI : MonoBehaviour
 
     private GameObject mapUI;
     
-    private GameObject mapZones, grid;
+    private GameObject mapZones, grid, chestObj;
     private TextMeshProUGUI p1Coordinates, p2Coordinates, p1Name, p2Name,
         grandmaHouseCoordinates, enemyCoordinates, enemyName, momHouseCoordinates;
 
@@ -59,6 +59,7 @@ public class MapUI : MonoBehaviour
         enemyName = grid.transform.Find("EnemyZell").Find("Name").GetComponent<TextMeshProUGUI>();
 
         enemyImg = grid.transform.Find("EnemyZell").Find("Icon").GetComponent<Image>();
+        chestObj = mapUI.transform.Find("ChestImg").gameObject;
 
         mapUI.SetActive(false);
     }
@@ -70,6 +71,9 @@ public class MapUI : MonoBehaviour
 
         mapPlayer.NetworkMapPos.OnValueChanged += OnPlayerPositionChanged;
         otherPlayer.NetworkMapPos.OnValueChanged += OnPlayerPositionChanged;
+
+        mapPlayer.OnChestInventoryChanged += SetZoneChestIcon;
+        otherPlayer.OnChestInventoryChanged += SetZoneChestIcon;
 
         StartCoroutine(WaitForMapReady());
         StartCoroutine(WaitForPlayerRols());
@@ -184,9 +188,26 @@ public class MapUI : MonoBehaviour
             MapManager.instance.enemyType == EnemyType.None)
             return;
 
+        SetZoneChestIcon();
+
         UpdateCoordinates();
 
         UpdateZoneIcons();
+    }
+
+    private void SetZoneChestIcon()
+    {
+        Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
+        
+        if (IsOutOfBounds(playerPos))
+        {
+            chestObj.SetActive(false);
+            return;
+        }
+
+        ZoneData zone = map[playerPos.y, playerPos.x];
+
+        chestObj.SetActive(!zone.chestInventory.Empty());
     }
 
     private void UpdateCoordinates()
@@ -251,39 +272,61 @@ public class MapUI : MonoBehaviour
         Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
 
         actualZone.GetComponent<Image>().sprite = map[playerPos.y, playerPos.x].icon;
-        northZone.GetComponent<Image>().sprite = GetZoneIcon(Direction.North, map, playerPos);
-        southZone.GetComponent<Image>().sprite = GetZoneIcon(Direction.South, map, playerPos);
-        eastZone.GetComponent<Image>().sprite = GetZoneIcon(Direction.East, map, playerPos);
-        westZone.GetComponent<Image>().sprite = GetZoneIcon(Direction.West, map, playerPos);
+        GetZoneIcon(new GameObject[] { northZone, southZone, eastZone, westZone });
+        
+        SetUnknownOverlayOnZone(new GameObject[] { northZone, southZone, eastZone, westZone });
     }
 
-    private Sprite GetZoneIcon(Direction direction, ZoneData[,] map, Vector2Int playerPos)
+    private void SetUnknownOverlayOnZone(GameObject[] zones)
     {
-        Vector2Int targetPos = direction switch
-        {
-            Direction.North => playerPos + Vector2Int.up,
-            Direction.South => playerPos + Vector2Int.down,
-            Direction.East => playerPos + Vector2Int.right,
-            Direction.West => playerPos + Vector2Int.left,
-            _ => playerPos
-        };
+        Direction[] directions = { Direction.North, Direction.South, Direction.East, Direction.West };
 
-        if (targetPos.x < 0 || targetPos.x >= map.GetLength(1) ||
-            targetPos.y < 0 || targetPos.y >= map.GetLength(0))
+        Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
+
+        for (int i = 0; i < zones.Length; i++)
         {
-            return Resources.Load<Sprite>("Prefabs/ZoneIcons/Cross");
+            Vector2Int targetPos = GetTargetPos(directions[i], playerPos);
+
+            bool isUnknown = !IsOutOfBounds(targetPos) && !mapPlayer.discoveredZones.Contains(targetPos);
+
+            zones[i].transform.Find("UnknownOverlay").gameObject.SetActive(isUnknown);
         }
+    }
 
-        ZoneData zone = map[targetPos.y, targetPos.x];
+    private void GetZoneIcon(GameObject[] zones)
+    {
+        Direction[] directions = { Direction.North, Direction.South, Direction.East, Direction.West };
 
-        return zone != null ? zone.icon : Resources.Load<Sprite>("Prefabs/ZoneIcons/Cross");
+        Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
+
+        for (int i = 0; i < zones.Length; i++)
+        {
+            Vector2Int targetPos = GetTargetPos(directions[i], playerPos);
+
+            bool isValidZone = !IsOutOfBounds(targetPos);
+
+            zones[i].GetComponent<Image>().sprite = isValidZone
+                ? map[targetPos.y, targetPos.x].icon
+                : Resources.Load<Sprite>("Prefabs/ZoneIcons/Cross");
+        }
     }
 
     public void ShowZoneTooltip(Direction direction, RectTransform rectTransform)
     {
         Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
 
-        Vector2Int targetPos = direction switch
+        Vector2Int targetPos = GetTargetPos(direction, playerPos);
+
+        bool isOutOfBounds = IsOutOfBounds(targetPos);
+
+        ZoneData zone = isOutOfBounds ? null : map[targetPos.y, targetPos.x];
+
+        zoneTooltipUI.ShowZoneTooltip(zone, rectTransform);
+    }
+
+    private Vector2Int GetTargetPos(Direction direction, Vector2Int playerPos)
+    {
+        return direction switch
         {
             Direction.North => playerPos + Vector2Int.up,
             Direction.South => playerPos + Vector2Int.down,
@@ -291,13 +334,12 @@ public class MapUI : MonoBehaviour
             Direction.West => playerPos + Vector2Int.left,
             _ => playerPos
         };
+    }
 
-        bool isOutOfBounds = targetPos.x < 0 || targetPos.x >= map.GetLength(1) ||
-            targetPos.y < 0 || targetPos.y >= map.GetLength(0);
-
-        ZoneData zone = isOutOfBounds ? null : map[targetPos.y, targetPos.x];
-
-        zoneTooltipUI.ShowZoneTooltip(zone, rectTransform);
+    private bool IsOutOfBounds(Vector2Int pos)
+    {
+        return pos.x < 0 || pos.x >= map.GetLength(1) ||
+            pos.y < 0 || pos.y >= map.GetLength(0);
     }
 
     public void HideZoneTooltip()

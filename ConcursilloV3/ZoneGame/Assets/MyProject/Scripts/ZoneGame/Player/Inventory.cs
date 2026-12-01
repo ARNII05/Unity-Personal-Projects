@@ -9,7 +9,7 @@ public class Inventory
     public List<InventorySlot> items = new();
     public readonly HashSet<ItemType> activeBuffs = new();
     public event Action OnInventoryChanged;
-    public const int maxCapacity = 5;
+    public const int maxCapacity = 6;
 
     public const int maxBuffs = 6;
 
@@ -130,6 +130,11 @@ public class Inventory
         }
 
         return ItemType.None;
+    }
+
+    public bool Empty()
+    {
+        return items.Count == 0;
     }
 
     public bool Remove(ItemType itemType, int amount)

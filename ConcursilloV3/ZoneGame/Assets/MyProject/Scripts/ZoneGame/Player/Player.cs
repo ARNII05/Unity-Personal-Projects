@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -45,6 +46,8 @@ public class Player : NetworkBehaviour
     public InventoryUI GetInventoryUI() => inventoryUI;
 
     public HashSet<Vector2Int> discoveredZones = new();
+
+    public event Action OnChestInventoryChanged;
 
     private readonly HashSet<Vector2Int> discoveredZonesStats = new();
 
@@ -492,6 +495,8 @@ public class Player : NetworkBehaviour
     private void SendItemsToChestClientRpc(
         ItemType item, int amount, Vector2Int pos)
     {
+        OnChestInventoryChanged?.Invoke();
+
         if (!IsServer)
         {
             ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
@@ -537,6 +542,8 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void SendItemsToPlayerClientRpc(ItemType item, int amount, Vector2Int pos)
     {
+        OnChestInventoryChanged?.Invoke();
+
         if (!IsServer)
         {
             ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
