@@ -8,11 +8,15 @@ public class ZoneTooltipUI : MonoBehaviour
 
     private TextMeshProUGUI zoneName, zoneType, zoneDesc;
 
-    private Image zoneImg;
+    private Image chestImg;
 
     private RectTransform tooltipRect;
     private RectTransform parentRect;
     private Canvas canvas;
+
+    private ZoneData currentZone;
+
+    private Player player;
 
     [SerializeField] private float mouseOffset = 15f;
 
@@ -25,11 +29,17 @@ public class ZoneTooltipUI : MonoBehaviour
         zoneName = toolTipUI.transform.Find("ZoneName").GetComponent<TextMeshProUGUI>();
         zoneType = toolTipUI.transform.Find("ZoneType").GetComponent<TextMeshProUGUI>();
         zoneDesc = toolTipUI.transform.Find("ZoneDesc").GetComponent<TextMeshProUGUI>();
-        zoneImg = toolTipUI.transform.Find("ZoneImg").GetComponent<Image>();
+        chestImg = toolTipUI.transform.Find("ChestImg").GetComponent<Image>();
 
         toolTipUI.SetActive(false);
     }
 
+    public void Init(Player player)
+    {
+        this.player = player;
+
+        player.OnChestInventoryChanged += UpdateChestIcon;
+    }
 
     private void UpdateTooltipPosition(RectTransform slotRect)
     {
@@ -37,19 +47,15 @@ public class ZoneTooltipUI : MonoBehaviour
             ? null
             : canvas.worldCamera;
 
-        // Obtener las esquinas del slot.
         Vector3[] slotCorners = new Vector3[4];
         slotRect.GetWorldCorners(slotCorners);
 
         Vector2 bottomLeft = RectTransformUtility.WorldToScreenPoint(cam, slotCorners[0]);
         Vector2 topLeft = RectTransformUtility.WorldToScreenPoint(cam, slotCorners[1]);
-        Vector2 topRight = RectTransformUtility.WorldToScreenPoint(cam, slotCorners[2]);
         Vector2 bottomRight = RectTransformUtility.WorldToScreenPoint(cam, slotCorners[3]);
 
         float centerX = (bottomLeft.x + bottomRight.x) / 2f;
-        float centerY = (bottomLeft.y + topLeft.y + topRight.y + bottomRight.y) / 4f;
-
-        // Obtener el tamaño real del tooltip.
+        
         Vector3[] tooltipCorners = new Vector3[4];
         tooltipRect.GetWorldCorners(tooltipCorners);
 
@@ -65,27 +71,22 @@ public class ZoneTooltipUI : MonoBehaviour
 
         float offset = mouseOffset * canvas.scaleFactor;
 
-        // Comprobar si cabe debajo del slot.
         bool showBelow = bottomLeft.y - tooltipHeight - offset >= 0;
 
-        // Elegir posición vertical.
         float targetY = showBelow
             ? bottomLeft.y - tooltipHeight / 2f - offset
             : topLeft.y + tooltipHeight / 2f + offset;
 
         targetY += 30f;
-
-        // Mantener el tooltip dentro de la pantalla.
+        
         float halfWidth = tooltipWidth / 2f;
         float halfHeight = tooltipHeight / 2f;
 
         centerX = Mathf.Clamp(centerX, halfWidth, Screen.width - halfWidth);
         targetY = Mathf.Clamp(targetY, halfHeight, Screen.height - halfHeight);
 
-        // Centrar el pivot.
         tooltipRect.pivot = new Vector2(0.5f, 0.5f);
 
-        // Convertir coordenadas de pantalla a coordenadas locales.
         RectTransformUtility.ScreenPointToLocalPointInRectangle(
             parentRect,
             new Vector2(centerX, targetY),
@@ -107,6 +108,8 @@ public class ZoneTooltipUI : MonoBehaviour
             return;
         }
 
+        currentZone = zone;
+
         toolTipUI.SetActive(true);
 
         UpdateTooltipPosition(slotRect);
@@ -114,11 +117,28 @@ public class ZoneTooltipUI : MonoBehaviour
         zoneName.text = zone.name;
         zoneType.text = ZoneVault.GetZoneType(zone.type);
         zoneDesc.text = ZoneVault.GetZoneDescription(zone.type);
-        zoneImg.sprite = zone.icon;
+
+        UpdateChestIcon();
+    }
+
+    private void UpdateChestIcon()
+    {
+        chestImg.gameObject.SetActive(
+            currentZone != null && !currentZone.chestInventory.Empty()
+        );
     }
 
     public void HideTooltip()
     {
+        currentZone = null;
         toolTipUI.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        if (player != null)
+        {
+            player.OnChestInventoryChanged -= UpdateChestIcon;
+        }
     }
 }

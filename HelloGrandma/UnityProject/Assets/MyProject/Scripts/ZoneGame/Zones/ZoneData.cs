@@ -87,7 +87,18 @@ public class MomHouse : ZoneData
 {
     public MomHouse() : base(ZoneType.MomHouse, "Casa de la Madre")
     {
-        canHaveChest = false;
+    }
+
+    public override ChestItems ItemProbInChest(int prob)
+    {
+        return prob switch
+        {
+            < 60 => ChestItems.None,    // 60 %
+            < 85 => ChestItems.Coin,    // 25 %
+            < 95 => ChestItems.Flower,  // 10 %
+            < 100 => ChestItems.Branch, // 5 %
+            _ => ChestItems.None
+        };
     }
 }
 
@@ -95,7 +106,6 @@ public class GrandmaHouse : ZoneData
 {
     public GrandmaHouse() : base(ZoneType.GrandmaHouse, "Casa de la abuela")
     {
-        canHaveChest = false;
     }
 }
 

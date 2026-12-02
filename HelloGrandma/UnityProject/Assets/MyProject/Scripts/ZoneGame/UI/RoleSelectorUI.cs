@@ -216,6 +216,13 @@ public class RoleSelectorUI : MonoBehaviour
 
     public void CommonActions(ulong playerId, PlayerRole playerRole, SelectionRolType selectionRolType)
     {
+        Debug.Log(
+            $"PlayerId: {playerId}, " +
+            $"PlayerWhoCalled: {MapManager.Instance.GetPlayerById(playerId)}, " +
+            $"Player1: {MapManager.Instance.Player1}, " +
+            $"Player2: {MapManager.Instance.Player2}"
+        );
+
         Player playerWhoCalled = MapManager.Instance.GetPlayerById(playerId);
         
         bool isSelectionType = selectionRolType == SelectionRolType.Select;
