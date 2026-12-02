@@ -10,8 +10,10 @@ using Random = UnityEngine.Random;
 public class Owl : NetworkBehaviour
 {
     private bool readyToMove = false;
+    
     private const float minCurseInterval = 75f;
     private const float maxCurseInterval = 105f;
+    private const float cursingDuration = 10f;
 
     private const int zonesPerCurse = 4;
 
@@ -69,15 +71,25 @@ public class Owl : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsServer || !readyToMove || isCurseActive || isPreparingCurse)
+        if (!IsServer || !readyToMove || isCurseActive 
+            || isPreparingCurse || State.Value == OwlState.Cursing)
             return;
 
         time -= Time.deltaTime;
 
         if (time <= 0)
         {
-            OrganizeCursedZones();
+            StartCoroutine(CursingZoneCoroutine());
         }
+    }
+
+    private IEnumerator CursingZoneCoroutine()
+    {
+        State.Value = OwlState.Cursing;
+
+        yield return new WaitForSeconds(cursingDuration);
+
+        OrganizeCursedZones();
     }
 
     private void OrganizeCursedZones()
@@ -131,6 +143,8 @@ public class Owl : NetworkBehaviour
         if (!success)
         {
             Debug.LogWarning("Owl could not find a valid curse region");
+
+            State.Value = OwlState.Resting;
             ResetCurseTimer();
         }
 
@@ -699,4 +713,5 @@ public enum OwlState
 {
     Resting,
     WaitingForPurification,
+    Cursing
 }

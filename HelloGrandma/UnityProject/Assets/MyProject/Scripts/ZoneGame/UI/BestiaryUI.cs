@@ -2,15 +2,15 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Video;
 
-public class BookUI : MonoBehaviour
+public class BestiaryUI : MonoBehaviour
 {
-    public static BookUI Instance { get; private set; }
+    public static BestiaryUI Instance { get; private set; }
 
-    private GameObject bookUI, owlObj, wolfObj;
+    private GameObject bestiaryUI, owlObj, wolfObj;
     
     private TextMeshProUGUI infoText, enemyStatusText, extraInfoText;
 
-    private Player playerWithBook;
+    private Player playerWithBestiary;
 
     private Wolf wolf;
 
@@ -36,11 +36,11 @@ public class BookUI : MonoBehaviour
         wolf = GameObject.Find("WolfManager").GetComponent<Wolf>();
         owl = GameObject.Find("OwlManager").GetComponent<Owl>();
 
-        bookUI = transform.Find("BookUI").gameObject;
-        owlObj = bookUI.transform.Find("Owl").gameObject;
-        wolfObj = bookUI.transform.Find("Wolf").gameObject;
+        bestiaryUI = transform.Find("BestiaryUI").gameObject;
+        owlObj = bestiaryUI.transform.Find("Owl").gameObject;
+        wolfObj = bestiaryUI.transform.Find("Wolf").gameObject;
         
-        bookUI.SetActive(false);
+        bestiaryUI.SetActive(false);
         owlObj.SetActive(false);
         wolfObj.SetActive(false);
 
@@ -64,11 +64,11 @@ public class BookUI : MonoBehaviour
 
     public void Init(Player player)
     {
-        playerWithBook = player;
-        Player otherPlayer = MapManager.instance.GetOtherPlayer(playerWithBook);
-        UpdateBook();
+        playerWithBestiary = player;
+        Player otherPlayer = MapManager.instance.GetOtherPlayer(playerWithBestiary);
+        UpdateBestiary();
 
-        playerWithBook.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
+        playerWithBestiary.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
         otherPlayer.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
 
         if (MapManager.instance.enemyType == EnemyType.Wolf)
@@ -97,22 +97,22 @@ public class BookUI : MonoBehaviour
 
     private void OnPlayerAndWolfPosChanged(Vector2Int oldPos, Vector2Int newPos)
     {
-        UpdateBook();
+        UpdateBestiary();
     }
 
     private void OnWolfStateChanged(WolfState oldState, WolfState newState)
     {
-        UpdateBook();
+        UpdateBestiary();
     }
 
     private void OnOwlStateChanged(OwlState oldState, OwlState newState)
     {
-        UpdateBook();
+        UpdateBestiary();
     }
 
     public void ToggleRadar()
     {
-        if (bookUI.activeSelf)
+        if (bestiaryUI.activeSelf)
             OnClose();
         else
             OnOpen();
@@ -120,19 +120,19 @@ public class BookUI : MonoBehaviour
 
     private void OnOpen()
     {
-        playerWithBook.SetState(PlayerState.UsingBook);
+        playerWithBestiary.SetState(PlayerState.UsingBestiary);
 
-        bookUI.SetActive(true);
+        bestiaryUI.SetActive(true);
     }
 
     private void OnClose()
     {
-        bookUI.SetActive(false);
+        bestiaryUI.SetActive(false);
 
-        playerWithBook.SetState(PlayerState.Normal);
+        playerWithBestiary.SetState(PlayerState.Normal);
     }
 
-    private void UpdateBook()
+    private void UpdateBestiary()
     {
         switch (MapManager.instance.enemyType)
         {
@@ -162,21 +162,23 @@ public class BookUI : MonoBehaviour
         UpdateOwlStatus();
         UpdateOwlExtraInfo();
 
-        playerWithBook.GetPurificationsFragmentsRpc();
+        playerWithBestiary.GetPurificationsFragmentsRpc();
     }
 
     private void UpdateOwlStatus()
     {
-        bool isCurseActive = owl.State.Value == OwlState.WaitingForPurification;
+        bool isCurseActive = owl.State.Value is OwlState.WaitingForPurification;
+        bool isCursing = owl.State.Value is OwlState.Cursing;
 
         enemyStatusText.text = owl.State.Value switch
         {
             OwlState.Resting => "Descansando",
             OwlState.WaitingForPurification => "Esperando la purificación",
+            OwlState.Cursing => "Maldiciendo",
             _ => "Desconocido"
         };
 
-        enemyStatusText.color = isCurseActive
+        enemyStatusText.color = isCurseActive || isCursing
             ? new Color32(217, 75, 168, 255)
             : Color.white;
 
@@ -214,7 +216,7 @@ public class BookUI : MonoBehaviour
         enemyStatusText.color = wolf.wolfState.Value switch
         {
             WolfState.MovingToPlayer => new Color32(196, 60, 60, 255),
-            WolfState.MovingToDen => new Color32(255, 213, 79, 255),
+            WolfState.MovingToDen => new Color32(199, 122, 22, 255),
             _ => Color.white
         };
     }
@@ -222,8 +224,8 @@ public class BookUI : MonoBehaviour
     private void UpdateWolfDistanceText()
     {
         int distance =
-            Mathf.Abs(playerWithBook.NetworkMapPos.Value.y - wolf.NetworkPosition.Value.y) +
-            Mathf.Abs(playerWithBook.NetworkMapPos.Value.x - wolf.NetworkPosition.Value.x);
+            Mathf.Abs(playerWithBestiary.NetworkMapPos.Value.y - wolf.NetworkPosition.Value.y) +
+            Mathf.Abs(playerWithBestiary.NetworkMapPos.Value.x - wolf.NetworkPosition.Value.x);
 
         infoText.text = distance switch
         {
@@ -236,7 +238,7 @@ public class BookUI : MonoBehaviour
         infoText.color = distance switch
         {
             <= 1 => new Color32(196, 60, 60, 255),
-            <= 5 => new Color32(255, 213, 79, 255),
+            <= 5 => new Color32(199, 122, 22, 255),
             _ => Color.white
         };
     }
