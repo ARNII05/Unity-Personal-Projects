@@ -44,9 +44,6 @@ public class WolfUI : MonoBehaviour
 
         player.SetState(stateToRestore);
 
-        if (stateToRestore == PlayerState.UsingRadar)
-            RadarUI.Instance.PlayVideoAndSound();
-
         wolfUI.SetActive(false);
     }
 
@@ -58,9 +55,6 @@ public class WolfUI : MonoBehaviour
         cantStealItems.SetActive(false);
         noSpaceInChest.SetActive(false);
         luckPotionEffect.SetActive(false);
-
-        if (player.inventory.GetAmount(ItemType.Radar) > 0)
-            RadarUI.Instance.StopVideoAndSound();
 
         switch (stealResult, stolenItems.Length == 0 || amounts.Length == 0)
         {

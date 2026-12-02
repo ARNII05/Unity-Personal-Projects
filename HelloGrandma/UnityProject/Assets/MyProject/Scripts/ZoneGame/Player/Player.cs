@@ -259,8 +259,8 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Owner)]
     private void SendFragmentsToClientRpc(int totalFragments)
     {
-        if (inventory.GetAmount(ItemType.Radar) > 0)
-            RadarUI.Instance.SetTotalFragments(totalFragments);
+        if (inventory.GetAmount(ItemType.BookOfOmens) > 0)
+            BookUI.Instance.SetTotalFragments(totalFragments);
 
         if (Role.Value == PlayerRole.Builder)
             inventoryUI.GetCraftingUI().UpdatePurificationButton(totalFragments);
@@ -924,8 +924,8 @@ public class Player : NetworkBehaviour
 
         if (Role.Value == PlayerRole.Gardener)
         {
-            inventory.Add(ItemType.Radar, 1);
-            RadarUI.Instance.Init(this);
+            inventory.Add(ItemType.BookOfOmens, 1);
+            BookUI.Instance.Init(this);
         }
         else if (Role.Value == PlayerRole.Builder)
         {
@@ -952,7 +952,7 @@ public class Player : NetworkBehaviour
 
         if (Role.Value == PlayerRole.Gardener)
         {
-            RadarUI.Instance.Init(this);
+            BookUI.Instance.Init(this);
         }
         else if (Role.Value == PlayerRole.Builder)
         {
@@ -1139,7 +1139,7 @@ public enum PlayerState
 {
     Normal,
     SelectingRole,
-    UsingRadar,
+    UsingBook,
     UsingMap,
     RabbitDialogueInteraction,
     RabbitMapUI,

@@ -51,9 +51,9 @@ public class PlayerInputHandler : MonoBehaviour
                     MapUI.Instance.ToggleMap();
                 break;
 
-            case PlayerState.UsingRadar:
+            case PlayerState.UsingBook:
                 if (controls.Gameplay.InitialObj.WasPressedThisFrame())
-                    RadarUI.Instance.ToggleRadar();
+                    BookUI.Instance.ToggleRadar();
                 break;
         }
     }
@@ -89,8 +89,8 @@ public class PlayerInputHandler : MonoBehaviour
                 MapUI.Instance.ToggleMap();
                 break;
 
-            case PlayerState.UsingRadar:
-                RadarUI.Instance.ToggleRadar();
+            case PlayerState.UsingBook:
+                BookUI.Instance.ToggleRadar();
                 break;
 
             case PlayerState.RabbitMapUI:
@@ -152,9 +152,9 @@ public class PlayerInputHandler : MonoBehaviour
 
     private bool HandleTabInput()
     {
-        if (player.inventory.GetAmount(ItemType.Radar) > 0)
+        if (player.inventory.GetAmount(ItemType.BookOfOmens) > 0)
         {
-            RadarUI.Instance.ToggleRadar();
+            BookUI.Instance.ToggleRadar();
             return true;
         }
 

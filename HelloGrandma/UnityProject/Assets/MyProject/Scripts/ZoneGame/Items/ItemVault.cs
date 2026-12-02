@@ -41,7 +41,7 @@ public static class ItemVault
             ItemType.PurificationFragment => "Fragmento de Purificación",
             ItemType.PurificationAmulet => "Amuleto de Purificación",
             ItemType.RunicKey => "Llave rúnica",
-            ItemType.Radar => "Radar",
+            ItemType.BookOfOmens => "Libro de Presagios",
             ItemType.Map => "Mapa",
             ItemType.AncientRelic => "Reliquia Antigua",
             ItemType.AncestralNecklace => "Collar Ancestral",
@@ -64,7 +64,7 @@ public static class ItemVault
             ItemType.PurificationAmulet => "Un amuleto para poder purificar la maldición del búho",
             ItemType.RunicKey => "Una antigua llave mágica capaz de romper una barrera de rocas malditas.",
             ItemType.Log => "Permite cruzar los ríos.",
-            ItemType.Radar => "Detecta el lobo.",
+            ItemType.BookOfOmens => "Un libro que contiene información sobre los enemigos.",
             ItemType.Map => "Muestra las zonas adyacentes a tu posición.",
             ItemType.AncientRelic => "Una reliquia necesaria para abrir el cofre ancestral.",
             ItemType.AncestralNecklace => $"Protege contra el lobo y el pantano: " +
@@ -88,7 +88,7 @@ public static class ItemVault
             ItemType.PurificationFragment => "Recurso de fabricación",
             ItemType.PurificationAmulet => "Objeto de purificación",
             ItemType.RunicKey => "Objeto de purificación",
-            ItemType.Radar => "Objeto de ayuda",
+            ItemType.BookOfOmens => "Objeto de ayuda",
             ItemType.Map => "Objeto de ayuda",
             ItemType.AncientRelic => "Objeto de misión",
             ItemType.AncestralNecklace => "Objeto de protección",
@@ -148,13 +148,13 @@ public static class ItemVault
 
     public static bool IsTransferable(ItemType itemType)
     {
-        return itemType != ItemType.Map && itemType != ItemType.Radar
+        return itemType != ItemType.Map && itemType != ItemType.BookOfOmens
             && itemType != ItemType.None;
     }
 
     public static bool IsStealable(ItemType itemType)
     {
-        return itemType != ItemType.Map && itemType != ItemType.Radar
+        return itemType != ItemType.Map && itemType != ItemType.BookOfOmens
             && itemType != ItemType.None && itemType != ItemType.AncientRelic 
             && itemType != ItemType.PurificationFragment;
     }
@@ -192,7 +192,7 @@ public enum ItemType
     Meat,
     Bouquet,
     Log,
-    Radar,
+    BookOfOmens,
     Map,
     AncientRelic,
     AncestralNecklace,
