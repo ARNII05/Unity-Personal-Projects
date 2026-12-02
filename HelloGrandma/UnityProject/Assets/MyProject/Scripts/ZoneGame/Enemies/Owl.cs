@@ -60,8 +60,7 @@ public class Owl : NetworkBehaviour
     
     private void ResetCurseTimer()
     {
-        //time = Random.Range(minCurseInterval, maxCurseInterval);
-        time = 10f;
+        time = Random.Range(minCurseInterval, maxCurseInterval);
     }
 
     private void Awake()
