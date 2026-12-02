@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Video;
@@ -14,7 +12,7 @@ public class RadarUI : MonoBehaviour
     private VideoPlayer videoPlayer;
     private TextMeshProUGUI infoText, enemyStatusText;
 
-    private Player playerWithRadar, otherPlayer;
+    private Player playerWithRadar;
 
     private Wolf wolf;
 
@@ -49,10 +47,11 @@ public class RadarUI : MonoBehaviour
     public void Init(Player player)
     {
         playerWithRadar = player;
-        otherPlayer = MapManager.instance.GetOtherPlayer(player);
+        Player otherPlayer = MapManager.instance.GetOtherPlayer(playerWithRadar);
         UpdateRadar();
 
         playerWithRadar.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
+        otherPlayer.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
 
         if (MapManager.instance.enemyType == EnemyType.Wolf)
         {
