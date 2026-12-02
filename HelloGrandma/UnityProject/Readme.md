@@ -1,119 +1,100 @@
-# Hello, Grandma! — Cooperative 2D Adventure
+# Hello, Grandma! — Online Co-op Adventure
 
-A **2D cooperative exploration and survival game** developed with **Unity and C#**. Designed for two players, the game combines procedural map generation, multiplayer networking, resource management, crafting, and enemy AI.
+**Hello, Grandma!** is a 2D online cooperative exploration and survival game developed with **Unity and C#** for two players. Explore a procedurally generated forest, gather resources, craft items and work together to deliver two bouquets of flowers to Grandma while avoiding a dangerous wolf.
 
-Players must explore a mysterious forest, collect resources, overcome obstacles, and work together to deliver a bouquet of flowers to Grandma while avoiding a dangerous wolf.
+> **Development status:** Playable alpha. Core gameplay and online multiplayer systems are implemented, with ongoing testing, balancing and polish.
 
-> **Status:** In development. Core gameplay systems are being implemented and refined.
+## Gameplay
 
-## Overview
+Each match takes place in a randomly generated **7 × 7 grid of 49 interconnected zones**. Players share the same world but can explore independently, manage their own inventories and cooperate using complementary abilities.
 
-Each match generates a new **7 × 7 grid-based world**, consisting of 49 interconnected zones. The map layout and the distribution of resources and special elements change between matches.
+- **Gardener:** Crafts bouquets from flowers and starts with a Radar to track the wolf.
+- **Builder:** Crafts logs from branches to build bridges across rivers and starts with a Map to explore surrounding zones.
 
-Both players share the same world but can explore different areas independently. They must coordinate their actions, manage their individual inventories, and use their respective roles to progress.
+To win, players must deliver **two bouquets (20 flowers each)** to Grandma's House. They can also collect Ancient Relics, unlock the special chest in the Ruins, trade with the Village and recover stolen resources from the wolf's den.
 
-The main objective is to craft a bouquet of flowers and deliver it to Grandma's House. Along the way, players must cross rivers, gather resources, interact with different zones, and avoid the wolf.
+## Features
 
-Exploration also offers optional challenges, such as finding three Ancient Relics scattered throughout the map to unlock a special chest in the Ruins.
+### Online multiplayer
 
-## Implemented Systems
+- Two-player online co-op using Unity Relay and Netcode for GameObjects.
+- Host and join sessions using a join code.
+- Role selection lobby, player names and connection latency display.
+- Shared world state with server-authoritative gameplay operations.
+- Synchronized inventories, item interactions, crafting, trading and match progression.
+- Network-aware scene transitions, disconnection handling and return to the main menu.
 
-- **Procedural Map Generation** — Randomised 7 × 7 map with placement constraints for special zones and gameplay elements.
-- **Cooperative Multiplayer** — Multiplayer networking implemented with Unity Netcode for GameObjects.
-- **Zone-based Exploration** — Players can move independently between interconnected zones.
-- **Shared World State** — Both players interact with the same generated world and its shared elements.
-- **Player Roles** — Gardener and Builder, each with exclusive crafting abilities and different starting equipment.
-- **Inventory System** — Individual player inventories with limited capacity and item management.
-- **Item Transfer and Storage** — Players can deposit and retrieve items through shared chests.
-- **Crafting System** — Role-specific recipes, including Bouquets from Flowers and Logs from Branches.
-- **Interactive Chests** — Chests provide item storage and loot, with special rewards available in the Ruins.
-- **Trading System** — Players can buy and sell items using Coins in the Village.
-- **Wolf AI** — Enemy behaviour with prioritised objectives, pathfinding, player detection, chasing, and item stealing.
-- **Buff System** — Special items provide temporary or passive gameplay advantages.
-- **Ancient Relics** — Three randomly distributed relics are required to unlock the special Ruins chest.
-- **Zone-specific Mechanics** — Different zone types provide unique interactions, resources, obstacles, and challenges.
-- **Map and Radar UI** — Role-specific tools provide information about the surrounding areas and the wolf's proximity.
+### World and gameplay systems
 
-## Gameplay Loop
-
-1. Explore the randomly generated forest.
-2. Search zones, interact with objects, and collect resources.
-3. Manage inventories and store items in shared chests.
-4. Use role-specific crafting abilities to create essential items.
-5. Avoid the wolf and use available resources to survive.
-6. Cooperate to overcome obstacles and progress through the map.
-7. Craft the bouquet and reach Grandma's House together.
-
-Players can also explore the Ruins and collect Ancient Relics to unlock additional rewards.
-
-## Key Gameplay Mechanics
-
-### Player Roles
-
-- **Gardener:** Specialises in Flowers, can craft the Bouquet, and starts with a Radar.
-- **Builder:** Specialises in construction, can craft Logs to cross rivers, and starts with a Map.
-
-Only the corresponding role can craft its exclusive items.
+- **Procedural generation:** Randomized map layouts, resource distribution and special-zone placement constraints.
+- **Zone-based exploration:** Independent player movement, rivers, bridges, swamps, ruins, villages and other interactive locations.
+- **Inventory and storage:** Limited inventory capacity, shared chests, item transfers and validation of quantities and available space.
+- **Role-specific crafting:** Complementary recipes for bouquets and logs.
+- **Village economy:** Buy and sell items with coins, shared shop stock and transaction validation.
+- **Ancient Relics:** Collect three relics to unlock a special chest containing unique rewards.
+- **Buffs and special items:** Agility Potion, Luck Potion and Ancestral Necklace provide movement or survival advantages.
+- **Resource recovery:** Periodic checks replenish essential resources when necessary to help prevent unwinnable matches.
+- **Victory system:** Shared objective tracking and end-of-match flow.
 
 ### Wolf AI
 
-The wolf moves around the map following a priority-based behaviour system:
+The wolf navigates the generated world using BFS pathfinding and a priority-based behaviour system:
 
-1. Return to its den when it needs to store stolen items.
-2. Search for Meat.
-3. Detect and chase players.
-4. Move randomly when no higher-priority objective is available.
+1. Return to its den to store stolen items.
+2. Pursue meat used as a distraction.
+3. Detect and chase nearby players.
+4. Roam the forest when no higher-priority target is available.
 
-When it catches a player, it can steal a random number of items from their inventory before returning to its den.
+When the wolf catches a player, it can steal resources and carry them back to its den. Players can use meat to distract it, special items to protect themselves and the Radar to track its behaviour.
 
-### Ancient Relics and Ruins
+### User interface and presentation
 
-Three Ancient Relics are randomly distributed throughout eligible zones. Players can collect them and use them to unlock the special chest in the Ruins.
+- Main menu with a layered forest parallax background and ambient audio.
+- Online session creation and joining interface.
+- Player name customization and cooperative role selection.
+- Inventory, chest, crafting and trading interfaces with contextual feedback.
+- Item tooltips and descriptions.
+- Map coordinates and Radar information, including the wolf's current behaviour.
+- End-of-match and disconnection messages.
 
-The chest contains Coins and a random selection of special rewards, including the Agility Potion, Luck Potion, and Ancestral Necklace.
+## Technical overview
 
-### Buffs and Special Items
+The game uses a **host-client architecture**, with Unity Relay providing online connectivity. Important shared gameplay operations are handled by the server, including trading and inventory-related validation.
 
-Special items provide additional gameplay effects:
+The project brings together procedural generation, grid-based pathfinding, enemy AI, resource management and networked gameplay systems within a single cooperative experience.
 
-- **Agility Potion:** Increases movement speed.
-- **Luck Potion:** Provides a chance to prevent the wolf from stealing items after catching a player.
-- **Ancestral Necklace:** Provides protection against the wolf and the Swamp.
+| Technology | Purpose |
+| --- | --- |
+| Unity 6.3 | Game engine |
+| C# | Gameplay and system development |
+| Universal Render Pipeline (URP) | 2D rendering |
+| Netcode for GameObjects | Multiplayer synchronization and RPCs |
+| Unity Transport | Network communication |
+| Unity Relay | Online connectivity through join codes |
+| Unity Authentication | Player authentication for online services |
+| Input System | Player input |
+| UGUI and TextMeshPro | User interface |
+| BFS | Grid-based pathfinding |
+| Git and GitHub | Version control |
 
-## In Development
+## How to play
 
-The project is still under development. Further work includes:
+1. One player creates an online session from the main menu.
+2. Share the generated join code with the second player.
+3. Join the session and select complementary roles.
+4. Explore the forest, gather resources and cooperate to overcome obstacles.
+5. Deliver two bouquets to Grandma to complete the match.
 
-- Refining and balancing gameplay mechanics.
-- Improving UI feedback and audiovisual presentation.
-- Testing multiplayer synchronisation and edge cases.
-- Refining the overall gameplay experience.
-- Completing and polishing the remaining gameplay and match-flow elements.
+## Project status
 
-## Technologies
+The core gameplay loop is playable, from creating an online session to completing the cooperative objective. Ongoing development focuses on multiplayer testing, gameplay balance, UI refinement and overall polish.
 
-- **Unity 6.3**
-- **C#**
-- **Unity Netcode for GameObjects**
-- **Unity Transport**
-- **Procedural Generation**
-- **Object-Oriented Programming**
-- **Pathfinding (BFS)**
+## Project structure
 
-## Project Structure
+The Unity project is located in [`ConcursilloV3/ZoneGame`](https://github.com/ARNII05/Unity-Personal-Projects/tree/main/ConcursilloV3/ZoneGame).
 
-The Unity project is located in:
+Gameplay scripts, scenes, prefabs, assets and project settings are organized within the Unity project.
 
-`ConcursilloV3/ZoneGame`
+## About the project
 
-Gameplay scripts, prefabs, scenes, and project settings are organised within the Unity project.
-
-## Goal of the Project
-
-This is a personal game-development project focused on gaining practical experience with **Unity, C#, multiplayer networking, procedural generation, AI behaviour, gameplay systems, and software architecture**.
-
-It also serves as an opportunity to design and develop interconnected systems that work together in a cooperative multiplayer environment.
-
-## Repository
-
-[Browse the ZoneGame project files](https://github.com/ARNII05/Unity-Personal-Projects/tree/main/ConcursilloV3/ZoneGame)
+Hello, Grandma! is a personal game development project focused on building a complete cooperative multiplayer experience and gaining practical experience with C#, software architecture, network synchronization, procedural generation, AI and interconnected gameplay systems.
