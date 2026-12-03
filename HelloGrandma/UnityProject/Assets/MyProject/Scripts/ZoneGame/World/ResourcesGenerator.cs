@@ -305,26 +305,27 @@ public class ResourcesGenerator : MonoBehaviour
 
         int itemsToAdd = Random.Range(0, 100) switch
         {
-            < 55 => 1, //55% chance to add 1 item
-            < 90 => 2, //35% chance to add 2 items
-            _ => 3 //10% chance to add 3 items
+            < 50 => 1, 
+            _ => 2,
         };
 
         HashSet<ItemType> addedItems = new();
 
+        ItemType itemToAdd = MapManager.Instance.enemyType switch
+        {
+            EnemyType.Owl => ItemType.AncestralTalisman,
+            _ => ItemType.AncestralNecklace
+        };
+
         ruins.chestInventory.Add(ItemType.Coin, Random.Range(1, 11));
+        ruins.chestInventory.Add(itemToAdd, 1);
 
         for (int i = 0; i < itemsToAdd; i++)
         {
             ItemType item = Random.Range(0, 100) switch
             {
                 < 40 => ItemType.AgilityPotion,
-                < 75 => ItemType.LuckPotion, 
-                _ => MapManager.Instance.enemyType switch 
-                {
-                    EnemyType.Owl => ItemType.AncestralTalisman,
-                    _ => ItemType.AncestralNecklace
-                }
+                _ => ItemType.LuckPotion,
             };
 
             if (!addedItems.Add(item))
