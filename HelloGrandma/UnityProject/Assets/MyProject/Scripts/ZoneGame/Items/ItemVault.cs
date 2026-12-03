@@ -41,6 +41,7 @@ public static class ItemVault
             ItemType.PurificationFragment => "Fragmento de Purificación",
             ItemType.PurificationAmulet => "Amuleto de Purificación",
             ItemType.RunicKey => "Llave rúnica",
+            ItemType.AncestralTalisman => "Talismán Ancestral",
             ItemType.Bestiary => "Libro de las Bestias",
             ItemType.Map => "Mapa",
             ItemType.AncientRelic => "Reliquia Antigua",
@@ -63,6 +64,7 @@ public static class ItemVault
             ItemType.PurificationFragment => "Un fragmento extraño para poder fabricar el Amuleto de Purificación",
             ItemType.PurificationAmulet => "Un amuleto para poder purificar la maldición del búho",
             ItemType.RunicKey => "Una antigua llave mágica capaz de romper una barrera de rocas malditas.",
+            ItemType.AncestralTalisman => $"{GetBuffValue(itemType, BuffApplierType.Owl)}% de probabilidad de purificar la maldición del búho automáticamente.",
             ItemType.Log => "Permite cruzar los ríos.",
             ItemType.Bestiary => "Un libro mágico que muestra información sobre el estado y la actividad de los enemigos.",
             ItemType.Map => "Muestra las zonas adyacentes a tu posición.",
@@ -92,6 +94,7 @@ public static class ItemVault
             ItemType.Map => "Objeto de ayuda",
             ItemType.AncientRelic => "Objeto de misión",
             ItemType.AncestralNecklace => "Objeto de protección",
+            ItemType.AncestralTalisman => "Objeto de protección",
             ItemType.AgilityPotion => "Consumible",
             ItemType.LuckPotion => "Consumible",
             _ => ""
@@ -166,6 +169,7 @@ public static class ItemVault
             ItemType.AgilityPotion => true,
             ItemType.LuckPotion => true,
             ItemType.AncestralNecklace => true,
+            ItemType.AncestralTalisman => true,
             _ => false
         };
     }
@@ -178,6 +182,7 @@ public static class ItemVault
             (ItemType.AncestralNecklace, BuffApplierType.Swamp) => 25,
             (ItemType.AgilityPotion, BuffApplierType.Movement) => 10,
             (ItemType.LuckPotion, BuffApplierType.Wolf) => 15,
+            (ItemType.AncestralTalisman, BuffApplierType.Owl) => 30,
             _ => 0
         };
     }
@@ -200,7 +205,8 @@ public enum ItemType
     LuckPotion,
     PurificationFragment,
     PurificationAmulet,
-    RunicKey
+    RunicKey,
+    AncestralTalisman
 }
 
 public enum BuffApplierType
@@ -209,4 +215,5 @@ public enum BuffApplierType
     Wolf,
     Swamp,
     Movement,
+    Owl,
 }

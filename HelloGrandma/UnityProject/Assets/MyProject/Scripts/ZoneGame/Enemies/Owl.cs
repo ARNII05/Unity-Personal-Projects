@@ -146,8 +146,32 @@ public class Owl : NetworkBehaviour
             State.Value = OwlState.Resting;
             ResetCurseTimer();
         }
+        else
+        {
+            StartCoroutine(ClearCurseByAmulet());
+        }
 
         isPreparingCurse = false;
+    }
+
+    private IEnumerator ClearCurseByAmulet()
+    {
+        if (!CanPurify(player1) && !CanPurify(player2))
+            yield break;
+
+        yield return new WaitForSeconds(5f);
+
+        if (!isCurseActive)
+            yield break;
+
+        ClearCursedZonesRpc();
+    }
+
+    private bool CanPurify(Player player)
+    {
+        ItemType itemType = player.inventory.TryToGet(ItemType.AncestralTalisman, ItemVault.IsBuff(ItemType.AncestralTalisman));
+
+        return Random.Range(0, 100) < ItemVault.GetBuffValue(itemType, BuffApplierType.Owl);
     }
 
     private bool HasAvailableExit(Vector2Int playerPos, HashSet<Vector2Int> cursed)

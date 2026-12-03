@@ -23,7 +23,7 @@ public class ResourcesGenerator : MonoBehaviour
     private List<Vector2Int> momPart = new();
     private readonly List<Vector2Int> allMap = new();
 
-    private List<Vector2Int> allMapToSearch = new();
+    private readonly List<Vector2Int> allMapToSearch = new();
     private List<Vector2Int> momPartToSearch = new();
 
     private Player localPlayer;
@@ -318,9 +318,13 @@ public class ResourcesGenerator : MonoBehaviour
         {
             ItemType item = Random.Range(0, 100) switch
             {
-                < 40 => ItemType.AgilityPotion, //40% chance to add Agility Potion
-                < 75 => ItemType.LuckPotion, //35% chance to add Luck Potion
-                _ => ItemType.AncestralNecklace //25% chance to add Ancestral Necklace
+                < 40 => ItemType.AgilityPotion,
+                < 75 => ItemType.LuckPotion, 
+                _ => MapManager.Instance.enemyType switch 
+                {
+                    EnemyType.Owl => ItemType.AncestralTalisman,
+                    _ => ItemType.AncestralNecklace
+                }
             };
 
             if (!addedItems.Add(item))
@@ -332,7 +336,6 @@ public class ResourcesGenerator : MonoBehaviour
             ruins.chestInventory.Add(item, 1);
         }
     }
-
 
     private InitialItemsResult SetInitialItems(
         ChestItems item,

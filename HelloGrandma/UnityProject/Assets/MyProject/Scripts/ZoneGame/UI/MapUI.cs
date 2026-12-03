@@ -221,14 +221,14 @@ public class MapUI : MonoBehaviour
         Vector2Int startPos = MapManager.Instance.startPos;
         EnemyType enemyType = MapManager.instance.enemyType;
 
-        p1Coordinates.text = $"Y: {playerPos.y + 1} X: {playerPos.x + 1}";
-        p2Coordinates.text = $"Y: {otherPlayerPos.y + 1} X: {otherPlayerPos.x + 1}";
+        p1Coordinates.text = $"X: {playerPos.x + 1} Y: {playerPos.y + 1}";
+        p2Coordinates.text = $"X: {otherPlayerPos.x + 1} Y: {otherPlayerPos.y + 1}";
 
-        grandmaHouseCoordinates.text = $"Y: {grandmaHousePos.y + 1} X: {grandmaHousePos.x + 1}";
+        grandmaHouseCoordinates.text = $"X: {grandmaHousePos.x + 1} Y: {grandmaHousePos.y + 1}";
         enemyCoordinates.text = enemyType == EnemyType.Wolf
-            ? $"Y: {wolfDenPos.y + 1} X: {wolfDenPos.x + 1}"
+            ? $"X: {wolfDenPos.x + 1} Y: {wolfDenPos.y + 1}"
             : GetNearestFragment();
-        momHouseCoordinates.text = $"Y: {startPos.y + 1} X: {startPos.x + 1}";
+        momHouseCoordinates.text = $"X: {startPos.x + 1} Y: {startPos.y + 1}";
     }
 
     private string GetNearestFragment()
@@ -259,7 +259,7 @@ public class MapUI : MonoBehaviour
 
         return nearestDistance == new Vector2Int(-1, -1)
             ? "Sin fragmentos"
-            : $"Y: {nearestDistance.y + 1} X: {nearestDistance.x + 1}";
+            : $"X: {nearestDistance.x + 1} Y: {nearestDistance.y + 1}";
     }
 
     private void UpdateZoneIcons()

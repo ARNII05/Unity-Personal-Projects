@@ -44,7 +44,7 @@ public class AncientChestUI : MonoBehaviour
         TMP_Text mainText = ancientChestUI.transform.Find("MainText").GetComponent<TMP_Text>();
         TMP_Text itemAmountText = ancientChestUI.transform.Find("ItemBox").GetComponentInChildren<TMP_Text>();
 
-        mainText.text = $"Se necesitan {ancientRelicsPerChest} reliquias para abrir el cofre ancestral";
+        mainText.text = $"Se necesitan {ancientRelicsPerChest} reliquia(s) para abrir el cofre ancestral";
         itemAmountText.text = $"{amountOfAncientRelics} / {ancientRelicsPerChest}";
     }
 
