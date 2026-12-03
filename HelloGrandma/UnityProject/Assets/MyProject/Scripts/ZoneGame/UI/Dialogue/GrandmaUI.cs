@@ -19,7 +19,7 @@ public class GrandmaUI : NetworkBehaviour
     private Player player;
     private Player otherPlayer;
 
-    private int bouquetCount = 0;
+    private int bouquetCount = 0, playersAtGrandma;
 
     private bool initialized, uiReady;
 
@@ -94,13 +94,29 @@ public class GrandmaUI : NetworkBehaviour
             player.inventory.GetAmount(ItemType.Bouquet) +
             otherPlayer.inventory.GetAmount(ItemType.Bouquet);
 
-        UpdateBouquetCountClientRpc(bouquetCount);
+        ZoneData[,] map = MapManager.Instance.map;
+
+        Vector2Int playerPos = player.NetworkMapPos.Value;
+        Vector2Int otherPlayerPos = otherPlayer.NetworkMapPos.Value;
+
+        playersAtGrandma = 0;
+
+        if (map[playerPos.y, playerPos.x].type == ZoneType.GrandmaHouse)
+            playersAtGrandma++;
+
+        if (map[otherPlayerPos.y, otherPlayerPos.x].type == ZoneType.GrandmaHouse)
+            playersAtGrandma++;
+
+        UpdateBouquetCountClientRpc(bouquetCount, playersAtGrandma);
     }
 
     [Rpc(SendTo.Everyone)]
-    private void UpdateBouquetCountClientRpc(int newBouquetCount)
+    private void UpdateBouquetCountClientRpc(
+        int newBouquetCount,
+        int newPlayersAtGrandma)
     {
         bouquetCount = newBouquetCount;
+        playersAtGrandma = newPlayersAtGrandma;
 
         UpdateGrandmaPanel();
     }
@@ -112,14 +128,13 @@ public class GrandmaUI : NetworkBehaviour
 
         int bouquetsToWin = CraftingSystem.BouquetsToWin;
 
-        bool canWin = CanWin(bouquetCount, bouquetsToWin);
+        bool canWin =
+            bouquetCount >= bouquetsToWin &&
+            playersAtGrandma == 2;
 
-        requirement1.text = $" ->    {bouquetCount} / {bouquetsToWin}";
+        requirement1.text = $" -> {bouquetCount} / {bouquetsToWin}";
 
-        requirement2.text =
-            player.NetworkMapPos.Value != otherPlayer.NetworkMapPos.Value
-            ? " -> 1 / 2"
-            : $" -> 2 / 2";
+        requirement2.text = $" -> {playersAtGrandma} / 2";
 
         denyTextObj.SetActive(!canWin);
         acceptBtn.interactable = canWin;

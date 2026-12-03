@@ -28,7 +28,6 @@ public struct PlayerStatsData : INetworkSerializeByMemcpy
     public int ItemsCollected;
     public int ItemsCrafted;
     public int ZonesExplored;
-    public int TimesRobbed;
     public int LostObjectsCount;
     public int PurificationFragmentsCollected;
 
@@ -38,7 +37,6 @@ public struct PlayerStatsData : INetworkSerializeByMemcpy
         {
             ItemsCollected,
             ZonesExplored,
-            TimesRobbed,
             LostObjectsCount,
             ItemsCrafted
         };

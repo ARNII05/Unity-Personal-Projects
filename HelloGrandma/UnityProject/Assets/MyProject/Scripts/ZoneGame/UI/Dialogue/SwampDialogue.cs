@@ -8,7 +8,7 @@ public class SwampDialogue : MonoBehaviour
 
     private GameObject stolenItemBox, recoverItemBox, itemRecovered, stolenItems;
 
-    private TextMeshProUGUI recoverSwampMsg, stolenSwampMsg;
+    private TextMeshProUGUI recoverSwampMsg, countStolenText;
 
     private Image stolenItemBoxItemImg, recoverItemBoxItemImg;
 
@@ -17,9 +17,9 @@ public class SwampDialogue : MonoBehaviour
         swampDialogue.SetActive(false);
 
         stolenItemBox = swampDialogue.transform.Find("StolenItemBox").gameObject;
-        stolenSwampMsg = stolenItemBox.transform.Find("SwampMsg").GetComponent<TextMeshProUGUI>();
         stolenItems = stolenItemBox.transform.Find("StolenItems").gameObject;
         stolenItemBoxItemImg = stolenItems.transform.Find("ItemImage").GetComponent<Image>();
+        countStolenText = stolenItemBoxItemImg.transform.GetComponentInChildren<TextMeshProUGUI>();
 
         recoverItemBox = swampDialogue.transform.Find("RecoverItemBox").gameObject;
         itemRecovered = recoverItemBox.transform.Find("ItemRecovered").gameObject;
@@ -31,11 +31,11 @@ public class SwampDialogue : MonoBehaviour
     {
         swampDialogue.SetActive(true);
         stolenItems.SetActive(items.Length > 0);
-        stolenSwampMsg.gameObject.SetActive(items.Length <= 0);
 
         for (int i = 0; i < items.Length; i++)
         { 
             stolenItemBoxItemImg.sprite = ItemVault.GetItemSprite(items[i]);
+            countStolenText.text = $"x{amount[i]}";
         }
     }
 

@@ -10,6 +10,8 @@ public class EndgameUI : NetworkBehaviour
 
     private TMP_Text gardenerName, builderName, timeUsed;
 
+    public bool IsOpen => endgameUI != null && endgameUI.activeSelf;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)

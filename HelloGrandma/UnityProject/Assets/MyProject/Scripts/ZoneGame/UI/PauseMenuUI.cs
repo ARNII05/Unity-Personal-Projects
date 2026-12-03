@@ -26,6 +26,11 @@ public class PauseMenuUI : MonoBehaviour
 
     public void ShowPauseMenu()
     {
+        Debug.Log($"Pause requested with LocalState: {player.LocalState}");
+
+        if (EndgameUI.Instance != null && EndgameUI.Instance.IsOpen)
+            return;
+
         if (player.LocalState is
             PlayerState.CaughtByWolf or PlayerState.Transitioning
             or PlayerState.Endgame)

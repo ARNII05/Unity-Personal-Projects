@@ -31,7 +31,7 @@ public class BestiaryUI : MonoBehaviour
         Instance = this;
     }
 
-    void Start()
+    private void Start()
     {
         wolf = GameObject.Find("WolfManager").GetComponent<Wolf>();
         owl = GameObject.Find("OwlManager").GetComponent<Owl>();
@@ -39,32 +39,16 @@ public class BestiaryUI : MonoBehaviour
         bestiaryUI = transform.Find("BestiaryUI").gameObject;
         owlObj = bestiaryUI.transform.Find("Owl").gameObject;
         wolfObj = bestiaryUI.transform.Find("Wolf").gameObject;
-        
+
         bestiaryUI.SetActive(false);
         owlObj.SetActive(false);
         wolfObj.SetActive(false);
-
-        if (MapManager.instance.enemyType == EnemyType.Wolf)
-        {
-            wolfObj.SetActive(true);
-            infoText = wolfObj.transform.Find("InfoText").GetComponent<TextMeshProUGUI>();
-            enemyStatusText = wolfObj.transform.Find("EnemyStatusText").GetComponent<TextMeshProUGUI>();
-            extraInfoText = wolfObj.transform.Find("ExtraInfoText").GetComponent<TextMeshProUGUI>();
-            return;
-        }
-        
-        if (MapManager.instance.enemyType == EnemyType.Owl)
-        {
-            owlObj.SetActive(true);
-            infoText = owlObj.transform.Find("InfoText").GetComponent<TextMeshProUGUI>();
-            enemyStatusText = owlObj.transform.Find("EnemyStatusText").GetComponent<TextMeshProUGUI>();
-            extraInfoText = owlObj.transform.Find("ExtraInfoText").GetComponent<TextMeshProUGUI>();
-        }
     }
 
     public void Init(Player player)
     {
         playerWithBestiary = player;
+        SetupEnemyUI();
         Player otherPlayer = MapManager.instance.GetOtherPlayer(playerWithBestiary);
         UpdateBestiary();
 
@@ -81,6 +65,26 @@ public class BestiaryUI : MonoBehaviour
         }
 
         owl.State.OnValueChanged += OnOwlStateChanged;
+    }
+
+    private void SetupEnemyUI()
+    {
+        bool isWolf = MapManager.Instance.enemyType == EnemyType.Wolf;
+
+        wolfObj.SetActive(isWolf);
+        owlObj.SetActive(!isWolf);
+
+        Transform enemyObj = isWolf
+            ? wolfObj.transform
+            : owlObj.transform;
+
+        infoText = enemyObj.Find("InfoText").GetComponent<TextMeshProUGUI>();
+
+        enemyStatusText = enemyObj.Find("EnemyStatusText")
+            .GetComponent<TextMeshProUGUI>();
+
+        extraInfoText = enemyObj.Find("ExtraInfoText")
+            .GetComponent<TextMeshProUGUI>();
     }
 
     private void InitWolfDenInventory()
