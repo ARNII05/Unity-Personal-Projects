@@ -20,14 +20,7 @@ public class OwlUI : MonoBehaviour
 
     public void PlayCurseEndAnimation(bool isTalisman)
     {
-        if (isTalisman)
-        {
-            animator.Play(CurseEndTalismanHash, 0, 0f);
-        }
-        else
-        {
-            animator.Play(CurseEndHash, 0, 0f);
-        }
+        animator.Play(isTalisman ? CurseEndTalismanHash : CurseEndHash, 0, 0f);
     }
 
     public void PlayOwlPurificationSound()
