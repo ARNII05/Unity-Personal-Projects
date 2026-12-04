@@ -526,7 +526,22 @@ public class Wolf : NetworkBehaviour
             BuffApplierType.Wolf
         );
 
-        return Random.Range(0, 100) >= protection;
+        if (Random.Range(0, 100) < protection)
+        {
+            ShowNecklaceProtectionRpc(
+                RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp)
+            );
+
+            return false;
+        }
+
+        return true;
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void ShowNecklaceProtectionRpc(RpcParams rpcParams = default)
+    {
+        AncestralNecklaceUI.Instance.PlayAnimation(true);
     }
 
     private struct ItemsStolenResult

@@ -44,5 +44,6 @@ public enum SFXType
     MapOpen,
     OwlCurse,
     OwlPurification,
-    BreakingCursedRocks
+    BreakingCursedRocks,
+    AncestralNecklaceProtection,
 }

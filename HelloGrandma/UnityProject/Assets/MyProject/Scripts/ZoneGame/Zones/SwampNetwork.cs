@@ -23,6 +23,24 @@ public class SwampNetwork : NetworkBehaviour
         swampDialogue = GetComponent<SwampDialogue>();
     }
 
+    public IEnumerator ShowNecklaceProtection(Player player)
+    {
+        while (player.State.Value == PlayerState.Transitioning)
+        {
+            yield return null;
+        }
+
+        ShowNecklaceProtectionRpc(
+                RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp)
+            );
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void ShowNecklaceProtectionRpc(RpcParams rpcParams = default)
+    {
+        AncestralNecklaceUI.Instance.PlayAnimation();
+    }
+
     public void TryToGetStolenItems(int probToRecoverItem, Vector2Int swampPos, ulong id)
     {
         if (!IsServer)

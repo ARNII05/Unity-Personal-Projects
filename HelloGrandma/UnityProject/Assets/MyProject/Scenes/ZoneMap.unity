@@ -14327,7 +14327,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -6367637764002013411, guid: 042eac81d2bac574e9ad88d2ecf57a2f, type: 3}
+  m_Sprite: {fileID: -1788626132936788117, guid: 042eac81d2bac574e9ad88d2ecf57a2f, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -29142,6 +29142,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1392516029}
   - component: {fileID: 1392516030}
+  - component: {fileID: 1392516031}
   m_Layer: 5
   m_Name: AncestralNecklaceProtectionFXPanel
   m_TagString: Untagged
@@ -29191,6 +29192,18 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &1392516031
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392516028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 596be6e20cbdb874a92f90f5baf6eac9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: '::'
 --- !u!1 &1399137876
 GameObject:
   m_ObjectHideFlags: 0
@@ -45536,7 +45549,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.3038541, y: 0.16214815}
   m_AnchorMax: {x: 0.3038541, y: 0.16214815}
-  m_AnchoredPosition: {x: -27.878204, y: 13.9123535}
+  m_AnchoredPosition: {x: -27.878174, y: 13.9123535}
   m_SizeDelta: {x: 226, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &2133658576

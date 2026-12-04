@@ -246,7 +246,7 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
                 
-                //startPos = GoTo(ZoneType.Ruins, startPos);
+                //startPos = GoTo(ZoneType.Swamp, startPos);
                 
                 
                 /*

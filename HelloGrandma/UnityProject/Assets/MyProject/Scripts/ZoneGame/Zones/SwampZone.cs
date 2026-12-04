@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
+using Unity.Netcode;
 using UnityEngine;
 
 public class SwampZone : MonoBehaviour
@@ -36,7 +37,14 @@ public class SwampZone : MonoBehaviour
             BuffApplierType.Swamp
         );
 
-        return Random.Range(0, 100) >= protection;
+        if (Random.Range(0, 100) < protection)
+        {
+            StartCoroutine(SwampNetwork.Instance.ShowNecklaceProtection(player));
+
+            return false;
+        }
+
+        return true;
     }
 
     private void ChooseItemToSteal(Player player, Vector2Int swampPos)
