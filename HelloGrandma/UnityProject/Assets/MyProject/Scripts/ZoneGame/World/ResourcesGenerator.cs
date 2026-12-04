@@ -72,9 +72,9 @@ public class ResourcesGenerator : MonoBehaviour
 
         localPlayer = MapManager.Instance.GetLocalPlayer();
 
-        const int extraFlowers = 15;
-        const int extraBranches = 18;
-        const int totalBranchesToCraft = CraftingSystem.branchesForLog * 7 + extraBranches;
+        const int extraFlowers = 5;
+        const int extraBranches = 12;
+        const int totalBranchesToCraft = CraftingSystem.branchesForLog * 4 + extraBranches;
         const int totalFlowersToCraft = CraftingSystem.flowersForBouquet * CraftingSystem.BouquetsToWin + extraFlowers;
 
         mapHeight = MapManager.mapHeight;

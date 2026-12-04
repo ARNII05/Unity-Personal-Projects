@@ -4,6 +4,7 @@ using UnityEngine;
 public class OwlUI : MonoBehaviour
 {
     private static readonly int CurseEndHash = Animator.StringToHash("CurseEnd");
+    private static readonly int CurseEndTalismanHash = Animator.StringToHash("CurseEndTalisman");
     private static readonly int CurseStartHash = Animator.StringToHash("CurseStart");
     private Animator animator;
 
@@ -17,23 +18,30 @@ public class OwlUI : MonoBehaviour
         animator.Play(CurseStartHash, 0, 0f);
     }
 
-    public void PlayCurseEndAnimation()
+    public void PlayCurseEndAnimation(bool isTalisman)
     {
-        animator.Play(CurseEndHash, 0, 0f);
-    }
-
-    public void PlayOwlCurseSound()
-    {
-        AudioManager.Instance.PlaySFXSound(
-            GameSounds.GetSFXSound(SFXType.OwlCurse),
-            volume: 0.4f
-        );
+        if (isTalisman)
+        {
+            animator.Play(CurseEndTalismanHash, 0, 0f);
+        }
+        else
+        {
+            animator.Play(CurseEndHash, 0, 0f);
+        }
     }
 
     public void PlayOwlPurificationSound()
     {
         AudioManager.Instance.PlaySFXSound(
             GameSounds.GetSFXSound(SFXType.OwlPurification),
+            volume: 0.4f
+        );
+    }
+
+    public void PlayOwlCurseSound()
+    {
+        AudioManager.Instance.PlaySFXSound(
+            GameSounds.GetSFXSound(SFXType.OwlCurse),
             volume: 0.4f
         );
     }

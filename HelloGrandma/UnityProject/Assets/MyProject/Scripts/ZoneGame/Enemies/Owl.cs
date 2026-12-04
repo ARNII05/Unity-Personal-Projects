@@ -164,7 +164,7 @@ public class Owl : NetworkBehaviour
         if (!isCurseActive)
             yield break;
 
-        ClearCursedZonesRpc();
+        ClearCursedZonesRpc(isTalisman: true);
     }
 
     private bool CanPurify(Player player)
@@ -600,9 +600,9 @@ public class Owl : NetworkBehaviour
     }
 
     [Rpc(SendTo.Everyone)]
-    private void ClearCursedZonesRpc()
+    private void ClearCursedZonesRpc(bool isTalisman = false)
     {
-        owlUI.PlayCurseEndAnimation();
+        owlUI.PlayCurseEndAnimation(isTalisman);
 
         Debug.Log($"Zones have been purificated");
 
