@@ -819,6 +819,15 @@ public class Player : NetworkBehaviour
         ulong playerId,
         SelectionRolType selectionRolType)
     {
+        if (RoleSelectorUI.Instance == null ||
+            !RoleSelectorUI.Instance.IsPlayerInitialized ||
+            MapManager.Instance == null ||
+            MapManager.Instance.Player1 == null ||
+            MapManager.Instance.GetPlayerById(playerId) == null)
+        {
+            return;
+        }
+
         RoleSelectorUI.Instance.CommonActions(
             playerId,
             playerRole,

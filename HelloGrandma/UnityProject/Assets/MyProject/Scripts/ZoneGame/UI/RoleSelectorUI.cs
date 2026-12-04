@@ -214,27 +214,39 @@ public class RoleSelectorUI : MonoBehaviour
         confirmButton.SetActive(!selected);
     }
 
-    public void CommonActions(ulong playerId, PlayerRole playerRole, SelectionRolType selectionRolType)
+    public void CommonActions(
+        ulong playerId,
+        PlayerRole playerRole,
+        SelectionRolType selectionRolType)
     {
-        Debug.Log(
-            $"PlayerId: {playerId}, " +
-            $"PlayerWhoCalled: {MapManager.Instance.GetPlayerById(playerId)}, " +
-            $"Player1: {MapManager.Instance.Player1}, " +
-            $"Player2: {MapManager.Instance.Player2}"
-        );
-
         Player playerWhoCalled = MapManager.Instance.GetPlayerById(playerId);
-        
+
         bool isSelectionType = selectionRolType == SelectionRolType.Select;
 
-        TextMeshProUGUI playerRolNameText;
+        Debug.Log($"PlayerWhoCalled null: {playerWhoCalled == null}");
+        Debug.Log($"Player1 null: {MapManager.Instance.Player1 == null}");
 
-        if (playerWhoCalled.OwnerClientId == MapManager.Instance.Player1.OwnerClientId)
-            playerRolNameText = player1Box.transform.GetChild(0).Find("RolName").GetComponent<TextMeshProUGUI>();
-        else
-            playerRolNameText = player2Box.transform.GetChild(0).Find("RolName").GetComponent<TextMeshProUGUI>();
+        bool isPlayer1 = playerWhoCalled.OwnerClientId ==
+                         MapManager.Instance.Player1.OwnerClientId;
 
-        playerRolNameText.text = isSelectionType ? (playerRole == PlayerRole.Builder ? "Constructor" : "Jardinero") : "Sin escoger";
+        GameObject box = isPlayer1 ? player1Box : player2Box;
+
+        Debug.Log($"Box null: {box == null}");
+
+        Transform child = box.transform.GetChild(0);
+
+        Transform roleName = child.Find("RolName");
+
+        Debug.Log($"RolName null: {roleName == null}");
+
+        TextMeshProUGUI playerRolNameText =
+            roleName.GetComponent<TextMeshProUGUI>();
+
+        Debug.Log($"TMP null: {playerRolNameText == null}");
+
+        playerRolNameText.text = isSelectionType
+            ? (playerRole == PlayerRole.Builder ? "Constructor" : "Jardinero")
+            : "Sin escoger";
     }
 
     public void UpdatePlayerBoxes()

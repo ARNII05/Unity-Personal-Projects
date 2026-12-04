@@ -23,7 +23,6 @@ public class SwampZone : MonoBehaviour
         if (!CanStealItems(player))
             return;
 
-        hasEnteredOnSwamp = true;
         ChooseItemToSteal(player, position);
     }
 
@@ -31,6 +30,8 @@ public class SwampZone : MonoBehaviour
     {
         if (!player.IsServer || hasEnteredOnSwamp)
             return false;
+
+        hasEnteredOnSwamp = true;
 
         int protection = ItemVault.GetBuffValue(
             player.inventory.TryToGet(ItemType.AncestralNecklace, ItemVault.IsBuff(ItemType.AncestralNecklace)),
