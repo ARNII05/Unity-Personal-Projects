@@ -523,14 +523,14 @@ public class Player : NetworkBehaviour
     public void SendItemsToPlayerServerRpc(ItemType item, int amount)
     {
         if (!chestTransferSystem.TrySendItemsToPlayer(
-                item, ref amount, out Vector2Int pos))
+                item, amount, out Vector2Int pos, out int finalAmount))
             return;
 
         SetInventory();
 
         ReproduceSFXSoundClientRpc(SFXType.ItemPickup);
 
-        stats.SaveStats(StatsType.ItemsPicked, amount);
+        stats.SaveStats(StatsType.ItemsPicked, finalAmount);
 
         SendItemsToPlayerClientRpc(item, amount, pos);
 

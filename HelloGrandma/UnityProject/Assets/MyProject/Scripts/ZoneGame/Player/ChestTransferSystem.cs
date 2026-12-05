@@ -50,9 +50,12 @@ public class ChestTransferSystem : MonoBehaviour
 
     public bool TrySendItemsToPlayer(
         ItemType item,
-        ref int amount,
-        out Vector2Int position)
+        int amount,
+        out Vector2Int position,
+        out int finalAmount)
     {
+        finalAmount = 0;
+
         position = player.NetworkMapPos.Value;
 
         if (player.State.Value != PlayerState.ChestInventory)
@@ -92,7 +95,7 @@ public class ChestTransferSystem : MonoBehaviour
         if (!zone.chestInventory.Remove(item, amount))
             return false;
 
-        int finalAmount = isBuff
+        finalAmount = isBuff
             ? amount
             : ApplyLuckBonus(item, amount, luckyAmount);
 

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 public class WolfUI : MonoBehaviour
 {
     private GameObject wolfUI;
-    private GameObject canStealItems, cantStealItems, noSpaceInChest, grid, luckPotionEffect;
+    private GameObject canStealItems, cantStealItems, noSpaceInChest, grid;
 
     private PlayerState previousPlayerState;
 
@@ -19,7 +19,6 @@ public class WolfUI : MonoBehaviour
         canStealItems = wolfUI.transform.Find("CanStealItems").gameObject;
         cantStealItems = wolfUI.transform.Find("CantStealItems").gameObject;
         noSpaceInChest = wolfUI.transform.Find("NoSpaceInChest").gameObject;
-        luckPotionEffect = wolfUI.transform.Find("LuckPotionEffect").gameObject;
 
         grid = canStealItems.transform.Find("Grid").gameObject;
 
@@ -54,7 +53,6 @@ public class WolfUI : MonoBehaviour
         canStealItems.SetActive(false);
         cantStealItems.SetActive(false);
         noSpaceInChest.SetActive(false);
-        luckPotionEffect.SetActive(false);
 
         switch (stealResult, stolenItems.Length == 0 || amounts.Length == 0)
         {
@@ -64,10 +62,6 @@ public class WolfUI : MonoBehaviour
 
             case (StealResult.NoItemsToSteal, true):
                 cantStealItems.SetActive(true);
-                break;
-
-            case (StealResult.LuckPotionEffect, true):
-                luckPotionEffect.SetActive(true);
                 break;
 
             default:

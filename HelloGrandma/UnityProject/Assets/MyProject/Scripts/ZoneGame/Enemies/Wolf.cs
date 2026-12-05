@@ -170,9 +170,6 @@ public class Wolf : NetworkBehaviour
         HashSet<ItemType> stolenItemTypes = new();
         StealResult stealResult = StealResult.Success;
 
-        if (itemsToSteal <= 0)
-            return new ItemsStolenResult(stolenItems, amount, StealResult.LuckPotionEffect);
-
         if (player.inventory.GetAmount(ItemType.Meat) > 0)
         {
             player.inventory.Remove(ItemType.Meat, 1);

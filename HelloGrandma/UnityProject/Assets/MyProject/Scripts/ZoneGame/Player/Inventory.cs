@@ -164,8 +164,6 @@ public class Inventory
         if (slot == null || slot.Amount < amount)
             return false;
 
-        int normalAmount = slot.Amount - slot.LuckyAmount;
-
         int luckyToRemove = Mathf.Min(slot.LuckyAmount, amount);
 
         slot.LuckyAmount -= luckyToRemove;

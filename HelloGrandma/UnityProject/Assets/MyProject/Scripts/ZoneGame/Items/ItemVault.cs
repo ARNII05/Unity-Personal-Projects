@@ -72,7 +72,7 @@ public static class ItemVault
             ItemType.AncestralNecklace => $"Protege contra el lobo y el pantano: " +
                 $"{GetBuffValue(itemType, BuffApplierType.Wolf)} y {GetBuffValue(itemType, BuffApplierType.Swamp)}%, respectivamente.",
             ItemType.AgilityPotion => $"Aumenta tu velocidad de movimiento un {GetBuffValue(itemType, BuffApplierType.Movement)}%.",
-            ItemType.LuckPotion => $"Otorga un {GetBuffValue(itemType, BuffApplierType.Items)}% de probabilidad de duplicar cada unidad recogida. Solo afecta a los objetos iniciales.",
+            ItemType.LuckPotion => $"Otorga un {GetBuffValue(itemType, BuffApplierType.Items)}% probabilidad de duplicar cada flor, rama o moneda que todavía no haya sido recogida.",
             _ => ""
         };
     }
