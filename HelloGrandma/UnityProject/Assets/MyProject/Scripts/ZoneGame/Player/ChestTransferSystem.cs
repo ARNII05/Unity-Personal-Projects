@@ -80,24 +80,66 @@ public class ChestTransferSystem : MonoBehaviour
             position.x
         ];
 
+        bool hasLuckPotion = player.inventory.TryToGet(
+            ItemType.LuckPotion,
+            ItemVault.IsBuff(ItemType.LuckPotion)
+        ) != ItemType.None;
+
+        int originalLuckyAmount = zone.chestInventory.GetLuckyAmount(item, amount);
+
+        int luckyAmount = hasLuckPotion ? originalLuckyAmount : 0;
+
         if (!zone.chestInventory.Remove(item, amount))
             return false;
+
+        int finalAmount = isBuff
+            ? amount
+            : ApplyLuckBonus(item, amount, luckyAmount);
 
         if (isBuff)
         {
             if (!player.AddBuff(item))
             {
-                zone.chestInventory.Add(item, amount);
+                zone.chestInventory.Add(item, amount - originalLuckyAmount);
+
+                if (originalLuckyAmount > 0)
+                    zone.chestInventory.Add(item, originalLuckyAmount, true);
                 return false;
             }
         }
-        else if (!player.inventory.Add(item, amount))
+        else if (!player.inventory.Add(item, finalAmount))
         {
-            zone.chestInventory.Add(item, amount);
+            zone.chestInventory.Add(item, amount - originalLuckyAmount);
+
+            if (originalLuckyAmount > 0)
+                zone.chestInventory.Add(item, originalLuckyAmount, true);
             return false;
         }
 
+        amount = finalAmount;
+
         return true;
+    }
+
+    private int ApplyLuckBonus(ItemType item, int amount, int luckyAmount)
+    {
+        if (item != ItemType.Flower &&
+            item != ItemType.Branch &&
+            item != ItemType.Coin)
+            return amount;
+
+        int probToExtraItem = ItemVault.GetBuffValue(
+            ItemType.LuckPotion,
+            BuffApplierType.Items
+        );
+
+        for (int i = 0; i < luckyAmount; i++)
+        {
+            if (Random.Range(0, 100) < probToExtraItem)
+                amount++;
+        }
+
+        return amount;
     }
 
 

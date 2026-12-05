@@ -31,7 +31,7 @@ public class Inventory
         OnInventoryChanged?.Invoke();
     }
 
-    public bool Add(ItemType itemType, int amount)
+    public bool Add(ItemType itemType, int amount, bool canBeLucky = false)
     {
         if (amount <= 0 || itemType == ItemType.None)
             return false;
@@ -41,13 +41,20 @@ public class Inventory
         if (slot != null)
         {
             slot.Amount += amount;
+
+            if (canBeLucky)
+                slot.LuckyAmount += amount;
         }
         else
         {
             if (items.Count >= maxCapacity)
                 return false;
 
-            items.Add(new InventorySlot(itemType, amount));
+            items.Add(new InventorySlot(
+                itemType,
+                amount,
+                canBeLucky ? amount : 0
+            ));
         }
 
         OnInventoryChanged?.Invoke();
@@ -137,6 +144,16 @@ public class Inventory
         return items.Count == 0;
     }
 
+    public int GetLuckyAmount(ItemType itemType, int amount)
+    {
+        InventorySlot slot = items.Find(x => x.Item == itemType);
+
+        if (slot == null || amount <= 0 || amount > slot.Amount)
+            return 0;
+
+        return Mathf.Min(slot.LuckyAmount, amount);
+    }
+
     public bool Remove(ItemType itemType, int amount)
     {
         if (amount <= 0)
@@ -147,9 +164,14 @@ public class Inventory
         if (slot == null || slot.Amount < amount)
             return false;
 
+        int normalAmount = slot.Amount - slot.LuckyAmount;
+
+        int luckyToRemove = Mathf.Min(slot.LuckyAmount, amount);
+
+        slot.LuckyAmount -= luckyToRemove;
         slot.Amount -= amount;
 
-        if (slot.Amount <= 0)
+        if (slot.Amount == 0)
             items.Remove(slot);
 
         OnInventoryChanged?.Invoke();
@@ -161,10 +183,12 @@ public class InventorySlot
 {
     public ItemType Item { get; }
     public int Amount { get; set; }
+    public int LuckyAmount { get; set; }
 
-    public InventorySlot(ItemType item, int amount)
+    public InventorySlot(ItemType item, int amount, int luckyAmount = 0)
     {
         Item = item;
         Amount = amount;
+        LuckyAmount = luckyAmount;
     }
 }

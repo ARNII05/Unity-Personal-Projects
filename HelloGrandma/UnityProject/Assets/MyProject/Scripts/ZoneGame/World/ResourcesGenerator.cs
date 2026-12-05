@@ -255,7 +255,7 @@ public class ResourcesGenerator : MonoBehaviour
 
             int amount = Random.Range(1, MaxItemCountPerChest(item) + 1);
 
-            zone.chestInventory.Add((ItemType)item, amount);
+            zone.chestInventory.Add((ItemType)item, amount, true);
         }
     }
 
@@ -377,7 +377,7 @@ public class ResourcesGenerator : MonoBehaviour
                 Mathf.Min(maxAmount, remainingAmount) + 1
             );
 
-            if (zone.chestInventory.Add(itemType, amount))
+            if (zone.chestInventory.Add(itemType, amount, true))
             {
                 itemCount += amount;
                 positions.Add(position);

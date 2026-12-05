@@ -132,9 +132,7 @@ public class Wolf : NetworkBehaviour
         if (player.State.Value == PlayerState.Transitioning)
             return;
 
-        int items = ItemsToSteal(player);
-
-        ItemsStolenResult itemsStolen = StealingItems(items, player);
+        ItemsStolenResult itemsStolen = StealingItems(Random.Range(1, maxItemsToSteal + 1), player);
 
         player.SetInventory();
 
@@ -144,13 +142,6 @@ public class Wolf : NetworkBehaviour
             itemsStolen.stealResult,
             RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp)
         );
-    }
-
-    private int ItemsToSteal(Player player)
-    {
-        ItemType itemType = player.inventory.TryToGet(ItemType.LuckPotion, ItemVault.IsBuff(ItemType.LuckPotion));
-        
-        return Random.Range(0, 100) < ItemVault.GetBuffValue(itemType, BuffApplierType.Wolf) ? 0 : Random.Range(1, maxItemsToSteal + 1);
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
