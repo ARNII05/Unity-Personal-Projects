@@ -119,8 +119,6 @@ public class ChestTransferSystem : MonoBehaviour
             return false;
         }
 
-        amount = finalAmount;
-
         return true;
     }
 

@@ -534,6 +534,11 @@ public class Player : NetworkBehaviour
 
         SendItemsToPlayerClientRpc(item, amount, pos);
 
+        int extraAmount = finalAmount - amount;
+
+        if (extraAmount > 0)
+            ShowLuckBonusRpc(extraAmount);
+
         if (item == ItemType.PurificationFragment)
             GetPurificationsFragmentsRpc();
     }
@@ -564,6 +569,12 @@ public class Player : NetworkBehaviour
 
         if (IsOwner)
             inventoryUI.ChangeButtonStatus(true);
+    }
+
+    [Rpc(SendTo.Owner)]
+    private void ShowLuckBonusRpc(int extraAmount)
+    {
+        inventoryUI.UpdateLuckyItems(extraAmount);
     }
 
     [Rpc(SendTo.Server)]
@@ -941,6 +952,8 @@ public class Player : NetworkBehaviour
             inventory.Add(ItemType.Map, 1);
             MapUI.Instance.Init(this);
         }
+
+        inventory.Add(ItemType.LuckPotion);
 
         switch (MapManager.Instance.enemyType)
         {

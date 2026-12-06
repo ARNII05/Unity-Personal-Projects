@@ -1,7 +1,4 @@
-using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using Unity.VisualScripting.Antlr3.Runtime.Tree;
 using UnityEngine;
 
 public static class ItemVault
@@ -72,7 +69,7 @@ public static class ItemVault
             ItemType.AncestralNecklace => $"Protege contra el lobo y el pantano: " +
                 $"{GetBuffValue(itemType, BuffApplierType.Wolf)} y {GetBuffValue(itemType, BuffApplierType.Swamp)}%, respectivamente.",
             ItemType.AgilityPotion => $"Aumenta tu velocidad de movimiento un {GetBuffValue(itemType, BuffApplierType.Movement)}%.",
-            ItemType.LuckPotion => $"Otorga un {GetBuffValue(itemType, BuffApplierType.Items)}% probabilidad de duplicar cada flor, rama o moneda que todavía no haya sido recogida.",
+            ItemType.LuckPotion => $"Otorga un {GetBuffValue(itemType, BuffApplierType.Items)}% de probabilidad de duplicar cada flor, rama o moneda que todavía no haya sido recogida.",
             _ => ""
         };
     }
@@ -181,7 +178,7 @@ public static class ItemVault
             (ItemType.AncestralNecklace, BuffApplierType.Wolf) => 15,
             (ItemType.AncestralNecklace, BuffApplierType.Swamp) => 25,
             (ItemType.AgilityPotion, BuffApplierType.Movement) => 10,
-            (ItemType.LuckPotion, BuffApplierType.Items) => 20,
+            (ItemType.LuckPotion, BuffApplierType.Items) => 35,
             (ItemType.AncestralTalisman, BuffApplierType.Owl) => 30,
             _ => 0
         };

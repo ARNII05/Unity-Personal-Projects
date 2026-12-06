@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Linq;
 using TMPro;
 using Unity.Netcode;
@@ -7,10 +8,12 @@ using UnityEngine.UI;
 
 public class InventoryUI : MonoBehaviour
 {
+    private static readonly WaitForSeconds _waitForSeconds1_5 = new(1.5f);
+    
     [SerializeField] private int toWho;
 
-    private GameObject inventoryUI;
-    
+    private GameObject inventoryUI, itemTransferControlsGrid, boxesGrid, luckyItems;
+
     public Inventory inventory;
 
     private Player player;
@@ -19,13 +22,18 @@ public class InventoryUI : MonoBehaviour
 
     public CraftingUI GetCraftingUI() => craftingUI;
 
-    private GameObject itemTransferControlsGrid, boxesGrid;
-
     private const string boxPrefabPath = "Prefabs/Objects/InventoryBox";
+
+    private Coroutine luckBonusCoroutine;
+
+    private TMP_Text luckyItemsText;
+
+    private int accumulatedLuckyItems = 0;
 
     private void Awake()
     {
         inventoryUI = gameObject.transform.GetChild(0).gameObject;
+        InitLuckyItems();
         craftingUI = FindFirstObjectByType<CraftingUI>();
         itemTransferControlsGrid = inventoryUI.transform.Find("ItemTransferControlsGrid").gameObject;
         boxesGrid = inventoryUI.transform.Find("BoxesGrid").gameObject;
@@ -36,6 +44,20 @@ public class InventoryUI : MonoBehaviour
 
         ChangeItemBoxStatus(false);
         inventoryUI.SetActive(false);
+    }
+
+    private void InitLuckyItems()
+    {
+        Transform luckyItemsTrans = inventoryUI.transform.Find("LuckyItems");
+
+        if (luckyItemsTrans == null)
+            return;
+
+        luckyItems = luckyItemsTrans.gameObject;
+
+        luckyItemsText = luckyItems.GetComponentInChildren<TMP_Text>();
+
+        luckyItems.SetActive(false);
     }
 
     private void InitBoxesGrid()
@@ -193,6 +215,31 @@ public class InventoryUI : MonoBehaviour
             return;
 
         lockTrans.gameObject.SetActive(isTransferable);
+    }
+    
+    public void UpdateLuckyItems(int extraAmount)
+    {
+        if (extraAmount <= 0 || luckyItems == null)
+            return;
+
+        accumulatedLuckyItems += extraAmount;
+
+        if (luckBonusCoroutine != null)
+            StopCoroutine(luckBonusCoroutine);
+
+        luckBonusCoroutine = StartCoroutine(StartLuckyTimer());
+    }
+
+    private IEnumerator StartLuckyTimer()
+    {
+        luckyItems.SetActive(true);
+        luckyItemsText.text = $"+{accumulatedLuckyItems}";
+
+        yield return _waitForSeconds1_5;
+
+        luckyItems.SetActive(false);
+        accumulatedLuckyItems = 0;
+        luckBonusCoroutine = null;
     }
 
     public void ToggleInventory()
