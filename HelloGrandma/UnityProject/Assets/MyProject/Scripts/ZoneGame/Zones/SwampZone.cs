@@ -34,7 +34,7 @@ public class SwampZone : MonoBehaviour
         hasEnteredOnSwamp = true;
 
         int protection = ItemVault.GetBuffValue(
-            player.inventory.TryToGet(ItemType.AncestralNecklace, ItemVault.IsBuff(ItemType.AncestralNecklace)),
+            player.inventory.TryToGet(ItemType.AncestralNecklace),
             BuffApplierType.Swamp
         );
 
@@ -75,7 +75,7 @@ public class SwampZone : MonoBehaviour
 
         for (int i = 0; i < itemsToSteal; i++)
         {
-            ItemType[] validItems = player.inventory.items
+            ItemType[] validItems = player.inventory.Items
                 .Where(item => ItemVault.IsStealable(item.Item) && !stolenItemTypes.Contains(item.Item))
                 .Select(item => item.Item)
                 .ToArray();

@@ -183,7 +183,7 @@ public class Wolf : NetworkBehaviour
 
         for (int i = 0; i < itemsToSteal; i++)
         {
-            ItemType[] validItems = player.inventory.items
+            ItemType[] validItems = player.inventory.Items
                 .Where(item => ItemVault.IsStealable(item.Item) && !stolenItemTypes.Contains(item.Item))
                 .Select(item => item.Item)
                 .ToArray();
@@ -510,7 +510,7 @@ public class Wolf : NetworkBehaviour
             return false;
 
         int protection = ItemVault.GetBuffValue(
-            player.inventory.TryToGet(ItemType.AncestralNecklace, ItemVault.IsBuff(ItemType.AncestralNecklace)),
+            player.inventory.TryToGet(ItemType.AncestralNecklace),
             BuffApplierType.Wolf
         );
 
@@ -560,5 +560,4 @@ public enum StealResult
     Success,
     NoItemsToSteal,
     ChestFull,
-    LuckPotionEffect
 }

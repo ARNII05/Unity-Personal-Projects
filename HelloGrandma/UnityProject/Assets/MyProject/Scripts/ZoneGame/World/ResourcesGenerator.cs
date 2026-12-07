@@ -219,7 +219,7 @@ public class ResourcesGenerator : MonoBehaviour
             if (zone.type == ZoneType.WolfDen && !checkWolfDen)
                 continue;
 
-            foreach (var item in zone.chestInventory.items)
+            foreach (var item in zone.chestInventory.Items)
             {
                 if (item.Item == itemType)
                     itemCount += item.Amount;
@@ -230,7 +230,7 @@ public class ResourcesGenerator : MonoBehaviour
 
         foreach (Player player in players)
         {
-            foreach (var item in player.inventory.items)
+            foreach (var item in player.inventory.Items)
             {
                 if (item.Item == itemType)
                     itemCount += item.Amount;
@@ -420,7 +420,7 @@ public class ResourcesGenerator : MonoBehaviour
             for (int x = 0; x < mapWidth; x++)
             {
                 ZoneData zone = map[y, x];
-                if (zone.chestInventory.items.Count == 0)
+                if (zone.chestInventory.Items.Count == 0)
                     Debug.Log($"{zone.name} ({y + 1}, {x + 1})\n" +
                         $"Puede tener items: {zone.canHaveChest}\n");
             }

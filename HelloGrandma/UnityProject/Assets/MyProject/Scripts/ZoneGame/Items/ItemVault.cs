@@ -92,8 +92,8 @@ public static class ItemVault
             ItemType.AncientRelic => "Objeto de misión",
             ItemType.AncestralNecklace => "Objeto de protección",
             ItemType.AncestralTalisman => "Objeto de protección",
-            ItemType.AgilityPotion => "Consumible",
-            ItemType.LuckPotion => "Consumible",
+            ItemType.AgilityPotion => "Mejora permanente",
+            ItemType.LuckPotion => "Mejora permanente",
             _ => ""
         };
     }

@@ -451,12 +451,12 @@ public class MapManager : MonoBehaviour
 
                 zoneTypes[index] = zone.type;
 
-                int itemCount = zone.chestInventory.items.Count;
+                int itemCount = zone.chestInventory.Items.Count;
 
                 chestItemCounts[index] = itemCount;
 
                 foreach (var item in
-                         zone.chestInventory.items)
+                         zone.chestInventory.Items)
                 {
                     chestItemTypesList.Add(item.Item);
                     chestAmountsList.Add(item.Amount);

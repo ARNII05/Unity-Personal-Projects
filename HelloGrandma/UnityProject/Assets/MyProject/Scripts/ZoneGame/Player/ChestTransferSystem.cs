@@ -70,8 +70,8 @@ public class ChestTransferSystem : MonoBehaviour
         {
             amount = 1;
 
-            if (player.inventory.activeBuffs.Contains(item) ||
-                player.inventory.activeBuffs.Count >= Inventory.maxBuffs)
+            if (player.inventory.TryToGet(item) != ItemType.None ||
+                player.inventory.ActiveBuffs.Count >= Inventory.maxBuffs)
                 return false;
         }
 
@@ -84,8 +84,7 @@ public class ChestTransferSystem : MonoBehaviour
         ];
 
         bool hasLuckPotion = player.inventory.TryToGet(
-            ItemType.LuckPotion,
-            ItemVault.IsBuff(ItemType.LuckPotion)
+            ItemType.LuckPotion
         ) != ItemType.None;
 
         int originalLuckyAmount = zone.chestInventory.GetLuckyAmount(item, amount);

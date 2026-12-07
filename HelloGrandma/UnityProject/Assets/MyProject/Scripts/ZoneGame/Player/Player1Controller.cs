@@ -64,8 +64,7 @@ public class Player1Controller : NetworkBehaviour
     private void UpdateMovementSpeed()
     {
         bool hasAgilityPotion = player.inventory.TryToGet(
-            ItemType.AgilityPotion,
-            ItemVault.IsBuff(ItemType.AgilityPotion)
+            ItemType.AgilityPotion
         ) != ItemType.None;
 
         int bonus = hasAgilityPotion

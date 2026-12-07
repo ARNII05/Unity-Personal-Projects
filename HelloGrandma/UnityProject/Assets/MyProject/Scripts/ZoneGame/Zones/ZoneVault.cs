@@ -72,7 +72,7 @@ public static class ZoneVault
                 "Un campo con mayor probabilidad de encontrar flores.",
 
             ZoneType.Ruins =>
-                "Contiene un cofre con recompensas valiosas. Necesitas tres reliquias ancestrales para abrirlo.",
+                "Contiene un cofre con recompensas valiosas. Necesitas una reliquia ancestral para abrirlo.",
 
             ZoneType.RabbitDen =>
                 "El conejo te permite teletransportarte a zonas que ya hayas descubierto.",

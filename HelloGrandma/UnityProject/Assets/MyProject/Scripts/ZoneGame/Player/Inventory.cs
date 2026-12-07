@@ -1,13 +1,17 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using Unity.Netcode;
 using UnityEngine;
+using System.Linq;
 
 public class Inventory
 {
-    public List<InventorySlot> items = new();
-    public readonly HashSet<ItemType> activeBuffs = new();
+    private readonly List<InventorySlot> items = new();
+
+    public IReadOnlyList<InventorySlot> Items => items;
+    private readonly HashSet<ItemType> activeBuffs = new();
+
+    public IReadOnlyCollection<ItemType> ActiveBuffs => activeBuffs;
+
     public event Action OnInventoryChanged;
     public const int maxCapacity = 6;
 
@@ -19,7 +23,7 @@ public class Inventory
         if (itemTypes == null || amounts == null ||
             itemTypes.Length != amounts.Length)
         {
-            Debug.LogError("Worng inventory data in Inventory.SetContents");
+            Debug.LogError("Wrong inventory data in Inventory.SetContents");
             return;
         }
 
@@ -82,12 +86,13 @@ public class Inventory
         return items.Exists(x => x.Item == itemType) || items.Count < maxCapacity || ItemVault.IsBuff(itemType);
     }
 
-    public ItemType TryToGet(ItemType itemType, bool isBuff)
+    public ItemType TryToGet(ItemType itemType)
     {
-        if (isBuff && activeBuffs.Contains(itemType))
-            return itemType;
+        bool exists = ItemVault.IsBuff(itemType)
+            ? activeBuffs.Contains(itemType)
+            : items.Exists(x => x.Item == itemType);
 
-        return items.Exists(x => x.Item == itemType) ? itemType : ItemType.None;
+        return exists ? itemType : ItemType.None;
     }
 
     public bool HasSpaceAfterRemoving(
@@ -152,6 +157,12 @@ public class Inventory
             return 0;
 
         return Mathf.Min(slot.LuckyAmount, amount);
+    }
+
+    public void ClearItems()
+    {
+        items.Clear();
+        OnInventoryChanged?.Invoke();
     }
 
     public bool Remove(ItemType itemType, int amount)

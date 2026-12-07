@@ -42,7 +42,7 @@ public class BuffsUI : MonoBehaviour
 
     private void Refresh()
     {
-        if (inventory.activeBuffs.Count == 0)
+        if (inventory.ActiveBuffs.Count == 0)
         {
             grid.SetActive(false);
             noItems.SetActive(true);
@@ -55,7 +55,7 @@ public class BuffsUI : MonoBehaviour
         foreach (Transform child in grid.transform)
             child.gameObject.SetActive(false);
 
-        for (int i = 0; i < inventory.activeBuffs.Count; i++)
+        for (int i = 0; i < inventory.ActiveBuffs.Count; i++)
         {
             GameObject actualBox = grid.transform.GetChild(i).gameObject;
             actualBox.SetActive(true);

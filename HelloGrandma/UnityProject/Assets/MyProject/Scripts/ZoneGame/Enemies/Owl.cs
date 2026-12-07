@@ -169,7 +169,7 @@ public class Owl : NetworkBehaviour
 
     private bool CanPurify(Player player)
     {
-        ItemType itemType = player.inventory.TryToGet(ItemType.AncestralTalisman, ItemVault.IsBuff(ItemType.AncestralTalisman));
+        ItemType itemType = player.inventory.TryToGet(ItemType.AncestralTalisman);
 
         return Random.Range(0, 100) < ItemVault.GetBuffValue(itemType, BuffApplierType.Owl);
     }

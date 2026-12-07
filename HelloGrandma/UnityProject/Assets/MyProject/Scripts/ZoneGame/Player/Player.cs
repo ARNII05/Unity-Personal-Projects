@@ -926,8 +926,8 @@ public class Player : NetworkBehaviour
         GiveStartingItemsOnServer();
         otherPlayer.GiveStartingItemsOnServer();
 
-        otherPlayer.GiveStartingItemClientRpc(otherPlayer.inventory.items.Select(item => item.Item).ToArray(),
-            otherPlayer.inventory.items.Select(item => item.Amount).ToArray());
+        otherPlayer.GiveStartingItemClientRpc(otherPlayer.inventory.Items.Select(item => item.Item).ToArray(),
+            otherPlayer.inventory.Items.Select(item => item.Amount).ToArray());
 
         StartGameClientRpc();
         otherPlayer.StartGameClientRpc();
@@ -940,7 +940,7 @@ public class Player : NetworkBehaviour
 
     private void GiveStartingItemsOnServer()
     {
-        inventory.items.Clear();
+        inventory.ClearItems();
 
         if (Role.Value == PlayerRole.Gardener)
         {
@@ -952,8 +952,6 @@ public class Player : NetworkBehaviour
             inventory.Add(ItemType.Map, 1);
             MapUI.Instance.Init(this);
         }
-
-        inventory.Add(ItemType.LuckPotion);
 
         switch (MapManager.Instance.enemyType)
         {
@@ -1009,8 +1007,8 @@ public class Player : NetworkBehaviour
         if (!IsServer || OwnerClientId == NetworkManager.ServerClientId)
             return;
 
-        ItemType[] items = inventory.items.Select(item => item.Item).ToArray();
-        int[] amounts = inventory.items.Select(item => item.Amount).ToArray();
+        ItemType[] items = inventory.Items.Select(item => item.Item).ToArray();
+        int[] amounts = inventory.Items.Select(item => item.Amount).ToArray();
 
         SetInventoryClientRpc(items, amounts, RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
     }

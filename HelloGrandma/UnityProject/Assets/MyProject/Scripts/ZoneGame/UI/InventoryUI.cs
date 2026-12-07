@@ -142,7 +142,7 @@ public class InventoryUI : MonoBehaviour
         if (!status)
             return;
 
-        for (int i = 0; i < inventory.items.Count && i < boxesGrid.transform.childCount; i++)
+        for (int i = 0; i < inventory.Items.Count && i < boxesGrid.transform.childCount; i++)
         {
             GameObject actualBox = boxesGrid.transform.GetChild(i).gameObject;
             actualBox.GetComponent<Button>().interactable = status;
@@ -172,7 +172,7 @@ public class InventoryUI : MonoBehaviour
 
         int i = 0;
 
-        foreach (var item in inventory.items)
+        foreach (var item in inventory.Items)
         {
             if (i >= boxesGrid.transform.childCount)
                 break;

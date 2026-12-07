@@ -254,7 +254,7 @@ public class BestiaryUI : MonoBehaviour
 
         int totalItems = 0;
 
-        foreach (InventorySlot slot in wolfDenInventory.items)
+        foreach (InventorySlot slot in wolfDenInventory.Items)
             totalItems += slot.Amount;
 
         extraInfoText.text = totalItems.ToString();

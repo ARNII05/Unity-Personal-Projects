@@ -223,26 +223,17 @@ public class RoleSelectorUI : MonoBehaviour
 
         bool isSelectionType = selectionRolType == SelectionRolType.Select;
 
-        Debug.Log($"PlayerWhoCalled null: {playerWhoCalled == null}");
-        Debug.Log($"Player1 null: {MapManager.Instance.Player1 == null}");
-
         bool isPlayer1 = playerWhoCalled.OwnerClientId ==
                          MapManager.Instance.Player1.OwnerClientId;
 
         GameObject box = isPlayer1 ? player1Box : player2Box;
 
-        Debug.Log($"Box null: {box == null}");
-
         Transform child = box.transform.GetChild(0);
 
         Transform roleName = child.Find("RolName");
 
-        Debug.Log($"RolName null: {roleName == null}");
-
         TextMeshProUGUI playerRolNameText =
             roleName.GetComponent<TextMeshProUGUI>();
-
-        Debug.Log($"TMP null: {playerRolNameText == null}");
 
         playerRolNameText.text = isSelectionType
             ? (playerRole == PlayerRole.Builder ? "Constructor" : "Jardinero")
