@@ -420,7 +420,7 @@ public class ResourcesGenerator : MonoBehaviour
             for (int x = 0; x < mapWidth; x++)
             {
                 ZoneData zone = map[y, x];
-                if (zone.chestInventory.Items.Count == 0)
+                if (zone.chestInventory.Empty())
                     Debug.Log($"{zone.name} ({y + 1}, {x + 1})\n" +
                         $"Puede tener items: {zone.canHaveChest}\n");
             }

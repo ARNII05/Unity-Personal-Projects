@@ -196,6 +196,16 @@ public class MapManager : MonoBehaviour
 
     public void MakeRandomMap()
     {
+        if (NetworkManager.Singleton.IsServer)
+        {
+            int? selectedSeed = PersistentNetworkManager.Instance.SelectedSeed;
+
+            useFixedSeed = selectedSeed.HasValue;
+            fixedSeed = selectedSeed.GetValueOrDefault();
+
+            enemyType = PersistentNetworkManager.Instance.SelectedEnemy;
+        }
+
         MapSeed = useFixedSeed
             ? fixedSeed
             : Random.Range(0, int.MaxValue);
@@ -205,6 +215,9 @@ public class MapManager : MonoBehaviour
         Random.InitState(MapSeed);
 
         Debug.Log($"Map Seed: {MapSeed}");
+        Debug.Log(
+            $"Configured Enemy: {enemyType}"
+        );
 
         try
         {

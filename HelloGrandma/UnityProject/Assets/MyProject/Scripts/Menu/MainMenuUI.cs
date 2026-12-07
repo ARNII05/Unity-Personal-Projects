@@ -13,6 +13,8 @@ public class MainMenuUI : MonoBehaviour
 
     private UserName userNameUI;
 
+    private CustomGame customGame;
+
     private TMP_Text infoText;
     public static string PendingMessage { get; set; }
     public static bool IsErrorMsg { get; set; }
@@ -28,6 +30,8 @@ public class MainMenuUI : MonoBehaviour
         infoText = infoPanel.GetComponentInChildren<TMP_Text>();
 
         controlsUI = GameObject.Find("ControlsPanel").GetComponent<ControlsUI>();
+
+        customGame = GameObject.Find("CustomGamePanel").GetComponent<CustomGame>();
 
         controls = new ZoneGameControls();
 
@@ -49,6 +53,9 @@ public class MainMenuUI : MonoBehaviour
 
         else if (infoPanel.activeSelf && controls.Gameplay.Esc.WasPressedThisFrame())
             CloseInfoPanel();
+
+        else if (customGame.PanelIsActive && controls.Gameplay.Esc.WasPressedThisFrame())
+            customGame.GoBack();
     }
 
     private void Start()

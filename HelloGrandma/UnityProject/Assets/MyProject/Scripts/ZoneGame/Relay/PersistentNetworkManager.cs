@@ -10,6 +10,9 @@ public class PersistentNetworkManager : MonoBehaviour
 
     private bool isHandlingDisconnect;
 
+    public int? SelectedSeed { get; private set; }
+    public EnemyType SelectedEnemy { get; private set; } = EnemyType.None;
+
     private void Awake()
     {
         if (Instance == null)
@@ -30,6 +33,12 @@ public class PersistentNetworkManager : MonoBehaviour
         }
 
         DontDestroyOnLoad(gameObject);
+    }
+
+    public void SetGameConfiguration(int? seed, EnemyType enemy)
+    {
+        SelectedSeed = seed;
+        SelectedEnemy = enemy;
     }
 
 
