@@ -494,13 +494,13 @@ public class Player : NetworkBehaviour
     private void SendItemsToChestClientRpc(
         ItemType item, int amount, Vector2Int pos)
     {
-        OnChestInventoryChanged?.Invoke();
-
         if (!IsServer)
         {
             ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
             zone.chestInventory.Add(item, amount);
         }
+
+        OnChestInventoryChanged?.Invoke();
 
         if (item == ItemType.PurificationFragment && MapManager.instance != null)
             MapUI.Instance.UpdateMap();
@@ -546,13 +546,13 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void SendItemsToPlayerClientRpc(ItemType item, int amount, Vector2Int pos)
     {
-        OnChestInventoryChanged?.Invoke();
-
         if (!IsServer)
         {
             ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
             zone.chestInventory.Remove(item, amount);
         }
+
+        OnChestInventoryChanged?.Invoke();
 
         if (item == ItemType.PurificationFragment && MapManager.instance != null)
             MapUI.Instance.UpdateMap();
