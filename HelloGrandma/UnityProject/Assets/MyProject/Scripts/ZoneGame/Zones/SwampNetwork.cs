@@ -113,7 +113,7 @@ public class SwampNetwork : NetworkBehaviour
 
         ShowItemsStolenToUserClientRpc(items, amount, RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp));
 
-        player.SetNewStateRpc(PlayerState.InSwamp);
+        player.SetStateFromServer(PlayerState.InSwamp);
     }
 
     [Rpc(SendTo.SpecifiedInParams)]

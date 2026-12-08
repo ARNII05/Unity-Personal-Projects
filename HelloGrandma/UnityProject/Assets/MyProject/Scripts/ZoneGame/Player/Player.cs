@@ -54,7 +54,19 @@ public class Player : NetworkBehaviour
 
     private const float rabbitTeleportCooldown = 60f;
 
+    // Server-owned cooldown used to authorize rabbit teleports.
     private float nextRabbitTeleportTime;
+    // Local UI cooldown is kept separate so a host's local prediction
+    // cannot make the server reject its own teleport request.
+    private float nextLocalRabbitTeleportTime;
+    private bool rabbitTeleportPending;
+    private Vector2Int pendingRabbitTeleportPosition;
+    private float pendingRabbitTeleportDeadline;
+    private bool zoneTransitionPending;
+    private bool returnToNormalPending;
+    private Vector2Int pendingZonePosition;
+    private Direction pendingZoneDirection;
+    private float pendingZoneTransitionDeadline;
 
     public NetworkVariable<PlayerState> State = new(
         PlayerState.Normal,
@@ -102,6 +114,24 @@ public class Player : NetworkBehaviour
 
     private void Update()
     {
+        if (IsServer &&
+            rabbitTeleportPending &&
+            Time.time >= pendingRabbitTeleportDeadline)
+        {
+            rabbitTeleportPending = false;
+            returnToNormalPending = false;
+            State.Value = PlayerState.Normal;
+        }
+
+        if (IsServer &&
+            zoneTransitionPending &&
+            Time.time >= pendingZoneTransitionDeadline)
+        {
+            zoneTransitionPending = false;
+            returnToNormalPending = false;
+            State.Value = PlayerState.Normal;
+        }
+
         if (!IsOwner)
             return;
 
@@ -194,7 +224,12 @@ public class Player : NetworkBehaviour
         if (InteractionTooltipUI.Instance != null)
             InteractionTooltipUI.Instance.UpdateVisibility(newState);
 
-        SetNewStateRpc(newState);
+        // Transitioning is accepted only through the server-validated
+        // zone-move request. InSwamp and Endgame are server-controlled.
+        if (newState != PlayerState.Transitioning &&
+            newState != PlayerState.InSwamp &&
+            newState != PlayerState.Endgame)
+            SetNewStateRpc(newState);
     }
 
     public void SetLocalState(PlayerState newState)
@@ -211,30 +246,104 @@ public class Player : NetworkBehaviour
             InteractionTooltipUI.Instance.UpdateVisibility(newState);
     }
 
-    [Rpc(SendTo.Server)]
-    public void SetNewStateRpc(PlayerState newState)
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void SetNewStateRpc(PlayerState newState, RpcParams rpcParams = default)
     {
+        if (rpcParams.Receive.SenderClientId != OwnerClientId ||
+            !IsClientRequestedState(newState) ||
+            !IsAllowedClientStateTransition(State.Value, newState))
+            return;
+
+        if (newState == PlayerState.Normal &&
+            (zoneTransitionPending || rabbitTeleportPending))
+        {
+            returnToNormalPending = true;
+            return;
+        }
+
+        State.Value = newState;
+    }
+
+    private bool IsClientRequestedState(PlayerState state)
+    {
+        return state is
+            PlayerState.Normal or
+            PlayerState.SelectingRole or
+            PlayerState.UsingBestiary or
+            PlayerState.UsingMap or
+            PlayerState.RabbitDialogueInteraction or
+            PlayerState.RabbitMapUI or
+            PlayerState.Trade or
+            PlayerState.GrandmaDialogueInteraction or
+            PlayerState.CaughtByWolf or
+            PlayerState.Inventory or
+            PlayerState.BuffsUI or
+            PlayerState.ChestInventory or
+            PlayerState.PauseMenu or
+            PlayerState.AncientChestUI or
+            PlayerState.MissingLogsUI;
+    }
+
+    private bool IsAllowedClientStateTransition(PlayerState current, PlayerState next)
+    {
+        if (next == PlayerState.Normal)
+            return current != PlayerState.Endgame;
+
+        if (current == next)
+            return true;
+
+        if (current == PlayerState.Normal ||
+            current == PlayerState.CaughtByWolf)
+            return true;
+
+        return (current, next) switch
+        {
+            (PlayerState.SelectingRole, PlayerState.PauseMenu) => true,
+            (PlayerState.PauseMenu, PlayerState.SelectingRole) => true,
+            _ => false
+        };
+    }
+
+    public void SetStateFromServer(PlayerState newState)
+    {
+        if (!IsServer)
+            return;
+
         State.Value = newState;
     }
 
     public bool CanRabbitTeleport()
     {
-        return Time.time >= nextRabbitTeleportTime;
+        return Time.time >= nextLocalRabbitTeleportTime;
     }
 
     public float GetRabbitTeleportRemainingTime()
     {
-        return Mathf.Max(0f, nextRabbitTeleportTime - Time.time);
+        return Mathf.Max(0f, nextLocalRabbitTeleportTime - Time.time);
     }
 
     public void StartRabbitTeleportCooldown()
     {
-        nextRabbitTeleportTime = Time.time + rabbitTeleportCooldown;
+        nextLocalRabbitTeleportTime = Time.time + rabbitTeleportCooldown;
     }
 
-    [Rpc(SendTo.Server)]
-    public void UpdateDiscoveredZonesStatsRpc(Vector2Int position)
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void UpdateDiscoveredZonesStatsRpc(
+        Vector2Int position,
+        RpcParams rpcParams = default)
     {
+        if (!IsServer ||
+            rpcParams.Receive.SenderClientId != OwnerClientId ||
+            position != NetworkMapPos.Value ||
+            position.x < 0 || position.x >= MapManager.mapWidth ||
+            position.y < 0 || position.y >= MapManager.mapHeight ||
+            MapManager.Instance.map[position.y, position.x] == null)
+            return;
+
+        // This set on the server is the authority used by rabbit
+        // teleport validation; the client's local set remains UI state.
+        discoveredZones.Add(position);
+
         bool isNew = discoveredZonesStats.Add(position);
 
         if (!isNew)
@@ -603,16 +712,172 @@ public class Player : NetworkBehaviour
             Debug.LogWarning("AudioClip is null");
     }
 
-    [Rpc(SendTo.Server)]
-    public void SetNetworkMapPosServerRpc(
-        Vector2Int newPos,
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void RequestZoneTransitionServerRpc(
         Direction direction,
-        bool changeLastDirection = true)
+        Vector2Int requestedPosition,
+        RpcParams rpcParams = default)
     {
-        if (changeLastDirection)
-            lastDirection = direction;
+        if (!IsServer ||
+            rpcParams.Receive.SenderClientId != OwnerClientId ||
+            State.Value != PlayerState.Normal)
+            return;
 
-        NetworkMapPos.Value = newPos;
+        if (!TryGetAdjacentPosition(NetworkMapPos.Value, direction, out Vector2Int expectedPosition) ||
+            expectedPosition != requestedPosition)
+            return;
+
+        zoneTransitionPending = true;
+        returnToNormalPending = false;
+        pendingZonePosition = expectedPosition;
+        pendingZoneDirection = direction;
+        pendingZoneTransitionDeadline = Time.time + 30f;
+        State.Value = PlayerState.Transitioning;
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void SetNetworkMapPosServerRpc(
+        Vector2Int requestedPosition,
+        Direction direction,
+        Side side,
+        RpcParams rpcParams = default)
+    {
+        if (!IsServer ||
+            rpcParams.Receive.SenderClientId != OwnerClientId ||
+            !zoneTransitionPending ||
+            State.Value != PlayerState.Transitioning ||
+            direction != pendingZoneDirection ||
+            requestedPosition != pendingZonePosition ||
+            !TryGetAdjacentPosition(NetworkMapPos.Value, direction, out Vector2Int expectedPosition) ||
+            expectedPosition != requestedPosition ||
+            !Enum.IsDefined(typeof(Side), side))
+            return;
+
+        zoneTransitionPending = false;
+        lastDirection = direction;
+        NetworkMapPos.Value = expectedPosition;
+        ApplyZoneMoveVisualClientRpc(
+            expectedPosition,
+            direction,
+            side,
+            RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
+
+        if (returnToNormalPending)
+        {
+            returnToNormalPending = false;
+            State.Value = PlayerState.Normal;
+        }
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void ApplyZoneMoveVisualClientRpc(
+        Vector2Int position,
+        Direction direction,
+        Side side,
+        RpcParams rpcParams = default)
+    {
+        MapManager.Instance.ApplyZoneMoveVisual(this, position, direction, side);
+    }
+
+    private bool TryGetAdjacentPosition(
+        Vector2Int currentPosition,
+        Direction direction,
+        out Vector2Int nextPosition)
+    {
+        Vector2Int offset = direction switch
+        {
+            Direction.North => Vector2Int.up,
+            Direction.South => Vector2Int.down,
+            Direction.East => Vector2Int.right,
+            Direction.West => Vector2Int.left,
+            _ => Vector2Int.zero
+        };
+
+        nextPosition = currentPosition + offset;
+        ZoneData[,] map = MapManager.Instance.map;
+
+        if (offset == Vector2Int.zero ||
+            currentPosition.x < 0 || currentPosition.x >= MapManager.mapWidth ||
+            currentPosition.y < 0 || currentPosition.y >= MapManager.mapHeight ||
+            nextPosition.x < 0 || nextPosition.x >= MapManager.mapWidth ||
+            nextPosition.y < 0 || nextPosition.y >= MapManager.mapHeight ||
+            map[currentPosition.y, currentPosition.x] == null ||
+            map[nextPosition.y, nextPosition.x] == null ||
+            map[currentPosition.y, currentPosition.x].blockedDirections.Contains(direction))
+            return false;
+
+        return true;
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void BeginRabbitTeleportServerRpc(
+        Vector2Int requestedPosition,
+        RpcParams rpcParams = default)
+    {
+        if (!IsServer ||
+            rpcParams.Receive.SenderClientId != OwnerClientId ||
+            (State.Value != PlayerState.Normal &&
+             State.Value != PlayerState.RabbitMapUI) ||
+            Time.time < nextRabbitTeleportTime ||
+            rabbitTeleportPending ||
+            !CanRabbitTeleportTo(requestedPosition))
+            return;
+
+        nextRabbitTeleportTime = Time.time + rabbitTeleportCooldown;
+        pendingRabbitTeleportPosition = requestedPosition;
+        rabbitTeleportPending = true;
+        pendingRabbitTeleportDeadline = Time.time + 30f;
+        State.Value = PlayerState.Transitioning;
+    }
+
+    private bool CanRabbitTeleportTo(Vector2Int position)
+    {
+        if (position == NetworkMapPos.Value ||
+            position.x < 0 || position.x >= MapManager.mapWidth ||
+            position.y < 0 || position.y >= MapManager.mapHeight ||
+            !discoveredZones.Contains(position))
+            return false;
+
+        ZoneData destination = MapManager.Instance.map[position.y, position.x];
+        if (destination == null ||
+            destination.type is ZoneType.HorizontalRiver or ZoneType.VerticalRiver)
+            return false;
+
+        return MapManager.Instance.owl == null ||
+               MapManager.Instance.owl.IsZoneCursed(NetworkMapPos.Value) ==
+               MapManager.Instance.owl.IsZoneCursed(position);
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void CompleteRabbitTeleportServerRpc(RpcParams rpcParams = default)
+    {
+        if (!IsServer ||
+            rpcParams.Receive.SenderClientId != OwnerClientId ||
+            !rabbitTeleportPending ||
+            Time.time >= pendingRabbitTeleportDeadline ||
+            (State.Value != PlayerState.Transitioning &&
+             State.Value != PlayerState.Normal) ||
+            !CanRabbitTeleportTo(pendingRabbitTeleportPosition))
+            return;
+
+        Vector2Int acceptedPosition = pendingRabbitTeleportPosition;
+        rabbitTeleportPending = false;
+        NetworkMapPos.Value = acceptedPosition;
+        ApplyRabbitTeleportClientRpc(
+            acceptedPosition,
+            RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
+
+        if (returnToNormalPending)
+        {
+            returnToNormalPending = false;
+            State.Value = PlayerState.Normal;
+        }
+    }
+
+    [Rpc(SendTo.SpecifiedInParams)]
+    private void ApplyRabbitTeleportClientRpc(Vector2Int position, RpcParams rpcParams = default)
+    {
+        MapManager.Instance.ApplyRabbitTeleportVisual(this, position);
     }
 
     [Rpc(SendTo.Server)]
@@ -952,8 +1217,6 @@ public class Player : NetworkBehaviour
             inventory.Add(ItemType.Map, 1);
             MapUI.Instance.Init(this);
         }
-
-        inventory.Add(ItemType.AncestralTalisman);
 
         switch (MapManager.Instance.enemyType)
         {

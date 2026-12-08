@@ -296,7 +296,7 @@ public class VerticalRiver : ZoneData
         player1EntryPoints[0] = new Vector3(-85.9f, 15.1f, -6.2f);
         player1EntryPoints[1] = new Vector3(-121.4f, -20.4f, -6.2f);
         //East and west
-        player1EntryPoints[2] = new Vector3(44f, 31.6f, -6.2f);
+        player1EntryPoints[2] = new Vector3(32f, 31.6f, -6.2f);
         player1EntryPoints[3] = new Vector3(-136.6f, -11.9f, -6.2f);
         //Righ side entry
         player1EntryPoints[4] = new Vector3(26.6f, 46.1f, -6.2f);

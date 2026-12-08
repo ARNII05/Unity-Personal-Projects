@@ -259,15 +259,8 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
                 
-                //startPos = GoTo(ZoneType.GrandmaHouse, startPos);
+                //startPos = GoTo(ZoneType.RabbitDen, startPos);
                 
-                
-                /*
-                UnlockDiscoveredZone(
-                    new ZoneType[] { ZoneType.MomHouse, ZoneType.Village, ZoneType.RabbitDen },
-                    new Player[] { player1, player2 });
-                */
-
                 player1.NetworkMapPos.Value = startPos;
                 player2.NetworkMapPos.Value = startPos;
 
@@ -318,25 +311,6 @@ public class MapManager : MonoBehaviour
             default:
                 Debug.Log("Main enemy is None");
                 break;
-        }
-    }
-
-    private void UnlockDiscoveredZone(ZoneType[] zoneTypes, Player[] players)
-    {
-        for (int y = 0; y < mapHeight; y++)
-        {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                ZoneData zone = map[y, x];
-
-                if (zoneTypes.Contains(zone.type))
-                {
-                    foreach (var player in players)
-                    {
-                        player.discoveredZones.Add(new Vector2Int(x, y));
-                    }
-                }
-            }
         }
     }
 
@@ -1251,36 +1225,14 @@ public class MapManager : MonoBehaviour
         if (player.State.Value == PlayerState.Transitioning)
             return;
 
+        player.RequestZoneTransitionServerRpc(direction, newPos);
+
         UIManager.Instance.PlayZoneTransition(
             () =>
             {
                 player.NearbyObjects.ClearNearbyObjects();
                 
-                Vector3 entryPosition =
-                    GetPlayerEntryPoint(
-                        player,
-                        direction,
-                        newPos,
-                        side
-                    );
-
-                if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
-                {
-                    networkTransform.Teleport(
-                        entryPosition,
-                        player.transform.rotation,
-                        player.transform.localScale
-                    );
-                }
-                else
-                {
-                    player.transform.position = entryPosition;
-                }
-
-                player.SetNetworkMapPosServerRpc(
-                    newPos,
-                    direction
-                );
+                player.SetNetworkMapPosServerRpc(newPos, direction, side);
             },
             player
         );
@@ -1348,15 +1300,47 @@ public class MapManager : MonoBehaviour
         Player player,
         Vector2Int newPos)
     {
-        Vector3 tpPos = map[newPos.y, newPos.x].GetPlayerTpPosition(player == player1);
+        player.CompleteRabbitTeleportServerRpc();
+    }
 
-        player.transform.position = tpPos;
+    public void ApplyZoneMoveVisual(Player player, Vector2Int position, Direction direction, Side side)
+    {
+        if (player == null ||
+            position.x < 0 || position.x >= mapWidth ||
+            position.y < 0 || position.y >= mapHeight ||
+            map[position.y, position.x] == null)
+            return;
 
-        player.SetNetworkMapPosServerRpc(
-            newPos,
-            Direction.East,
-            false
-        );
+        Vector3 target = GetPlayerEntryPoint(player, direction, position, side);
+        if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
+        {
+            networkTransform.Teleport(target, player.transform.rotation, player.transform.localScale);
+        }
+        else
+        {
+            player.transform.position = target;
+        }
+    }
+
+    public void ApplyRabbitTeleportVisual(Player player, Vector2Int position)
+    {
+        if (player == null ||
+            position.x < 0 || position.x >= mapWidth ||
+            position.y < 0 || position.y >= mapHeight ||
+            map[position.y, position.x] == null)
+            return;
+
+        Vector3 target = map[position.y, position.x]
+            .GetPlayerTpPosition(player == player1);
+
+        if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
+        {
+            networkTransform.Teleport(target, player.transform.rotation, player.transform.localScale);
+        }
+        else
+        {
+            player.transform.position = target;
+        }
     }
 
     public void UpdateChestUINetworking(Vector2Int position)

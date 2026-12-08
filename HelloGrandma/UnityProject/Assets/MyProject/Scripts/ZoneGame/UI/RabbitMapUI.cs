@@ -138,9 +138,9 @@ public class RabbitMapUI : MonoBehaviour
         if (!player.CanRabbitTeleport())
             return;
 
-        player.StartRabbitTeleportCooldown();
-
         CloseMap();
+        player.StartRabbitTeleportCooldown();
+        player.BeginRabbitTeleportServerRpc(zoneToTp);
 
         player.ReproduceSFXSoundClientRpc(SFXType.Teleport);
 
@@ -164,13 +164,13 @@ public class RabbitMapUI : MonoBehaviour
 
         SwapBackGroundColor(zonePos);
         
-        InitTpButton(zonePos == player.NetworkMapPos.Value, 
+        InitTpButton(zonePos == player.NetworkMapPos.Value,
             player.CanRabbitTeleport(),
             zonePos);
 
         zoneImage.sprite = map[zonePos.y, zonePos.x].icon;
 
-        zoneName.text = $"{zone.name} ({zonePos.y + 1}, {zonePos.x + 1})";
+        zoneName.text = $"{zone.name} ({zonePos.x + 1}, {zonePos.y + 1})";
 
         zoneDesc.text = ZoneVault.GetZoneDescription(zone.type);
         chestState.text = $"Cofre {(zone.chestOpened ? "abierto" : "sin abrir")}";
@@ -178,7 +178,7 @@ public class RabbitMapUI : MonoBehaviour
 
     private void SwapBackGroundColor(Vector2Int zonePos)
     {
-        GameObject zone = grid.transform.Find($"Zone_{zonePos.y}_{zonePos.x}").gameObject;
+        GameObject zone = grid.transform.Find($"Zone_{zonePos.x}_{zonePos.y}").gameObject;
 
         if (selectedZone != null)
         {
@@ -265,7 +265,7 @@ public class RabbitMapUI : MonoBehaviour
 
                 Button actualZoneBtn = actualZone.GetComponent<Button>();
 
-                actualZone.name = $"Zone_{y}_{x}";
+                actualZone.name = $"Zone_{x}_{y}";
 
                 actualZoneBtn.onClick.AddListener(
                     () => SetZoneInfo(true, actualZone.name)
