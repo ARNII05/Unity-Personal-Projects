@@ -8,6 +8,8 @@ using UnityEngine.UI;
 
 public class RoleSelectorUI : MonoBehaviour
 {
+    private static readonly WaitForSeconds _waitForSeconds2 = new(2f);
+
     public static RoleSelectorUI Instance { get; private set; }
 
     public bool IsPlayerInitialized => player != null;
@@ -15,13 +17,16 @@ public class RoleSelectorUI : MonoBehaviour
     private CanvasGroup canvasGroup;
 
     private GameObject background, gardenerRoleObject, builderRoleObject;
-    private GameObject roleLobbyUI, startGameObj, player1Box, player2Box, lockObj, copyCodeBtn;
+    private GameObject roleLobbyUI, startGameObj, player1Box, 
+        player2Box, lockObj, copyCodeBtn, codeSavedObj;
     private TextMeshProUGUI relayCodeText;
 
     private Player player;
     private Player otherPlayer;
 
     private bool gameStarted = false, roleSelectorInitialized = false;
+
+    private Coroutine codeSavedCoroutine;
 
     private void Awake()
     {
@@ -41,12 +46,14 @@ public class RoleSelectorUI : MonoBehaviour
         startGameObj = roleLobbyUI.transform.Find("StartGameButton").gameObject;
         canvasGroup = startGameObj.GetComponentInChildren<CanvasGroup>();
         relayCodeText = roleLobbyUI.transform.Find("RelayCodeText").GetComponent<TextMeshProUGUI>();
+        codeSavedObj = roleLobbyUI.transform.Find("CodeSavedText").gameObject;
         player1Box = builderRoleObject.transform.Find("Player1Box").gameObject;
         player2Box = gardenerRoleObject.transform.Find("Player2Box").gameObject;
         lockObj = startGameObj.transform.Find("Lock").gameObject;
 
         roleLobbyUI.SetActive(false);
         lockObj.SetActive(false);
+        codeSavedObj.SetActive(false);
     }
 
     public void InitPlayer(Player player)
@@ -97,6 +104,25 @@ public class RoleSelectorUI : MonoBehaviour
     public void CopyRelayCode()
     {
         GUIUtility.systemCopyBuffer = RelayManager.CurrentJoinCode;
+        ShowCodeSavedText();
+    }
+
+    private void ShowCodeSavedText()
+    {
+        if (codeSavedCoroutine != null)
+            StopCoroutine(codeSavedCoroutine);
+
+        codeSavedCoroutine = StartCoroutine(ShowCodeSavedTextCoroutine());
+    }
+
+    private IEnumerator ShowCodeSavedTextCoroutine()
+    {
+        codeSavedObj.SetActive(true);
+        
+        yield return _waitForSeconds2;
+        
+        codeSavedObj.SetActive(false);
+        codeSavedCoroutine = null;
     }
 
     public void RefreshPlayers()
