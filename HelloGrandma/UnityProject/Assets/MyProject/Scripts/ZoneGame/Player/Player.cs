@@ -953,6 +953,8 @@ public class Player : NetworkBehaviour
             MapUI.Instance.Init(this);
         }
 
+        inventory.Add(ItemType.AncestralTalisman);
+
         switch (MapManager.Instance.enemyType)
         {
             case EnemyType.Wolf:

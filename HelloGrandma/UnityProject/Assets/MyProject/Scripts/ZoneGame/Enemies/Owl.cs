@@ -60,7 +60,8 @@ public class Owl : NetworkBehaviour
     
     private void ResetCurseTimer()
     {
-        time = Random.Range(minCurseInterval, maxCurseInterval);
+        //time = Random.Range(minCurseInterval, maxCurseInterval);
+        time = 10f;
     }
 
     private void Awake()
@@ -214,11 +215,16 @@ public class Owl : NetworkBehaviour
 
                 if (map[y, x].type == ZoneType.Camp)
                     continue;
-
+                
                 int distance = Mathf.Min(
                     Mathf.Abs(pos.x - p1Pos.x) + Mathf.Abs(pos.y - p1Pos.y),
                     Mathf.Abs(pos.x - p2Pos.x) + Mathf.Abs(pos.y - p2Pos.y)
                 );
+
+                /*
+                int distance = Mathf.Abs(pos.x - p1Pos.x) +
+                    Mathf.Abs(pos.y - p1Pos.y);
+                */
 
                 int weight = distance switch
                 {
