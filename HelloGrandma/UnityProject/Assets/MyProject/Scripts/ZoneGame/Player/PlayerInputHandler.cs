@@ -124,6 +124,10 @@ public class PlayerInputHandler : MonoBehaviour
             case PlayerState.RabbitDialogueInteraction:
                 RabbitDialogue.Instance.CloseDialogue();
                 break;
+
+            case PlayerState.GrandmaDialogueInteraction:
+                GrandmaUI.Instance.CloseUI();
+                break;
         }
 
         return true;
