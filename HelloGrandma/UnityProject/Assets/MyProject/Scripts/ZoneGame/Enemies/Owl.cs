@@ -121,7 +121,8 @@ public class Owl : NetworkBehaviour
             HashSet<Vector2Int> cursed = new(generatedZones);
 
             if (!HasAvailableExit(player1, cursed) ||
-                !HasAvailableExit(player2, cursed))
+                !HasAvailableExit(player2, cursed) || 
+                !CampsHaveAvailableExit(cursed))
                 continue;
 
             if (!DistributePurificationFragments(generatedZones))
@@ -154,6 +155,25 @@ public class Owl : NetworkBehaviour
         isPreparingCurse = false;
     }
 
+    private bool CampsHaveAvailableExit(HashSet<Vector2Int> cursed)
+    {
+        for (int y = 0; y < mapHeight; y++)
+        {
+            for (int x = 0; x < mapWidth; x++)
+            {
+                ZoneData zone = map[y, x];
+
+                if (zone.type != ZoneType.Camp)
+                    continue;
+
+                if (!HasAtLeastOneExit(new Vector2Int(x, y), cursed))
+                    return false;
+            }
+        }
+
+        return true;
+    }
+
     private IEnumerator ClearCurseByAmulet()
     {
         if (!CanPurify(player1) && !CanPurify(player2))
@@ -181,25 +201,7 @@ public class Owl : NetworkBehaviour
         if (!cursed.Contains(playerPos))
             return true;
 
-        bool hasExit = false;
-
-        foreach (Vector2Int dir in new Vector2Int[] { Vector2Int.up, 
-            Vector2Int.down, Vector2Int.left, Vector2Int.right })
-        {
-            Vector2Int next = playerPos + dir;
-
-            if (next.x < 0 || next.x >= mapWidth ||
-                next.y < 0 || next.y >= mapHeight)
-                continue;
-
-            if (cursed.Contains(playerPos) == cursed.Contains(next))
-            {
-                hasExit = true;
-                break;
-            }
-        }
-
-        if (!hasExit)
+        if (!HasAtLeastOneExit(playerPos, cursed))
             return false;
 
         List<ZoneData> rivers = RiversInCursedZone(cursed);
@@ -226,6 +228,32 @@ public class Owl : NetworkBehaviour
             return false;
 
         return true;
+    }
+
+    private bool HasAtLeastOneExit(Vector2Int pos, HashSet<Vector2Int> cursed)
+    {
+        foreach (Vector2Int dir in new Vector2Int[] { Vector2Int.up,
+            Vector2Int.down, Vector2Int.left, Vector2Int.right })
+        {
+            Vector2Int next = pos + dir;
+            
+            if (next.x < 0 || next.x >= mapWidth ||
+                next.y < 0 || next.y >= mapHeight)
+                continue;
+
+            if (cursed.Contains(pos) != cursed.Contains(next))
+                continue;
+
+            ZoneData nextZone = map[next.y, next.x];
+
+            if ((nextZone.type == ZoneType.HorizontalRiver
+                || nextZone.type == ZoneType.VerticalRiver) && !nextZone.riverBridged)
+                continue;
+
+            return true;
+        }
+        
+        return false;
     }
 
     private List<ZoneData> RiversInCursedZone(HashSet<Vector2Int> cursed)
