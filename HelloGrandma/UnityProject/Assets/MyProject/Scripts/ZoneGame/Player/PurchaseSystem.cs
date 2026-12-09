@@ -8,10 +8,12 @@ public class PurchaseSystem : MonoBehaviour
     public const int flowerCost = 2;
     public const int branchCost = 4;
     public const int meatCost = 6;
+    public const int runicKeyCost = 6;
 
     public const int maxFlowers = 5;
     public const int maxBranches = 5;
     public const int maxMeats = 5;
+    public const int maxRunicKeys = 5;
 
     private readonly Dictionary<Vector2Int, VillageStock> villageStocks = new();
 
@@ -108,7 +110,8 @@ public class PurchaseSystem : MonoBehaviour
 
     private bool ItemToPriceIsValid(ItemType itemToPrice)
     {
-        return itemToPrice == ItemType.Flower || itemToPrice == ItemType.Branch || itemToPrice == ItemType.Meat;
+        return itemToPrice == ItemType.Flower || itemToPrice == ItemType.Branch 
+            || itemToPrice == ItemType.Meat || itemToPrice == ItemType.RunicKey;
     }
 
     private VillageStock GetVillageStock(Vector2Int position)
@@ -144,6 +147,7 @@ public class PurchaseSystem : MonoBehaviour
             ItemType.Flower => flowerCost,
             ItemType.Branch => branchCost,
             ItemType.Meat => meatCost,
+            ItemType.RunicKey => runicKeyCost,
             _ => 0
         };
     }
@@ -178,14 +182,16 @@ public class VillageStock
     {
         [ItemType.Flower] = PurchaseSystem.maxFlowers,
         [ItemType.Branch] = PurchaseSystem.maxBranches,
-        [ItemType.Meat] = PurchaseSystem.maxMeats
+        [ItemType.Meat] = PurchaseSystem.maxMeats,
+        [ItemType.RunicKey] = PurchaseSystem.maxRunicKeys
     };
 
     public Dictionary<ItemType, int> SellStock { get; } = new()
     {
         [ItemType.Flower] = PurchaseSystem.maxFlowers,
         [ItemType.Branch] = PurchaseSystem.maxBranches,
-        [ItemType.Meat] = PurchaseSystem.maxMeats
+        [ItemType.Meat] = PurchaseSystem.maxMeats,
+        [ItemType.RunicKey] = PurchaseSystem.maxRunicKeys
     };
 }
 

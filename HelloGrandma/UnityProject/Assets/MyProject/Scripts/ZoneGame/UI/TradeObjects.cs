@@ -12,7 +12,7 @@ public class TradeObjects : MonoBehaviour
     private int actualAmount = 1;
     private Coroutine adviceCoroutine;
 
-    private readonly ItemType[] comercialItems = {ItemType.Flower, ItemType.Branch, ItemType.Meat, ItemType.None };
+    private ItemType[] comercialItems;
 
     private ItemType selectedItem = ItemType.None;
 
@@ -45,6 +45,37 @@ public class TradeObjects : MonoBehaviour
         tradeUI.SetActive(false);
 
         adviceText.text = "";
+
+        StartCoroutine(SetStarterItem());
+    }
+
+    private IEnumerator SetStarterItem()
+    {
+        yield return new WaitUntil(() => MapManager.Instance != null 
+            && MapManager.Instance.enemyType != EnemyType.None);
+
+        ItemType starterItem = MapManager.Instance.enemyType switch
+        {
+            EnemyType.Wolf => ItemType.Meat,
+            EnemyType.Owl => ItemType.RunicKey,
+            _ => ItemType.None
+        };
+
+        if (starterItem == ItemType.None)
+        {
+            Debug.LogError("Starter item is None. Check the enemy type.");
+            yield break;
+        }
+
+        GameObject starterItemObj = comercialBoxItemsGrid.transform.Find("InitalItem").gameObject;
+
+        starterItemObj.name = starterItem.ToString();
+
+        Image starterItemImage = starterItemObj.transform.Find("Item").GetComponent<Image>();
+
+        starterItemImage.sprite = ItemVault.GetItemSprite(starterItem);
+
+        comercialItems = new ItemType[] { ItemType.Flower, ItemType.Branch, starterItem, ItemType.None };
     }
 
     public void Init(Player player)

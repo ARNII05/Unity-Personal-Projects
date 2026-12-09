@@ -259,9 +259,9 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = GoTo(ZoneType.RabbitDen, startPos);
+                //startPos = GoTo(ZoneType.Village, startPos);
 
-                player1.NetworkMapPos.Value = GoTo(ZoneType.Camp, startPos);
+                player1.NetworkMapPos.Value = startPos;
                 player2.NetworkMapPos.Value = startPos;
 
                 PrintMap();
