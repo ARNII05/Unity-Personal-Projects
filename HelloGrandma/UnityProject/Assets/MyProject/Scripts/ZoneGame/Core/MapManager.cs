@@ -258,10 +258,10 @@ public class MapManager : MonoBehaviour
                 FillOtherZones();
 
                 ResourcesGenerator.Instance.Init();
-                
+
                 //startPos = GoTo(ZoneType.RabbitDen, startPos);
-                
-                player1.NetworkMapPos.Value = startPos;
+
+                player1.NetworkMapPos.Value = GoTo(ZoneType.Camp, startPos);
                 player2.NetworkMapPos.Value = startPos;
 
                 PrintMap();
@@ -273,9 +273,7 @@ public class MapManager : MonoBehaviour
             }
         }
 
-        Debug.LogError(
-            "Can't generate a valid map in 100 attempts."
-        );
+        Debug.LogError("Can't generate a valid map in 100 attempts.");
     }
 
     public void SetMainEnemy()

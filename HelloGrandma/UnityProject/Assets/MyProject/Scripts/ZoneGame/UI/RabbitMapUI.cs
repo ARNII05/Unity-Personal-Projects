@@ -178,7 +178,7 @@ public class RabbitMapUI : MonoBehaviour
 
     private void SwapBackGroundColor(Vector2Int zonePos)
     {
-        GameObject zone = grid.transform.Find($"Zone_{zonePos.x}_{zonePos.y}").gameObject;
+        GameObject zone = grid.transform.Find($"Zone_{zonePos.y}_{zonePos.x}").gameObject;
 
         if (selectedZone != null)
         {
@@ -265,7 +265,7 @@ public class RabbitMapUI : MonoBehaviour
 
                 Button actualZoneBtn = actualZone.GetComponent<Button>();
 
-                actualZone.name = $"Zone_{x}_{y}";
+                actualZone.name = $"Zone_{y}_{x}";
 
                 actualZoneBtn.onClick.AddListener(
                     () => SetZoneInfo(true, actualZone.name)

@@ -120,8 +120,8 @@ public class Owl : NetworkBehaviour
 
             HashSet<Vector2Int> cursed = new(generatedZones);
 
-            if (!HasAvailableExit(player1.NetworkMapPos.Value, cursed) ||
-                !HasAvailableExit(player2.NetworkMapPos.Value, cursed))
+            if (!HasAvailableExit(player1, cursed) ||
+                !HasAvailableExit(player2, cursed))
                 continue;
 
             if (!DistributePurificationFragments(generatedZones))
@@ -174,17 +174,17 @@ public class Owl : NetworkBehaviour
         return Random.Range(0, 100) < ItemVault.GetBuffValue(itemType, BuffApplierType.Owl);
     }
 
-    private bool HasAvailableExit(Vector2Int playerPos, HashSet<Vector2Int> cursed)
+    private bool HasAvailableExit(Player player, HashSet<Vector2Int> cursed)
     {
-        Vector2Int[] directions =
-        {
-            Vector2Int.up,
-            Vector2Int.down,
-            Vector2Int.left,
-            Vector2Int.right
-        };
+        Vector2Int playerPos = player.NetworkMapPos.Value;
 
-        foreach (Vector2Int dir in directions)
+        if (!cursed.Contains(playerPos))
+            return true;
+
+        bool hasExit = false;
+
+        foreach (Vector2Int dir in new Vector2Int[] { Vector2Int.up, 
+            Vector2Int.down, Vector2Int.left, Vector2Int.right })
         {
             Vector2Int next = playerPos + dir;
 
@@ -193,10 +193,57 @@ public class Owl : NetworkBehaviour
                 continue;
 
             if (cursed.Contains(playerPos) == cursed.Contains(next))
-                return true;
+            {
+                hasExit = true;
+                break;
+            }
         }
 
-        return false;
+        if (!hasExit)
+            return false;
+
+        List<ZoneData> rivers = RiversInCursedZone(cursed);
+
+        int riverCount = rivers.Count;
+        int riversBridged = rivers.Count(r => r.riverBridged);
+
+        if (riverCount == riversBridged)
+            return true;
+        
+        if (player.Role.Value != PlayerRole.Builder)
+            return false;
+
+        int missingLogs = riverCount - riversBridged;
+
+        int availableLogs = player.inventory.GetAmount(ItemType.Log);
+        int availableBranches = player.inventory.GetAmount(ItemType.Branch);
+
+        int logsToCraft = Mathf.Max(0, missingLogs - availableLogs);
+
+        int requiredBranches = logsToCraft * CraftingSystem.branchesForLog;
+
+        if (availableBranches < requiredBranches)
+            return false;
+
+        return true;
+    }
+
+    private List<ZoneData> RiversInCursedZone(HashSet<Vector2Int> cursed)
+    {
+        List<ZoneData> rivers = new();
+        for (int y = 0; y < mapHeight; y++)
+        {
+            for (int x = 0; x < mapWidth; x++)
+            {
+                ZoneData zone = map[y, x];
+                bool isRiver = zone.type == ZoneType.HorizontalRiver || zone.type == ZoneType.VerticalRiver;
+
+                if (isRiver && cursed.Contains(new Vector2Int(x, y)))
+                    rivers.Add(zone);
+            }
+        }
+
+        return rivers;
     }
 
     private Vector2Int GetCurseStartPosition()
@@ -215,15 +262,15 @@ public class Owl : NetworkBehaviour
                 if (map[y, x].type == ZoneType.Camp)
                     continue;
                 
+                /*
                 int distance = Mathf.Min(
                     Mathf.Abs(pos.x - p1Pos.x) + Mathf.Abs(pos.y - p1Pos.y),
                     Mathf.Abs(pos.x - p2Pos.x) + Mathf.Abs(pos.y - p2Pos.y)
                 );
-
-                /*
-                int distance = Mathf.Abs(pos.x - p1Pos.x) +
-                    Mathf.Abs(pos.y - p1Pos.y);
                 */
+
+                int distance = Mathf.Abs(pos.x - p2Pos.x) +
+                    Mathf.Abs(pos.y - p2Pos.y);
 
                 int weight = distance switch
                 {
