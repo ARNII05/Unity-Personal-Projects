@@ -249,8 +249,8 @@ public class TradeObjects : MonoBehaviour
         }
 
         adviceText.color = purchaseResult == PurchaseResult.Success 
-            ? new Color(117, 185, 138, 255) 
-            : new Color(212, 119, 119, 255);
+            ? new Color32(117, 185, 138, 255)
+            : new Color32(212, 119, 119, 255);
         adviceText.text = newMessage;
         adviceText.gameObject.SetActive(true);
 

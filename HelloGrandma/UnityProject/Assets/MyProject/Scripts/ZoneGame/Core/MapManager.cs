@@ -259,10 +259,10 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = GoTo(ZoneType.Village, startPos);
+                //startPos = GoTo(ZoneType.ForgottenCrossroads, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
-                player2.NetworkMapPos.Value = startPos;
+                player2.NetworkMapPos.Value = GoTo(ZoneType.Camp, startPos);
 
                 PrintMap();
                 CreateInitialZones();
@@ -692,15 +692,15 @@ public class MapManager : MonoBehaviour
             _ => 4     //40%
         };
 
-        List<Vector2Int> rabbitDenPos = new();
+        List<Vector2Int> forgottenCrossroadsPositions = new();
 
         for (int attempt = 0; attempt < maxDistributionAttempts; attempt++)
         {
-            rabbitDenPos.Clear();
+            forgottenCrossroadsPositions.Clear();
 
             int positionAttempts = 0;
 
-            while (rabbitDenPos.Count < maxZones &&
+            while (forgottenCrossroadsPositions.Count < maxZones &&
                    positionAttempts < maxPositionAttempts)
             {
                 positionAttempts++;
@@ -712,7 +712,7 @@ public class MapManager : MonoBehaviour
 
                 bool IsTooClose(Vector2Int actualPos)
                 {
-                    foreach (Vector2Int position in rabbitDenPos)
+                    foreach (Vector2Int position in forgottenCrossroadsPositions)
                     {
                         int distance = Mathf.Abs(position.y - actualPos.y)
                                      + Mathf.Abs(position.x - actualPos.x);
@@ -727,17 +727,17 @@ public class MapManager : MonoBehaviour
                 if (IsTooClose(actualPos) || map[actualPos.y, actualPos.x] != null)
                     continue;
 
-                rabbitDenPos.Add(actualPos);
+                forgottenCrossroadsPositions.Add(actualPos);
             }
 
-            if (rabbitDenPos.Count == maxZones)
+            if (forgottenCrossroadsPositions.Count == maxZones)
                 break;
         }
 
-        foreach (var pos in rabbitDenPos)
-            map[pos.y, pos.x] = new RabbitDen();
+        foreach (var pos in forgottenCrossroadsPositions)
+            map[pos.y, pos.x] = new ForgottenCrossroads();
 
-        Debug.Log($"Se han colocado {rabbitDenPos.Count} madrigueras del conejo de {maxZones} máximas disponibles");
+        Debug.Log($"Se han colocado {forgottenCrossroadsPositions.Count} zonas del Cruce Olvidado de {maxZones} máximas disponibles");
     }
 
     private void PutWolfDenPos(Vector2Int startPos, Vector2Int grandmaPos)
@@ -892,7 +892,7 @@ public class MapManager : MonoBehaviour
                 ZoneType.WolfDen or
                 ZoneType.Camp or
                 ZoneType.Ruins or
-                ZoneType.RabbitDen))
+                ZoneType.ForgottenCrossroads))
             {
                 allowedFillTypes.Add(type);
             }
@@ -1298,7 +1298,7 @@ public class MapManager : MonoBehaviour
         Player player,
         Vector2Int newPos)
     {
-        player.CompleteRabbitTeleportServerRpc();
+        player.CompleteForgottenCrossroadsTeleportServerRpc();
     }
 
     public void ApplyZoneMoveVisual(Player player, Vector2Int position, Direction direction, Side side)
@@ -1320,7 +1320,7 @@ public class MapManager : MonoBehaviour
         }
     }
 
-    public void ApplyRabbitTeleportVisual(Player player, Vector2Int position)
+    public void ApplyForgottenCrossroadsTeleportVisual(Player player, Vector2Int position)
     {
         if (player == null ||
             position.x < 0 || position.x >= mapWidth ||

@@ -36,6 +36,11 @@ public class PlayerInputHandler : MonoBehaviour
                     player.CloseChest();
                 break;
 
+            case PlayerState.ForgottenCrossroadsMapUI:
+                if (controls.Gameplay.Interact.WasPressedThisFrame())
+                    ForgottenCrossroadsMapUI.Instance.CloseMap();
+                break;
+
             case PlayerState.Inventory:
                 if (controls.Gameplay.Inventory.WasPressedThisFrame())
                     player.CloseInventory();
@@ -93,8 +98,8 @@ public class PlayerInputHandler : MonoBehaviour
                 BestiaryUI.Instance.ToggleRadar();
                 break;
 
-            case PlayerState.RabbitMapUI:
-                RabbitDialogue.Instance.CloseMap();
+            case PlayerState.ForgottenCrossroadsMapUI:
+                ForgottenCrossroadsMapUI.Instance.CloseMap();
                 break;
 
             case PlayerState.CaughtByWolf:
@@ -119,10 +124,6 @@ public class PlayerInputHandler : MonoBehaviour
             
             case PlayerState.MissingLogsUI:
                 MissingLogsUI.Instance.Close();
-                break;
-
-            case PlayerState.RabbitDialogueInteraction:
-                RabbitDialogue.Instance.CloseDialogue();
                 break;
 
             case PlayerState.GrandmaDialogueInteraction:
@@ -191,9 +192,9 @@ public class PlayerInputHandler : MonoBehaviour
             return true;
         }
 
-        if (player.NearbyObjects.Rabbit != null)
+        if (player.NearbyObjects.ForgottenCrossroads != null)
         {
-            RabbitDialogue.Instance.OpenDialogue();
+            ForgottenCrossroadsMapUI.Instance.OpenMap();
             return true;
         }
 

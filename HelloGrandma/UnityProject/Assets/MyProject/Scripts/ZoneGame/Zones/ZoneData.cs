@@ -128,9 +128,9 @@ public class Forest : ZoneData
     }
 }
 
-public class RabbitDen : ZoneData
+public class ForgottenCrossroads : ZoneData
 {
-    public RabbitDen() : base(ZoneType.RabbitDen, "Madriguera del conejo")
+    public ForgottenCrossroads() : base(ZoneType.ForgottenCrossroads, "Cruce Olvidado")
     {
         player1EntryPoints[0] = new Vector3(-49.2f, 39.4f, -6.2f);
         player1EntryPoints[1] = new Vector3(-49.2f, -41.4f, -6.2f);
@@ -373,7 +373,7 @@ public enum ZoneType
 {
     MomHouse,
     Forest,
-    RabbitDen,
+    ForgottenCrossroads,
     FlowerField,
     Ruins,
     Swamp,

@@ -15,6 +15,11 @@ public class Owl : NetworkBehaviour
     private const float maxCurseInterval = 105f;
     private const float cursingDuration = 10f;
 
+    private const float minExpansionInterval = 45f;
+    private const float maxExpansionInterval = 60f;
+
+    private float expansionTime;
+
     private const int zonesPerCurse = 4;
 
     private int mapWidth;
@@ -55,12 +60,20 @@ public class Owl : NetworkBehaviour
 
             readyToMove = true;
             ResetCurseTimer();
+            ResetExpansionTimer();
         }
     }
     
     private void ResetCurseTimer()
     {
         time = Random.Range(minCurseInterval, maxCurseInterval);
+        //time = 10f; // For testing purposes
+    }
+
+    private void ResetExpansionTimer()
+    {
+        expansionTime = Random.Range(minExpansionInterval, maxExpansionInterval);
+        //expansionTime = 15f;
     }
 
     private void Awake()
@@ -70,9 +83,21 @@ public class Owl : NetworkBehaviour
 
     private void Update()
     {
-        if (!IsServer || !readyToMove || isCurseActive 
+        if (!IsServer || !readyToMove
             || isPreparingCurse || State.Value == OwlState.Cursing)
             return;
+
+        if (isCurseActive)
+        {
+            expansionTime -= Time.deltaTime;
+            
+            if (expansionTime <= 0)
+            {
+                AddNewCursedZone();
+            }
+            
+            return;
+        }
 
         time -= Time.deltaTime;
 
@@ -98,6 +123,116 @@ public class Owl : NetworkBehaviour
 
         isPreparingCurse = true;
         StartCoroutine(OrganizeCursedZonesCoroutine());
+    }
+
+    private void AddNewCursedZone()
+    {
+        Direction[] directions =
+        {
+            Direction.North,
+            Direction.South,
+            Direction.East,
+            Direction.West
+        };
+
+        HashSet<Vector2Int> candidates = new();
+
+        foreach (Vector2Int pos in cursedZones.ToList())
+        {
+            foreach (var item in directions)
+            {
+                Vector2Int offset = GetDirectionOffset(item);
+
+                Vector2Int next = pos + offset;
+
+                if (next.x < 0 || next.x >= mapWidth ||
+                    next.y < 0 || next.y >= mapHeight)
+                    continue;
+
+                if (cursedZones.Contains(next))
+                    continue;
+
+                ZoneData nextZone = map[next.y, next.x];
+
+                if (nextZone.type is ZoneType.Camp)
+                    continue;
+
+                HashSet<Vector2Int> expandedZones = new(cursedZones)
+                {
+                    next
+                };
+
+                if (!HasAvailableExit(player1, expandedZones) ||
+                    !HasAvailableExit(player2, expandedZones) ||
+                    !CampsHaveAvailableExit(expandedZones))
+                    continue;
+
+                candidates.Add(next);
+            }
+        }
+
+        if (candidates.Count == 0)
+        {
+            ResetExpansionTimer();
+            Debug.LogWarning("Owl could not find a valid cursed zone");
+            return;
+        }
+
+        Vector2Int newCursedZone = candidates.ElementAt(
+            Random.Range(0, candidates.Count));
+
+        AddNewCursedZoneRpc(newCursedZone);
+
+        ResetExpansionTimer();
+    }
+
+
+    [Rpc(SendTo.Everyone)]
+    private void AddNewCursedZoneRpc(Vector2Int newCursedZone)
+    {
+        Direction[] directions =
+        {
+            Direction.North,
+            Direction.South,
+            Direction.East,
+            Direction.West
+        };
+
+        ZoneData actualZone = map[newCursedZone.y, newCursedZone.x];
+
+        foreach (var direction in directions)
+        {
+            Vector2Int next = newCursedZone + GetDirectionOffset(direction);
+
+            if (next.x < 0 || next.x >= mapWidth ||
+                next.y < 0 || next.y >= mapHeight)
+                continue;
+
+            ZoneData nextZone = map[next.y, next.x];
+
+            if (cursedZones.Contains(next))
+            {
+                actualZone.blockedDirections.Remove(direction);
+                nextZone.blockedDirections.Remove(GetOppositeDirection(direction));
+
+                //Debug.Log($"Owl opened connection: {actualZone.type} {newCursedZone} <-> {nextZone.type} {next}");
+
+                continue;
+            }
+
+            actualZone.blockedDirections.Add(direction);
+            nextZone.blockedDirections.Add(GetOppositeDirection(direction));
+
+            //Debug.Log($"Owl blocked connection: {actualZone.type} {newCursedZone} <-> {nextZone.type} {next}");
+        }
+
+        cursedZones.Add(newCursedZone);
+
+        owlUI.PlayCurseStartAnimation();
+
+        OnCurseStateChanged?.Invoke();
+
+        UpdatePlayerCurrentZone();
     }
 
     private IEnumerator OrganizeCursedZonesCoroutine()
@@ -153,6 +288,50 @@ public class Owl : NetworkBehaviour
         }
 
         isPreparingCurse = false;
+    }
+
+    [Rpc(SendTo.Everyone)]
+    private void ApplyCurseRpc(Vector2Int[] zones)
+    {
+        cursedZones.Clear();
+        cursedZones.UnionWith(zones);
+
+        Direction[] directions =
+        {
+            Direction.North,
+            Direction.South,
+            Direction.East,
+            Direction.West
+        };
+
+        foreach (Vector2Int pos in zones)
+        {
+            ZoneData actualZone = map[pos.y, pos.x];
+
+            foreach (Direction dir in directions)
+            {
+                Vector2Int next = pos + GetDirectionOffset(dir);
+
+                if (next.x < 0 || next.x >= mapWidth ||
+                    next.y < 0 || next.y >= mapHeight)
+                    continue;
+
+                if (cursedZones.Contains(next))
+                    continue;
+
+                ZoneData nextZone = map[next.y, next.x];
+
+                actualZone.blockedDirections.Add(dir);
+
+                nextZone.blockedDirections.Add(GetOppositeDirection(dir));
+            }
+        }
+
+        owlUI.PlayCurseStartAnimation();
+
+        OnCurseStateChanged?.Invoke();
+
+        UpdatePlayerCurrentZone();
     }
 
     private bool CampsHaveAvailableExit(HashSet<Vector2Int> cursed)
@@ -290,15 +469,17 @@ public class Owl : NetworkBehaviour
                 if (map[y, x].type == ZoneType.Camp)
                     continue;
 
-                /*
+                
                 int distance = Mathf.Min(
                     Mathf.Abs(pos.x - p1Pos.x) + Mathf.Abs(pos.y - p1Pos.y),
                     Mathf.Abs(pos.x - p2Pos.x) + Mathf.Abs(pos.y - p2Pos.y)
                 );
-                */
                 
+                
+                /*
                 int distance = Mathf.Abs(pos.x - p1Pos.x) +
                     Mathf.Abs(pos.y - p1Pos.y);
+                */
 
                 int weight = distance switch
                 {
@@ -607,50 +788,6 @@ public class Owl : NetworkBehaviour
         }
 
         return zones;
-    }
-
-    [Rpc(SendTo.Everyone)]
-    private void ApplyCurseRpc(Vector2Int[] zones)
-    {
-        cursedZones.Clear();
-        cursedZones.UnionWith(zones);
-
-        Direction[] directions =
-        {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-        };
-
-        foreach (Vector2Int pos in zones)
-        {
-            ZoneData actualZone = map[pos.y, pos.x];
-
-            foreach (Direction dir in directions)
-            {
-                Vector2Int next = pos + GetDirectionOffset(dir);
-
-                if (next.x < 0 || next.x >= mapWidth ||
-                    next.y < 0 || next.y >= mapHeight)
-                    continue;
-
-                if (cursedZones.Contains(next))
-                    continue;
-
-                ZoneData nextZone = map[next.y, next.x];
-
-                actualZone.blockedDirections.Add(dir);
-
-                nextZone.blockedDirections.Add(GetOppositeDirection(dir));
-            }
-        }
-
-        owlUI.PlayCurseStartAnimation();
-
-        OnCurseStateChanged?.Invoke();
-
-        UpdatePlayerCurrentZone();
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]

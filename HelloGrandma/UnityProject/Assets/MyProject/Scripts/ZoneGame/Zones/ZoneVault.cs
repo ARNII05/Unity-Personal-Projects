@@ -18,7 +18,7 @@ public static class ZoneVault
             ZoneType.HorizontalRiver => new HorizontalRiver(),
             ZoneType.FlowerField => new FlowerField(),
             ZoneType.Ruins => new Ruins(),
-            ZoneType.RabbitDen => new RabbitDen(),
+            ZoneType.ForgottenCrossroads => new ForgottenCrossroads(),
             ZoneType.WolfDen => new WolfDen(),
             _ => null,
         };
@@ -38,7 +38,7 @@ public static class ZoneVault
             ZoneType.HorizontalRiver => "Obstáculo",
             ZoneType.FlowerField => "Recursos",
             ZoneType.Ruins => "Exploración",
-            ZoneType.RabbitDen => "Ayuda",
+            ZoneType.ForgottenCrossroads => "Cruce Olvidado",
             ZoneType.WolfDen => "Zona peligrosa",
             _ => "Desconocida"
         };
@@ -74,8 +74,8 @@ public static class ZoneVault
             ZoneType.Ruins =>
                 "Contiene un cofre con recompensas valiosas. Necesitas una reliquia ancestral para abrirlo.",
 
-            ZoneType.RabbitDen =>
-                "El conejo te permite teletransportarte a zonas que ya hayas descubierto.",
+            ZoneType.ForgottenCrossroads =>
+                "Una zona mágica dónde puedes teletransportarte a zonas que ya hayas descubierto.",
 
             ZoneType.WolfDen =>
                 "La guarida del lobo, donde almacena los objetos robados a los jugadores.",

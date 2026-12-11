@@ -4,9 +4,11 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class RabbitMapUI : MonoBehaviour
+public class ForgottenCrossroadsMapUI : MonoBehaviour
 {
-    private GameObject rabbitUI;
+    public static ForgottenCrossroadsMapUI Instance { get; private set; }
+
+    private GameObject crossroadsMap;
     [SerializeField] private Sprite questionSprite, userSprite;
     
     private GameObject grid, zoneInfo, zoneZellPrefab, lockObj;
@@ -15,7 +17,7 @@ public class RabbitMapUI : MonoBehaviour
 
     private Button tpButton;
 
-    private TextMeshProUGUI zoneName, zoneDesc, chestState, rabbitCd;
+    private TextMeshProUGUI zoneName, zoneDesc, chestState, tpCd;
 
     private ZoneData[,] map;
 
@@ -25,43 +27,54 @@ public class RabbitMapUI : MonoBehaviour
 
     private GameObject selectedZone = null;
 
+    private void Awake()
+    {
+        if (Instance != null && Instance != this)
+        {
+            Destroy(gameObject);
+            return;
+        }
+
+        Instance = this;
+    }
+
     private void Start()
     {
-        rabbitUI = transform.Find("RabbitUI").gameObject;
+        crossroadsMap = transform.Find("ForgottenCrossroadsUI").gameObject;
 
-        grid = rabbitUI.transform.Find("Grid").gameObject;
+        grid = crossroadsMap.transform.Find("Grid").gameObject;
         
-        zoneInfo = rabbitUI.transform.Find("ZoneInfo").gameObject;
+        zoneInfo = crossroadsMap.transform.Find("ZoneInfo").gameObject;
         zoneImage = zoneInfo.transform.Find("ZoneImage").GetComponent<Image>();
         zoneName = zoneInfo.transform.Find("ZoneName").GetComponent<TextMeshProUGUI>();
         zoneDesc = zoneInfo.transform.Find("ZoneDesc").GetComponent<TextMeshProUGUI>();
         chestState = zoneInfo.transform.Find("ChestState").GetComponent<TextMeshProUGUI>();
-        rabbitCd = zoneInfo.transform.Find("RabbitCd").GetComponent<TextMeshProUGUI>();
+        tpCd = zoneInfo.transform.Find("ForgottenCrossroadsCd").GetComponent<TextMeshProUGUI>();
         tpButton = zoneInfo.transform.Find("TpButton").GetComponent<Button>();
         lockObj = tpButton.transform.Find("Lock").gameObject;
 
         zoneZellPrefab = Resources.Load<GameObject>("Prefabs/Objects/ZoneZell");
 
-        rabbitUI.SetActive(false);
+        crossroadsMap.SetActive(false);
     }
 
     private void Update()
     {
-        if (!rabbitUI.activeSelf || !selectedZone)
+        if (!crossroadsMap.activeSelf || !selectedZone)
             return;
 
-        float remaining = player.GetRabbitTeleportRemainingTime();
+        float remaining = player.GetForgottenCrossroadsTeleportRemainingTime();
 
         bool IsInSameZone = player.NetworkMapPos.Value == GetZonePosition(selectedZone.name);
 
-        rabbitCd.text = (IsInSameZone, remaining > 0) switch
+        tpCd.text = (IsInSameZone, remaining > 0) switch
         {
             (true, _) => "Teletransporte no disponible",
             (false, true) => $"Cooldown: {Mathf.CeilToInt(remaining)}s",
             _ => "Teletransporte disponible"
         };
 
-        rabbitCd.color = (IsInSameZone, remaining > 0) switch
+        tpCd.color = (IsInSameZone, remaining > 0) switch
         {
             (true, _) => new Color32(255, 0, 0, 255),
             (false, true) => new Color32(255, 0, 0, 255),
@@ -79,7 +92,7 @@ public class RabbitMapUI : MonoBehaviour
         Vector2Int playerPos = player.NetworkMapPos.Value;
 
         InitTpButton(zonePos == playerPos,
-            player.CanRabbitTeleport(),
+            player.CanForgottenCrossroadsTeleport(),
             zonePos);
     }
 
@@ -94,35 +107,33 @@ public class RabbitMapUI : MonoBehaviour
         InitMap();
     }
 
-    public void ToggleRabbitMap()
+    public void OpenMap()
     {
-        if (rabbitUI.activeSelf)
-            CloseMap();
-        else
-            OpenMap();
-    }
+        if (player == null || crossroadsMap.activeSelf)
+            return;
 
-    private void OpenMap()
-    {
-        player.SetState(PlayerState.RabbitMapUI);
+        player.SetState(PlayerState.ForgottenCrossroadsMapUI);
 
         UpdateMap();
         SetZoneInfo(false);
         SetZoneIcons();
 
-        rabbitUI.SetActive(true);
+        crossroadsMap.SetActive(true);
     }
 
-    private void CloseMap()
+    public void CloseMap()
     {
+        if (player == null || !crossroadsMap.activeSelf)
+            return;
+
         player.SetState(PlayerState.Normal);
 
-        rabbitUI.SetActive(false);
+        crossroadsMap.SetActive(false);
     }
 
     public void UpdateZoneInfo(Vector2Int position)
     {
-        if (!rabbitUI.activeSelf || !selectedZone)
+        if (!crossroadsMap.activeSelf || !selectedZone)
             return;
 
         Vector2Int zonePos = GetZonePosition(selectedZone.name);
@@ -135,12 +146,12 @@ public class RabbitMapUI : MonoBehaviour
 
     public void TpToZone()
     {
-        if (!player.CanRabbitTeleport())
+        if (!player.CanForgottenCrossroadsTeleport())
             return;
 
         CloseMap();
-        player.StartRabbitTeleportCooldown();
-        player.BeginRabbitTeleportServerRpc(zoneToTp);
+        player.StartForgottenCrossroadsTeleportCooldown();
+        player.BeginForgottenCrossroadsTeleportServerRpc(zoneToTp);
 
         player.ReproduceSFXSoundClientRpc(SFXType.Teleport);
 
@@ -165,7 +176,7 @@ public class RabbitMapUI : MonoBehaviour
         SwapBackGroundColor(zonePos);
         
         InitTpButton(zonePos == player.NetworkMapPos.Value,
-            player.CanRabbitTeleport(),
+            player.CanForgottenCrossroadsTeleport(),
             zonePos);
 
         zoneImage.sprite = map[zonePos.y, zonePos.x].icon;
@@ -201,9 +212,9 @@ public class RabbitMapUI : MonoBehaviour
         selectedZone = zone;
     }
 
-    private void InitTpButton(bool isSameZoneAsPlayer, bool rabbitAllowsTp, Vector2Int zonePos)
+    private void InitTpButton(bool isSameZoneAsPlayer, bool teleportAllowed, Vector2Int zonePos)
     {
-        bool canInteract = rabbitAllowsTp && !isSameZoneAsPlayer;
+        bool canInteract = teleportAllowed && !isSameZoneAsPlayer;
 
         lockObj.SetActive(!canInteract);
         tpButton.interactable = canInteract;
@@ -304,7 +315,7 @@ public class RabbitMapUI : MonoBehaviour
         }
     }
 
-    private enum RabbitCdType
+    private enum ForgottenCrossroadsCooldownDisplayType
     {
         TpNotAvailable,
         IsInSameZone,

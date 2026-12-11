@@ -7,7 +7,7 @@ public class PlayerNearbyObjects : MonoBehaviour
     public BorderZone CurrentBorderZone { get; private set; }
     public Chest NearbyChest { get; private set; }
 
-    public GameObject Rabbit { get; private set; }
+    public GameObject ForgottenCrossroads { get; private set; }
     public GameObject NearbyGrandma { get; private set; }
     public GameObject CurrentRiverInteraction { get; private set; }
 
@@ -49,8 +49,8 @@ public class PlayerNearbyObjects : MonoBehaviour
                 NearbyGrandma = other.gameObject;
                 break;
 
-            case "Rabbit":
-                Rabbit = other.gameObject;
+            case "ForgottenCrossroads":
+                ForgottenCrossroads = other.gameObject;
                 break;
 
             case "Trade":
@@ -92,8 +92,8 @@ public class PlayerNearbyObjects : MonoBehaviour
                 NearbyGrandma = null;
                 break;
 
-            case "Rabbit":
-                Rabbit = null;
+            case "ForgottenCrossroads":
+                ForgottenCrossroads = null;
                 break;
 
             case "Trade":
@@ -133,8 +133,8 @@ public class PlayerNearbyObjects : MonoBehaviour
         if (NearbyGrandma != null)
             return "E - Hablar con la abuela";
 
-        if (Rabbit != null)
-            return "E - Hablar con el conejo";
+        if (ForgottenCrossroads != null)
+            return "E - Abrir el mapa";
 
         if (tradeCollider != null)
             return "E - Comerciar";
@@ -149,7 +149,7 @@ public class PlayerNearbyObjects : MonoBehaviour
     {
         CurrentBorderZone = null;
         NearbyChest = null;
-        Rabbit = null;
+        ForgottenCrossroads = null;
         NearbyGrandma = null;
         CurrentRiverInteraction = null;
         tradeCollider = null;

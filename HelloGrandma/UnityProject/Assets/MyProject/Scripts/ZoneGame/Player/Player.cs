@@ -52,16 +52,16 @@ public class Player : NetworkBehaviour
 
     public PlayerState LocalState { get; private set; } = PlayerState.Normal;
 
-    private const float rabbitTeleportCooldown = 60f;
+    private const float forgottenCrossroadsTeleportCooldown = 60f;
 
-    // Server-owned cooldown used to authorize rabbit teleports.
-    private float nextRabbitTeleportTime;
+    // Server-owned cooldown used to authorize Forgotten Crossroads teleports.
+    private float nextForgottenCrossroadsTeleportTime;
     // Local UI cooldown is kept separate so a host's local prediction
     // cannot make the server reject its own teleport request.
-    private float nextLocalRabbitTeleportTime;
-    private bool rabbitTeleportPending;
-    private Vector2Int pendingRabbitTeleportPosition;
-    private float pendingRabbitTeleportDeadline;
+    private float nextLocalForgottenCrossroadsTeleportTime;
+    private bool forgottenCrossroadsTeleportPending;
+    private Vector2Int pendingForgottenCrossroadsTeleportPosition;
+    private float pendingForgottenCrossroadsTeleportDeadline;
     private bool zoneTransitionPending;
     private bool returnToNormalPending;
     private Vector2Int pendingZonePosition;
@@ -115,10 +115,10 @@ public class Player : NetworkBehaviour
     private void Update()
     {
         if (IsServer &&
-            rabbitTeleportPending &&
-            Time.time >= pendingRabbitTeleportDeadline)
+            forgottenCrossroadsTeleportPending &&
+            Time.time >= pendingForgottenCrossroadsTeleportDeadline)
         {
-            rabbitTeleportPending = false;
+            forgottenCrossroadsTeleportPending = false;
             returnToNormalPending = false;
             State.Value = PlayerState.Normal;
         }
@@ -255,7 +255,7 @@ public class Player : NetworkBehaviour
             return;
 
         if (newState == PlayerState.Normal &&
-            (zoneTransitionPending || rabbitTeleportPending))
+            (zoneTransitionPending || forgottenCrossroadsTeleportPending))
         {
             returnToNormalPending = true;
             return;
@@ -271,8 +271,7 @@ public class Player : NetworkBehaviour
             PlayerState.SelectingRole or
             PlayerState.UsingBestiary or
             PlayerState.UsingMap or
-            PlayerState.RabbitDialogueInteraction or
-            PlayerState.RabbitMapUI or
+            PlayerState.ForgottenCrossroadsMapUI or
             PlayerState.Trade or
             PlayerState.GrandmaDialogueInteraction or
             PlayerState.CaughtByWolf or
@@ -312,19 +311,19 @@ public class Player : NetworkBehaviour
         State.Value = newState;
     }
 
-    public bool CanRabbitTeleport()
+    public bool CanForgottenCrossroadsTeleport()
     {
-        return Time.time >= nextLocalRabbitTeleportTime;
+        return Time.time >= nextLocalForgottenCrossroadsTeleportTime;
     }
 
-    public float GetRabbitTeleportRemainingTime()
+    public float GetForgottenCrossroadsTeleportRemainingTime()
     {
-        return Mathf.Max(0f, nextLocalRabbitTeleportTime - Time.time);
+        return Mathf.Max(0f, nextLocalForgottenCrossroadsTeleportTime - Time.time);
     }
 
-    public void StartRabbitTeleportCooldown()
+    public void StartForgottenCrossroadsTeleportCooldown()
     {
-        nextLocalRabbitTeleportTime = Time.time + rabbitTeleportCooldown;
+        nextLocalForgottenCrossroadsTeleportTime = Time.time + forgottenCrossroadsTeleportCooldown;
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
@@ -340,7 +339,7 @@ public class Player : NetworkBehaviour
             MapManager.Instance.map[position.y, position.x] == null)
             return;
 
-        // This set on the server is the authority used by rabbit
+        // This set on the server is the authority used by Forgotten Crossroads
         // teleport validation; the client's local set remains UI state.
         discoveredZones.Add(position);
 
@@ -810,27 +809,27 @@ public class Player : NetworkBehaviour
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-    public void BeginRabbitTeleportServerRpc(
+    public void BeginForgottenCrossroadsTeleportServerRpc(
         Vector2Int requestedPosition,
         RpcParams rpcParams = default)
     {
         if (!IsServer ||
             rpcParams.Receive.SenderClientId != OwnerClientId ||
             (State.Value != PlayerState.Normal &&
-             State.Value != PlayerState.RabbitMapUI) ||
-            Time.time < nextRabbitTeleportTime ||
-            rabbitTeleportPending ||
-            !CanRabbitTeleportTo(requestedPosition))
+             State.Value != PlayerState.ForgottenCrossroadsMapUI) ||
+            Time.time < nextForgottenCrossroadsTeleportTime ||
+            forgottenCrossroadsTeleportPending ||
+            !CanForgottenCrossroadsTeleportTo(requestedPosition))
             return;
 
-        nextRabbitTeleportTime = Time.time + rabbitTeleportCooldown;
-        pendingRabbitTeleportPosition = requestedPosition;
-        rabbitTeleportPending = true;
-        pendingRabbitTeleportDeadline = Time.time + 30f;
+        nextForgottenCrossroadsTeleportTime = Time.time + forgottenCrossroadsTeleportCooldown;
+        pendingForgottenCrossroadsTeleportPosition = requestedPosition;
+        forgottenCrossroadsTeleportPending = true;
+        pendingForgottenCrossroadsTeleportDeadline = Time.time + 30f;
         State.Value = PlayerState.Transitioning;
     }
 
-    private bool CanRabbitTeleportTo(Vector2Int position)
+    private bool CanForgottenCrossroadsTeleportTo(Vector2Int position)
     {
         if (position == NetworkMapPos.Value ||
             position.x < 0 || position.x >= MapManager.mapWidth ||
@@ -849,21 +848,21 @@ public class Player : NetworkBehaviour
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-    public void CompleteRabbitTeleportServerRpc(RpcParams rpcParams = default)
+    public void CompleteForgottenCrossroadsTeleportServerRpc(RpcParams rpcParams = default)
     {
         if (!IsServer ||
             rpcParams.Receive.SenderClientId != OwnerClientId ||
-            !rabbitTeleportPending ||
-            Time.time >= pendingRabbitTeleportDeadline ||
+            !forgottenCrossroadsTeleportPending ||
+            Time.time >= pendingForgottenCrossroadsTeleportDeadline ||
             (State.Value != PlayerState.Transitioning &&
              State.Value != PlayerState.Normal) ||
-            !CanRabbitTeleportTo(pendingRabbitTeleportPosition))
+            !CanForgottenCrossroadsTeleportTo(pendingForgottenCrossroadsTeleportPosition))
             return;
 
-        Vector2Int acceptedPosition = pendingRabbitTeleportPosition;
-        rabbitTeleportPending = false;
+        Vector2Int acceptedPosition = pendingForgottenCrossroadsTeleportPosition;
+        forgottenCrossroadsTeleportPending = false;
         NetworkMapPos.Value = acceptedPosition;
-        ApplyRabbitTeleportClientRpc(
+        ApplyForgottenCrossroadsTeleportClientRpc(
             acceptedPosition,
             RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
 
@@ -875,9 +874,9 @@ public class Player : NetworkBehaviour
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
-    private void ApplyRabbitTeleportClientRpc(Vector2Int position, RpcParams rpcParams = default)
+    private void ApplyForgottenCrossroadsTeleportClientRpc(Vector2Int position, RpcParams rpcParams = default)
     {
-        MapManager.Instance.ApplyRabbitTeleportVisual(this, position);
+        MapManager.Instance.ApplyForgottenCrossroadsTeleportVisual(this, position);
     }
 
     [Rpc(SendTo.Server)]
@@ -1260,7 +1259,7 @@ public class Player : NetworkBehaviour
 
         inventoryUI.InitCraftingUI();
 
-        RabbitDialogue.Instance.Init(this);
+        ForgottenCrossroadsMapUI.Instance.Init(this);
 
         GrandmaUI.Instance.Init(this);
 
@@ -1426,8 +1425,7 @@ public enum PlayerState
     SelectingRole,
     UsingBestiary,
     UsingMap,
-    RabbitDialogueInteraction,
-    RabbitMapUI,
+    ForgottenCrossroadsMapUI,
     Trade,
     GrandmaDialogueInteraction,
     CaughtByWolf,

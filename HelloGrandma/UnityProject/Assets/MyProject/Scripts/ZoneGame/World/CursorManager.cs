@@ -23,8 +23,7 @@ public class CursorManager : MonoBehaviour
             PlayerState.BuffsUI
             or PlayerState.GrandmaDialogueInteraction
             or PlayerState.Inventory
-            or PlayerState.RabbitDialogueInteraction
-            or PlayerState.RabbitMapUI
+            or PlayerState.ForgottenCrossroadsMapUI
             or PlayerState.SelectingRole
             or PlayerState.Trade
             or PlayerState.PauseMenu
