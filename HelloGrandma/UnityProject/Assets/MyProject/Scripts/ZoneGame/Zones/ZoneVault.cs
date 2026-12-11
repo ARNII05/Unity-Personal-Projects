@@ -1,7 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
-using UnityEngine;
-
 public static class ZoneVault
 {
     public static ZoneData GenerateZone(ZoneType ZoneType)
@@ -38,7 +34,7 @@ public static class ZoneVault
             ZoneType.HorizontalRiver => "Obstáculo",
             ZoneType.FlowerField => "Recursos",
             ZoneType.Ruins => "Exploración",
-            ZoneType.ForgottenCrossroads => "Cruce Olvidado",
+            ZoneType.ForgottenCrossroads => "Zona de ayuda",
             ZoneType.WolfDen => "Zona peligrosa",
             _ => "Desconocida"
         };

@@ -248,7 +248,7 @@ public class TradeObjects : MonoBehaviour
             return;
         }
 
-        adviceText.color = purchaseResult == PurchaseResult.Success 
+        adviceText.color = purchaseResult == PurchaseResult.Success
             ? new Color32(117, 185, 138, 255)
             : new Color32(212, 119, 119, 255);
         adviceText.text = newMessage;
