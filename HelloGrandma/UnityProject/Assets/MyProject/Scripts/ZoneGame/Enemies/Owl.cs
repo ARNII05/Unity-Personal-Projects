@@ -4,7 +4,6 @@ using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 public class Owl : NetworkBehaviour
@@ -336,18 +335,13 @@ public class Owl : NetworkBehaviour
 
     private bool CampsHaveAvailableExit(HashSet<Vector2Int> cursed)
     {
-        for (int y = 0; y < mapHeight; y++)
+        foreach (ZoneData zone in map)
         {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                ZoneData zone = map[y, x];
+            if (zone.type != ZoneType.Camp)
+                continue;
 
-                if (zone.type != ZoneType.Camp)
-                    continue;
-
-                if (!HasAtLeastOneExit(new Vector2Int(x, y), cursed))
-                    return false;
-            }
+            if (!HasAtLeastOneExit(zone.position, cursed))
+                return false;
         }
 
         return true;
@@ -438,16 +432,13 @@ public class Owl : NetworkBehaviour
     private List<ZoneData> RiversInCursedZone(HashSet<Vector2Int> cursed)
     {
         List<ZoneData> rivers = new();
-        for (int y = 0; y < mapHeight; y++)
+        foreach (ZoneData zone in map)
         {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                ZoneData zone = map[y, x];
-                bool isRiver = zone.type == ZoneType.HorizontalRiver || zone.type == ZoneType.VerticalRiver;
+            bool isRiver = zone.type == ZoneType.HorizontalRiver ||
+                           zone.type == ZoneType.VerticalRiver;
 
-                if (isRiver && cursed.Contains(new Vector2Int(x, y)))
-                    rivers.Add(zone);
-            }
+            if (isRiver && cursed.Contains(zone.position))
+                rivers.Add(zone);
         }
 
         return rivers;
@@ -460,38 +451,28 @@ public class Owl : NetworkBehaviour
         Vector2Int p1Pos = player1.NetworkMapPos.Value;
         Vector2Int p2Pos = player2.NetworkMapPos.Value;
 
-        for (int y = 0; y < mapHeight; y++)
+        foreach (ZoneData zone in map)
         {
-            for (int x = 0; x < mapWidth; x++)
+            Vector2Int pos = zone.position;
+
+            if (zone.type == ZoneType.Camp)
+                continue;
+
+            int distance = Mathf.Min(
+                Mathf.Abs(pos.x - p1Pos.x) + Mathf.Abs(pos.y - p1Pos.y),
+                Mathf.Abs(pos.x - p2Pos.x) + Mathf.Abs(pos.y - p2Pos.y)
+            );
+
+            int weight = distance switch
             {
-                Vector2Int pos = new(x, y);
+                0 => 30,
+                1 => 20,
+                2 => 10,
+                3 => 3,
+                _ => 1
+            };
 
-                if (map[y, x].type == ZoneType.Camp)
-                    continue;
-
-                
-                int distance = Mathf.Min(
-                    Mathf.Abs(pos.x - p1Pos.x) + Mathf.Abs(pos.y - p1Pos.y),
-                    Mathf.Abs(pos.x - p2Pos.x) + Mathf.Abs(pos.y - p2Pos.y)
-                );
-                
-                
-                /*
-                int distance = Mathf.Abs(pos.x - p1Pos.x) +
-                    Mathf.Abs(pos.y - p1Pos.y);
-                */
-
-                int weight = distance switch
-                {
-                    0 => 30,
-                    1 => 20,
-                    2 => 10,
-                    3 => 3,
-                    _ => 1
-                };
-
-                candidates.Add((pos, weight));
-            }
+            candidates.Add((pos, weight));
         }
 
         int totalWeight = candidates.Sum(c => c.weight);
@@ -608,20 +589,17 @@ public class Owl : NetworkBehaviour
             ? GetTilesInMomPart(MapManager.Instance.startPos)
             : null;
 
-        for (int y = 0; y < mapHeight; y++)
+        foreach (ZoneData zone in map)
         {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                Vector2Int pos = new(x, y);
+            Vector2Int pos = zone.position;
 
-                if (generatedZones.Contains(pos))
-                    continue;
+            if (generatedZones.Contains(pos))
+                continue;
 
-                if (needsMomPartRestriction && !momPart.Contains(pos))
-                    continue;
+            if (needsMomPartRestriction && !momPart.Contains(pos))
+                continue;
 
-                normalZones.Add(pos);
-            }
+            normalZones.Add(pos);
         }
 
         return normalZones;

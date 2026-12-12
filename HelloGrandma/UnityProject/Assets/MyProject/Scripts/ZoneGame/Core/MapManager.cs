@@ -251,7 +251,7 @@ public class MapManager : MonoBehaviour
 
                 ImplementCamps();
 
-                PutRabbinDenInMap();
+                PutForgottenCrossroadsInMap();
 
                 GenerateRequiredZones();
 
@@ -334,7 +334,7 @@ public class MapManager : MonoBehaviour
 
                 PutWolfDenPos(startPos, grandmaPos);
                 ImplementCamps();
-                PutRabbinDenInMap();
+                PutForgottenCrossroadsInMap();
                 GenerateRequiredZones();
                 FillOtherZones();
 
@@ -368,35 +368,34 @@ public class MapManager : MonoBehaviour
 
     private Vector2Int GoTo(ZoneType zoneType, Vector2Int initialPos)
     {
-        List<Vector2Int> zoneTypePositions = new();
-
-        for (int y = 0; y < mapHeight; y++)
-        {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                ZoneData zone = map[y, x];
-
-                if (zone.type == zoneType)
-                    zoneTypePositions.Add(new(x, y));
-            }
-        }
-
+        Vector2Int nearestPosition = initialPos;
         int nearestDistance = int.MaxValue;
-        Vector2Int nearestPos = new(-1, -1);
 
-        foreach (var pos in zoneTypePositions)
+        ZoneData[] zonesDesired = map.Cast<ZoneData>()
+            .Where(z => z.type == zoneType)
+            .ToArray();
+
+        foreach (ZoneData zone in zonesDesired)
         {
-            int distance = Mathf.Abs(pos.x - initialPos.x) +
-                Mathf.Abs(pos.y - initialPos.y);
+            int distance = Mathf.Abs(zone.position.x - initialPos.x) +
+                           Mathf.Abs(zone.position.y - initialPos.y);
 
             if (distance < nearestDistance)
             {
                 nearestDistance = distance;
-                nearestPos = pos;
+                nearestPosition = zone.position;
             }
         }
 
-        return nearestPos == new Vector2Int(-1, -1) ? startPos : nearestPos;
+        return nearestPosition;
+    }
+
+    private void SetZoneAt(Vector2Int position, ZoneData zoneData)
+    {
+        if (zoneData != null)
+            zoneData.position = position;
+
+        map[position.y, position.x] = zoneData;
     }
 
     private void GenerateStartPositions()
@@ -408,8 +407,8 @@ public class MapManager : MonoBehaviour
 
         grandmaPos = GrandmaHousePos(startPos);
 
-        map[startPos.y, startPos.x] = new MomHouse();
-        map[grandmaPos.y, grandmaPos.x] = new GrandmaHouse();
+        SetZoneAt(startPos, new MomHouse());
+        SetZoneAt(grandmaPos, new GrandmaHouse());
     }
 
     private void SendMapToClient()
@@ -510,7 +509,7 @@ public class MapManager : MonoBehaviour
                     chestItemIndex++;
                 }
 
-                map[y, x] = zone;
+                SetZoneAt(new Vector2Int(x, y), zone);
 
                 index++;
             }
@@ -677,7 +676,7 @@ public class MapManager : MonoBehaviour
         ];
     }
 
-    private void PutRabbinDenInMap()
+    private void PutForgottenCrossroadsInMap()
     {
         const int minDistance = 4;
         const int maxDistributionAttempts = 100;
@@ -735,7 +734,7 @@ public class MapManager : MonoBehaviour
         }
 
         foreach (var pos in forgottenCrossroadsPositions)
-            map[pos.y, pos.x] = new ForgottenCrossroads();
+            SetZoneAt(pos, new ForgottenCrossroads());
 
         Debug.Log($"Se han colocado {forgottenCrossroadsPositions.Count} zonas del Cruce Olvidado de {maxZones} máximas disponibles");
     }
@@ -796,7 +795,7 @@ public class MapManager : MonoBehaviour
             Random.Range(0, possiblePositions.Count)
         ];
 
-        map[wolfDenPos.y, wolfDenPos.x] = new WolfDen();
+        SetZoneAt(wolfDenPos, new WolfDen());
     }
 
     private List<Vector2Int> GetFallbackWolfDenPositions(
@@ -860,7 +859,7 @@ public class MapManager : MonoBehaviour
             Vector2Int position =
                 emptyPositions[Random.Range(0, emptyPositions.Count)];
 
-            map[position.y, position.x] = ZoneVault.GenerateZone(zoneType);
+            SetZoneAt(position, ZoneVault.GenerateZone(zoneType));
         }
     }
 
@@ -918,7 +917,7 @@ public class MapManager : MonoBehaviour
                     allowedFillTypes.Remove(selectedType);
                 }
 
-                map[y, x] = ZoneVault.GenerateZone(selectedType);
+                SetZoneAt(new Vector2Int(x, y), ZoneVault.GenerateZone(selectedType));
             }
         }
     }
@@ -974,7 +973,7 @@ public class MapManager : MonoBehaviour
             if (enemyType != EnemyType.Wolf || WolfCanLeaveDen(campsPos))
             {
                 foreach (var pos in campsPos)
-                    map[pos.y, pos.x] = new Camp();
+                    SetZoneAt(pos, new Camp());
 
                 Debug.Log($"Se han colocado {maxCamps} campamentos al intento {attempt}");
                 return;
@@ -1122,10 +1121,7 @@ public class MapManager : MonoBehaviour
             pos != startPos &&
             pos != grandmaPos)
         {
-            map[y, x] =
-                ZoneVault.GenerateZone(
-                    riverType
-                );
+            SetZoneAt(pos, ZoneVault.GenerateZone(riverType));
         }
     }
 

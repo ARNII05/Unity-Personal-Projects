@@ -90,15 +90,12 @@ public class ResourcesGenerator : MonoBehaviour
             .Where(pos => map[pos.y, pos.x].canHaveChest)
             .ToList();
 
-        for (int y = 0; y < mapHeight; y++)
+        foreach (ZoneData zone in map)
         {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                allMapToSearch.Add(new Vector2Int(x, y));
-                
-                if (map[y, x].canHaveChest)
-                    allMap.Add(new Vector2Int(x, y));
-            }
+            allMapToSearch.Add(zone.position);
+
+            if (zone.canHaveChest)
+                allMap.Add(zone.position);
         }
        
         SetInitialItems(ChestItems.Branch, momPart, totalBranchesToCraft);
@@ -415,15 +412,11 @@ public class ResourcesGenerator : MonoBehaviour
     private void PrintEmptyZones()
     {
         Debug.Log("Zonas sin items");
-        for (int y = 0; y < mapHeight; y++)
+        foreach (ZoneData zone in map)
         {
-            for (int x = 0; x < mapWidth; x++)
-            {
-                ZoneData zone = map[y, x];
-                if (zone.chestInventory.Empty())
-                    Debug.Log($"{zone.name} ({y + 1}, {x + 1})\n" +
-                        $"Puede tener items: {zone.canHaveChest}\n");
-            }
+            if (zone.chestInventory.Empty())
+                Debug.Log($"{zone.name} ({zone.position.y + 1}, {zone.position.x + 1})\n" +
+                    $"Puede tener items: {zone.canHaveChest}\n");
         }
     }
 
@@ -433,16 +426,13 @@ public class ResourcesGenerator : MonoBehaviour
         int branches = 0;
         int coins = 0;
 
-        for (int i = 0; i < mapHeight; i++)
+        foreach (ZoneData zone in map)
         {
-            for (int j = 0; j < mapWidth; j++)
-            {
-                Inventory inventory = map[i, j].chestInventory;
+            Inventory inventory = zone.chestInventory;
 
-                flowers += inventory.GetAmount(ItemType.Flower);
-                branches += inventory.GetAmount(ItemType.Branch);
-                coins += inventory.GetAmount(ItemType.Coin);
-            }
+            flowers += inventory.GetAmount(ItemType.Flower);
+            branches += inventory.GetAmount(ItemType.Branch);
+            coins += inventory.GetAmount(ItemType.Coin);
         }
 
         Debug.Log($"Total flowers: {flowers}");

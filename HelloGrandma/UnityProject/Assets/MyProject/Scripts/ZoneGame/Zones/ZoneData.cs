@@ -4,6 +4,7 @@ using UnityEngine;
 [System.Serializable]
 public abstract class ZoneData
 {
+    public Vector2Int position { get; set; }
     public ZoneType type;
     public string name;
     public Sprite icon;

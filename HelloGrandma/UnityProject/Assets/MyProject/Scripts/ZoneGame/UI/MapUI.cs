@@ -238,22 +238,18 @@ public class MapUI : MonoBehaviour
         
         int minDistance = int.MaxValue;
 
-        for (int y = 0; y < map.GetLength(0); y++)
+        foreach (ZoneData zone in map)
         {
-            for (int x = 0; x < map.GetLength(1); x++)
+            if (zone.chestInventory.GetAmount(ItemType.PurificationFragment) <= 0)
+                continue;
+
+            int distance = Mathf.Abs(pos.y - zone.position.y) +
+                           Mathf.Abs(pos.x - zone.position.x);
+
+            if (distance < minDistance)
             {
-                ZoneData zone = map[y, x];
-
-                if (zone.chestInventory.GetAmount(ItemType.PurificationFragment) <= 0)
-                    continue;
-
-                int distance = Mathf.Abs(pos.y - y) + Mathf.Abs(pos.x - x);
-
-                if (distance < minDistance)
-                {
-                    minDistance = distance;
-                    nearestDistance = new(x, y);
-                }
+                minDistance = distance;
+                nearestDistance = zone.position;
             }
         }
 
