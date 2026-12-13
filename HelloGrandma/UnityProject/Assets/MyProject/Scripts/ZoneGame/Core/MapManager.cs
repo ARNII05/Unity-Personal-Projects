@@ -1087,9 +1087,7 @@ public class MapManager : MonoBehaviour
         );
     }
 
-    public void TeleportPlayer(
-        Player player,
-        Vector2Int newPos)
+    public void TeleportPlayer(Player player)
     {
         player.CompleteForgottenCrossroadsTeleportServerRpc();
     }

@@ -158,10 +158,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         UIManager.Instance.PlayZoneTransition(
             () =>
             {
-                MapManager.Instance.TeleportPlayer(
-                    player,
-                    zoneToTp
-                );
+                MapManager.Instance.TeleportPlayer(player);
             },
             player
         );
