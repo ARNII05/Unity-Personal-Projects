@@ -783,14 +783,7 @@ public class Player : NetworkBehaviour
         Direction direction,
         out Vector2Int nextPosition)
     {
-        Vector2Int offset = direction switch
-        {
-            Direction.North => Vector2Int.up,
-            Direction.South => Vector2Int.down,
-            Direction.East => Vector2Int.right,
-            Direction.West => Vector2Int.left,
-            _ => Vector2Int.zero
-        };
+        Vector2Int offset = DirectionUtils.GetDirectionOffset(direction);
 
         nextPosition = currentPosition + offset;
         ZoneData[,] map = MapManager.Instance.map;

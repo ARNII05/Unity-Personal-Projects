@@ -140,7 +140,7 @@ public class Owl : NetworkBehaviour
         {
             foreach (var item in directions)
             {
-                Vector2Int offset = GetDirectionOffset(item);
+                Vector2Int offset = DirectionUtils.GetDirectionOffset(item);
 
                 Vector2Int next = pos + offset;
 
@@ -201,7 +201,7 @@ public class Owl : NetworkBehaviour
 
         foreach (var direction in directions)
         {
-            Vector2Int next = newCursedZone + GetDirectionOffset(direction);
+            Vector2Int next = newCursedZone + DirectionUtils.GetDirectionOffset(direction);
 
             if (next.x < 0 || next.x >= mapWidth ||
                 next.y < 0 || next.y >= mapHeight)
@@ -309,7 +309,7 @@ public class Owl : NetworkBehaviour
 
             foreach (Direction dir in directions)
             {
-                Vector2Int next = pos + GetDirectionOffset(dir);
+                Vector2Int next = pos + DirectionUtils.GetDirectionOffset(dir);
 
                 if (next.x < 0 || next.x >= mapWidth ||
                     next.y < 0 || next.y >= mapHeight)
@@ -838,7 +838,7 @@ public class Owl : NetworkBehaviour
             pos.y < 0 || pos.y >= mapHeight)
             return;
 
-        Vector2Int nextPos = pos + GetDirectionOffset(direction);
+        Vector2Int nextPos = pos + DirectionUtils.GetDirectionOffset(direction);
 
         if (nextPos.x < 0 || nextPos.x >= mapWidth ||
             nextPos.y < 0 || nextPos.y >= mapHeight)
@@ -900,18 +900,6 @@ public class Owl : NetworkBehaviour
 
         if (player.currentZone.TryGetComponent(out Zone zone))
             zone.Setup(player.NetworkMapPos.Value, map);
-    }
-
-    private Vector2Int GetDirectionOffset(Direction direction)
-    {
-        return direction switch
-        {
-            Direction.North => Vector2Int.up,
-            Direction.South => Vector2Int.down,
-            Direction.East => Vector2Int.right,
-            Direction.West => Vector2Int.left,
-            _ => Vector2Int.zero
-        };
     }
 
     private Direction GetOppositeDirection(Direction direction)

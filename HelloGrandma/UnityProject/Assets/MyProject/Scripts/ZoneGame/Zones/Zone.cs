@@ -32,7 +32,7 @@ public class Zone : MonoBehaviour
 
         foreach (Direction direction in directions)
         {
-            Vector2Int neighborPos = mapPos + GetDirectionOffset(direction);
+            Vector2Int neighborPos = mapPos + DirectionUtils.GetDirectionOffset(direction);
 
             bool isCursed = map[mapPos.y, mapPos.x]
                 .blockedDirections.Contains(direction);
@@ -42,18 +42,6 @@ public class Zone : MonoBehaviour
             SetBorderAndProtector(direction, canMove, isCursed);
             SetProtectorColor(direction, isCursed);
         }
-    }
-
-    private Vector2Int GetDirectionOffset(Direction direction)
-    {
-        return direction switch
-        {
-            Direction.North => Vector2Int.up,
-            Direction.South => Vector2Int.down,
-            Direction.East => Vector2Int.right,
-            Direction.West => Vector2Int.left,
-            _ => Vector2Int.zero
-        };
     }
 
     private void SetProtectorColor(Direction direction, bool isCursed)

@@ -323,14 +323,7 @@ public class MapUI : MonoBehaviour
 
     private Vector2Int GetTargetPos(Direction direction, Vector2Int playerPos)
     {
-        return direction switch
-        {
-            Direction.North => playerPos + Vector2Int.up,
-            Direction.South => playerPos + Vector2Int.down,
-            Direction.East => playerPos + Vector2Int.right,
-            Direction.West => playerPos + Vector2Int.left,
-            _ => playerPos
-        };
+        return playerPos + DirectionUtils.GetDirectionOffset(direction);
     }
 
     private bool IsOutOfBounds(Vector2Int pos)
