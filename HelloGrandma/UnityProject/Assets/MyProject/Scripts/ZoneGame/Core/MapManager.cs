@@ -112,7 +112,6 @@ public class MapManager : MonoBehaviour
         if (isServer && ArePlayersRegistered && !IsMapReady)
         {
             MakeRandomMap();
-            //TestMapGeneration();
         }
     }
 

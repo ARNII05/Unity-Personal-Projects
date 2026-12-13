@@ -409,37 +409,6 @@ public class ResourcesGenerator : MonoBehaviour
         };
     }
 
-    private void PrintEmptyZones()
-    {
-        Debug.Log("Zonas sin items");
-        foreach (ZoneData zone in map)
-        {
-            if (zone.chestInventory.Empty())
-                Debug.Log($"{zone.name} ({zone.position.y + 1}, {zone.position.x + 1})\n" +
-                    $"Puede tener items: {zone.canHaveChest}\n");
-        }
-    }
-
-    private void PrintItems()
-    {
-        int flowers = 0;
-        int branches = 0;
-        int coins = 0;
-
-        foreach (ZoneData zone in map)
-        {
-            Inventory inventory = zone.chestInventory;
-
-            flowers += inventory.GetAmount(ItemType.Flower);
-            branches += inventory.GetAmount(ItemType.Branch);
-            coins += inventory.GetAmount(ItemType.Coin);
-        }
-
-        Debug.Log($"Total flowers: {flowers}");
-        Debug.Log($"Total branches: {branches}");
-        Debug.Log($"Total coins: {coins}");
-    }
-
     private List<Vector2Int> GetTilesInMomPart(Vector2Int position)
     {
         List<Vector2Int> tilesInZone = new();
