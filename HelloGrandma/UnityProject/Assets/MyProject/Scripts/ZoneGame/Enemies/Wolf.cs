@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
@@ -116,7 +117,7 @@ public class Wolf : NetworkBehaviour
 
         Player[] playersCaught = CheckPlayerCollision();
 
-        if (playersCaught == null)
+        if (playersCaught.Length == 0)
             return;
 
         foreach (var player in playersCaught)
@@ -488,7 +489,7 @@ public class Wolf : NetworkBehaviour
         if (player2CanBeCaught)
             return new[] { player2 };
 
-        return null;
+        return Array.Empty<Player>();
     }
 
     private bool CanPlayerBeCaught(Player player)
