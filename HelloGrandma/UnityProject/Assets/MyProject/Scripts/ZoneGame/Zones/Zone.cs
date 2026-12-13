@@ -22,15 +22,7 @@ public class Zone : MonoBehaviour
 
     public void Setup(Vector2Int mapPos, ZoneData[,] map)
     {
-        Direction[] directions =
-        {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-        };
-
-        foreach (Direction direction in directions)
+        foreach (Direction direction in DirectionUtils.CardinalDirections)
         {
             Vector2Int neighborPos = mapPos + DirectionUtils.GetDirectionOffset(direction);
 

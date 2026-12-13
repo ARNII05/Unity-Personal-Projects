@@ -275,13 +275,11 @@ public class MapUI : MonoBehaviour
 
     private void SetUnknownOverlayOnZone(GameObject[] zones)
     {
-        Direction[] directions = { Direction.North, Direction.South, Direction.East, Direction.West };
-
         Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
 
         for (int i = 0; i < zones.Length; i++)
         {
-            Vector2Int targetPos = GetTargetPos(directions[i], playerPos);
+            Vector2Int targetPos = GetTargetPos(DirectionUtils.CardinalDirections[i], playerPos);
 
             bool isUnknown = !IsOutOfBounds(targetPos) && !mapPlayer.discoveredZones.Contains(targetPos);
 
@@ -291,13 +289,11 @@ public class MapUI : MonoBehaviour
 
     private void GetZoneIcon(GameObject[] zones)
     {
-        Direction[] directions = { Direction.North, Direction.South, Direction.East, Direction.West };
-
         Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
 
         for (int i = 0; i < zones.Length; i++)
         {
-            Vector2Int targetPos = GetTargetPos(directions[i], playerPos);
+            Vector2Int targetPos = GetTargetPos(DirectionUtils.CardinalDirections[i], playerPos);
 
             bool isValidZone = !IsOutOfBounds(targetPos);
 

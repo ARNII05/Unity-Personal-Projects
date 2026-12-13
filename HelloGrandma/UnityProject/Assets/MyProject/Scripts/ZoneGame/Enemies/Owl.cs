@@ -126,19 +126,11 @@ public class Owl : NetworkBehaviour
 
     private void AddNewCursedZone()
     {
-        Direction[] directions =
-        {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-        };
-
         HashSet<Vector2Int> candidates = new();
 
         foreach (Vector2Int pos in cursedZones.ToList())
         {
-            foreach (var item in directions)
+            foreach (var item in DirectionUtils.CardinalDirections)
             {
                 Vector2Int offset = DirectionUtils.GetDirectionOffset(item);
 
@@ -189,17 +181,9 @@ public class Owl : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void AddNewCursedZoneRpc(Vector2Int newCursedZone)
     {
-        Direction[] directions =
-        {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-        };
-
         ZoneData actualZone = map[newCursedZone.y, newCursedZone.x];
 
-        foreach (var direction in directions)
+        foreach (var direction in DirectionUtils.CardinalDirections)
         {
             Vector2Int next = newCursedZone + DirectionUtils.GetDirectionOffset(direction);
 
@@ -295,19 +279,11 @@ public class Owl : NetworkBehaviour
         cursedZones.Clear();
         cursedZones.UnionWith(zones);
 
-        Direction[] directions =
-        {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-        };
-
         foreach (Vector2Int pos in zones)
         {
             ZoneData actualZone = map[pos.y, pos.x];
 
-            foreach (Direction dir in directions)
+            foreach (Direction dir in DirectionUtils.CardinalDirections)
             {
                 Vector2Int next = pos + DirectionUtils.GetDirectionOffset(dir);
 

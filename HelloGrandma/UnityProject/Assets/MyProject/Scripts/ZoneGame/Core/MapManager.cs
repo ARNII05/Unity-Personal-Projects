@@ -953,22 +953,16 @@ public class MapManager : MonoBehaviour
 
     private bool WolfCanLeaveDen(List<Vector2Int> campsPos)
     {
-         Direction[] directions =
-         {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-         };
+        IReadOnlyList<Direction> directions = DirectionUtils.CardinalDirections;
 
         foreach (Direction direction in directions)
         {
-            var moveResult = CanSwapZone(wolfDenPos, direction);
+            var (canMove, newPos) = CanSwapZone(wolfDenPos, direction);
 
-            if (!moveResult.canMove)
+            if (!canMove)
                 continue;
 
-            if (campsPos.Contains(moveResult.newPos))
+            if (campsPos.Contains(newPos))
                 continue;
 
             return true;
@@ -1165,7 +1159,7 @@ public class MapManager : MonoBehaviour
         Direction direction,
         Side side)
     {
-        PlayerMoveResult moveResult =
+        var moveResult =
             CanSwapZone(
                 player.NetworkMapPos.Value,
                 direction
@@ -1220,12 +1214,12 @@ public class MapManager : MonoBehaviour
         );
     }
 
-    private PlayerMoveResult CanSwapZone(
+    private (bool canMove, Vector2Int newPos) CanSwapZone(
         Vector2Int position,
         Direction direction)
     {
         if (map[position.y, position.x].blockedDirections.Contains(direction))
-            return new PlayerMoveResult(false, position);
+            return (false, position);
 
         Vector2Int newPos = position;
 
@@ -1248,11 +1242,8 @@ public class MapManager : MonoBehaviour
                 break;
         }
 
-        return new PlayerMoveResult(
-            newPos.x >= 0 &&
-            newPos.x < mapWidth &&
-            newPos.y >= 0 &&
-            newPos.y < mapHeight,
+        return (
+            !BoundsUtils.IsOutOfBounds(newPos, mapWidth, mapHeight),
             newPos
         );
     }
@@ -1333,20 +1324,6 @@ public class MapManager : MonoBehaviour
         {
             chest.GetComponent<SpriteRenderer>().sprite =
                 chest.GetSprite();
-        }
-    }
-
-    private struct PlayerMoveResult
-    {
-        public bool canMove;
-        public Vector2Int newPos;
-
-        public PlayerMoveResult(
-            bool canMove,
-            Vector2Int newPos)
-        {
-            this.canMove = canMove;
-            this.newPos = newPos;
         }
     }
 }

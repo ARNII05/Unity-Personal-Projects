@@ -284,13 +284,7 @@ public class Wolf : NetworkBehaviour
     {
         wolfState.Value = WolfState.MovingRandom;
 
-        Direction[] directions =
-        {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-        };
+        Direction[] directions = DirectionUtils.CardinalDirections.ToArray();
 
         for (int i = directions.Length - 1; i > 0; i--)
         {
@@ -339,19 +333,11 @@ public class Wolf : NetworkBehaviour
         positionsToVisit.Enqueue(startPos);
         previousPositions[startPos] = startPos;
 
-        Direction[] directions =
-        {
-            Direction.North,
-            Direction.South,
-            Direction.East,
-            Direction.West
-        };
-
         while (positionsToVisit.Count > 0)
         {
             Vector2Int currentPos = positionsToVisit.Dequeue();
 
-            foreach (Direction direction in directions)
+            foreach (Direction direction in DirectionUtils.CardinalDirections)
             {
                 Vector2Int move = CanSwapZone(currentPos, direction);
                 

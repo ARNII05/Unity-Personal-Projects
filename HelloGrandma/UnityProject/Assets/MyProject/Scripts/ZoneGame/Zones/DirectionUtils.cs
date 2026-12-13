@@ -1,7 +1,18 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 public static class DirectionUtils
 {
+    public static IReadOnlyList<Direction> CardinalDirections { get; } =
+        Array.AsReadOnly(new[]
+        {
+            Direction.North,
+            Direction.South,
+            Direction.East,
+            Direction.West
+        });
+
     public static Vector2Int GetDirectionOffset(Direction direction)
     {
         return direction switch
