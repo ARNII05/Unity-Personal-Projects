@@ -41,8 +41,6 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Vector3 player1RealPos;
     [SerializeField] private Vector3 player2RealPos;
 
-    private const string ZonePrefabPath = "Prefabs/Zones/";
-
     private Player player1;
     private Player player2;
 
@@ -262,7 +260,7 @@ public class MapManager : MonoBehaviour
                 //startPos = GoTo(ZoneType.ForgottenCrossroads, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
-                player2.NetworkMapPos.Value = GoTo(ZoneType.Camp, startPos);
+                player2.NetworkMapPos.Value = startPos;
 
                 PrintMap();
                 CreateInitialZones();
@@ -535,7 +533,7 @@ public class MapManager : MonoBehaviour
 
         ZoneData zoneData = map[position.y, position.x];
 
-        GameObject prefab = LoadZone(zoneData.type);
+        GameObject prefab = ZoneVault.GetZonePrefab(zoneData.type);
 
         if (prefab == null)
             return;
@@ -602,19 +600,6 @@ public class MapManager : MonoBehaviour
             SwampZone swamp = zone.GetComponent<SwampZone>();
             swamp.Init(position, player);
         }
-    }
-
-    private GameObject LoadZone(ZoneType zoneType)
-    {
-        GameObject prefab =
-            Resources.Load<GameObject>(
-                ZonePrefabPath + zoneType.ToString()
-            );
-
-        if (prefab != null) return prefab;
-
-        return Resources.Load<GameObject>(
-                ZonePrefabPath + "MomHouse");
     }
 
     private Vector2Int GrandmaHousePos(Vector2Int startPos)

@@ -1,5 +1,36 @@
+using System.Collections.Generic;
+using UnityEngine;
+
 public static class ZoneVault
 {
+    private static readonly Dictionary<ZoneType, GameObject> zonePrefabs = new();
+    
+    private const string ZonePrefabPath = "Prefabs/Zones/";
+
+    public static GameObject GetZonePrefab(ZoneType zoneType)
+    {
+        if (zonePrefabs.TryGetValue(zoneType, out GameObject prefab))
+            return prefab;
+
+        prefab = Resources.Load<GameObject>($"{ZonePrefabPath}{zoneType}");
+
+        if (prefab == null)
+        {
+            Debug.LogError($"Prefab not found: {zoneType}. \nMomHouse prefab loaded as default.");
+            prefab = Resources.Load<GameObject>(ZonePrefabPath + "MomHouse");
+        }
+
+        if (prefab == null)
+        {
+            Debug.LogError("MomHouse prefab not found. Please check the path and ensure the prefab exists.");
+            return null;
+        }
+
+        zonePrefabs.Add(zoneType, prefab);
+
+        return prefab;
+    }
+
     public static ZoneData GenerateZone(ZoneType ZoneType)
     {
         return ZoneType switch
