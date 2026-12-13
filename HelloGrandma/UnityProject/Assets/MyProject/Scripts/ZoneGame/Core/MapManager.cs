@@ -377,8 +377,7 @@ public class MapManager : MonoBehaviour
 
         foreach (ZoneData zone in zonesDesired)
         {
-            int distance = Mathf.Abs(zone.position.x - initialPos.x) +
-                           Mathf.Abs(zone.position.y - initialPos.y);
+            int distance = GridUtils.ManhattanDistance(zone.position, initialPos);
 
             if (distance < nearestDistance)
             {
@@ -713,8 +712,7 @@ public class MapManager : MonoBehaviour
                 {
                     foreach (Vector2Int position in forgottenCrossroadsPositions)
                     {
-                        int distance = Mathf.Abs(position.y - actualPos.y)
-                                     + Mathf.Abs(position.x - actualPos.x);
+                        int distance = GridUtils.ManhattanDistance(position, actualPos);
 
                         if (distance < minDistance)
                             return true;
@@ -762,12 +760,10 @@ public class MapManager : MonoBehaviour
                 }
 
                 int startDistance =
-                    Mathf.Abs(startPos.x - x) +
-                    Mathf.Abs(startPos.y - y);
+                    GridUtils.ManhattanDistance(startPos, pos);
 
                 int grandmaDistance =
-                    Mathf.Abs(grandmaPos.x - x) +
-                    Mathf.Abs(grandmaPos.y - y);
+                    GridUtils.ManhattanDistance(grandmaPos, pos);
 
                 if (startDistance >= minDistance &&
                     grandmaDistance >= minDistance)
@@ -951,8 +947,7 @@ public class MapManager : MonoBehaviour
 
                 foreach (var position in campsPos)
                 {
-                    int distance = Mathf.Abs(position.y - actualPos.y)
-                                 + Mathf.Abs(position.x - actualPos.x);
+                    int distance = GridUtils.ManhattanDistance(position, actualPos);
 
                     if (distance < minDistance)
                     {
@@ -1092,8 +1087,7 @@ public class MapManager : MonoBehaviour
 
         bool IsValidPosition(Vector2Int pos)
         {
-            if (pos.x < 0 || pos.x >= mapWidth ||
-                pos.y < 0 || pos.y >= mapHeight)
+            if (BoundsUtils.IsOutOfBounds(pos, mapWidth, mapHeight))
                 return false;
 
             if (visited[pos.y, pos.x])
@@ -1300,8 +1294,7 @@ public class MapManager : MonoBehaviour
     public void ApplyZoneMoveVisual(Player player, Vector2Int position, Direction direction, Side side)
     {
         if (player == null ||
-            position.x < 0 || position.x >= mapWidth ||
-            position.y < 0 || position.y >= mapHeight ||
+            BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight) ||
             map[position.y, position.x] == null)
             return;
 
@@ -1319,8 +1312,7 @@ public class MapManager : MonoBehaviour
     public void ApplyForgottenCrossroadsTeleportVisual(Player player, Vector2Int position)
     {
         if (player == null ||
-            position.x < 0 || position.x >= mapWidth ||
-            position.y < 0 || position.y >= mapHeight ||
+            BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight) ||
             map[position.y, position.x] == null)
             return;
 

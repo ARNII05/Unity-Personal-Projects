@@ -37,7 +37,8 @@ public class Zone : MonoBehaviour
             bool isCursed = map[mapPos.y, mapPos.x]
                 .blockedDirections.Contains(direction);
 
-            bool canMove = IsValid(neighborPos, map) && !isCursed;
+            bool canMove = !BoundsUtils.IsOutOfBounds(
+                neighborPos, map.GetLength(1), map.GetLength(0)) && !isCursed;
 
             SetBorderAndProtector(direction, canMove, isCursed);
             SetProtectorColor(direction, isCursed);
@@ -83,11 +84,5 @@ public class Zone : MonoBehaviour
                 cursedCollider.SetActive(!active && isCursed);
             }
         }
-    }
-
-    private bool IsValid(Vector2Int pos, ZoneData[,] map)
-    {
-        return pos.x >= 0 && pos.x < map.GetLength(1) &&
-               pos.y >= 0 && pos.y < map.GetLength(0);
     }
 }

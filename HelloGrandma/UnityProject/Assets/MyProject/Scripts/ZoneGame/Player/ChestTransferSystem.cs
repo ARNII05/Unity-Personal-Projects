@@ -171,9 +171,10 @@ public class ChestTransferSystem : MonoBehaviour
         if (otherPlayer == null)
             return AncientRelicsResult.InvalidInteraction;
 
-        amountOfAncientRelics =
-            player.inventory.GetAmount(ItemType.AncientRelic) +
-            otherPlayer.inventory.GetAmount(ItemType.AncientRelic);
+        amountOfAncientRelics = player.inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.AncientRelic
+        );
 
         if (amountOfAncientRelics < CraftingSystem.ancientRelicsToOpenAncientChest)
             return AncientRelicsResult.NotEnoughRelics;

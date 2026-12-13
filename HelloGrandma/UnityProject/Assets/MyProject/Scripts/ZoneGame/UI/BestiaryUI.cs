@@ -227,9 +227,10 @@ public class BestiaryUI : MonoBehaviour
 
     private void UpdateWolfDistanceText()
     {
-        int distance =
-            Mathf.Abs(playerWithBestiary.NetworkMapPos.Value.y - wolf.NetworkPosition.Value.y) +
-            Mathf.Abs(playerWithBestiary.NetworkMapPos.Value.x - wolf.NetworkPosition.Value.x);
+        int distance = GridUtils.ManhattanDistance(
+            playerWithBestiary.NetworkMapPos.Value,
+            wolf.NetworkPosition.Value
+        );
 
         infoText.text = distance switch
         {

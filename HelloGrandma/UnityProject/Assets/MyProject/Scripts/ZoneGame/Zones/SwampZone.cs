@@ -92,7 +92,7 @@ public class SwampZone : MonoBehaviour
 
             int amountToSteal = Random.Range(
                 1,
-                Mathf.Min(ItemVault.MaxAmountOf(item, maxCountToSteal), availableAmount) + 1
+                ItemVault.MaxStealableAmount(item, maxCountToSteal, availableAmount) + 1
             );
 
             if (!player.inventory.Remove(item, amountToSteal))

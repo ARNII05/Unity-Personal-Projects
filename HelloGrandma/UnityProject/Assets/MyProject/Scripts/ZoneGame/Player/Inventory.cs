@@ -119,6 +119,11 @@ public class Inventory
         return slot != null ? slot.Amount : 0;
     }
 
+    public int GetCombinedAmount(Inventory otherInventory, ItemType itemType)
+    {
+        return GetAmount(itemType) + otherInventory.GetAmount(itemType);
+    }
+
     public ItemType GetItemAt(int index)
     {
         if (index < 0 || index >= items.Count)

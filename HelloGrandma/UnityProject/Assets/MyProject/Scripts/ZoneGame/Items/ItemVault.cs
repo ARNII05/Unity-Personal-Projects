@@ -107,6 +107,14 @@ public static class ItemVault
         };
     }
 
+    public static int MaxStealableAmount(
+        ItemType itemType,
+        int maxCountToSteal,
+        int availableAmount)
+    {
+        return Mathf.Min(MaxAmountOf(itemType, maxCountToSteal), availableAmount);
+    }
+
     public static ItemType GetRandomWeightedItem(ItemType[] validItems)
     {
         int totalWeight = 0;

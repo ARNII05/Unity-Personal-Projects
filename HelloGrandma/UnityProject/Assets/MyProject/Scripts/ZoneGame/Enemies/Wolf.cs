@@ -213,7 +213,7 @@ public class Wolf : NetworkBehaviour
 
             int amountToSteal = Random.Range(
                 1,
-                Mathf.Min(ItemVault.MaxAmountOf(item, maxCountToSteal), availableAmount) + 1
+                ItemVault.MaxStealableAmount(item, maxCountToSteal, availableAmount) + 1
             );
 
             if (!player.inventory.Remove(item, amountToSteal))
@@ -457,13 +457,15 @@ public class Wolf : NetworkBehaviour
         bool player2Safe =
             map[player2Pos.y, player2Pos.x].type == ZoneType.Camp;
 
-        int distanceToPlayer1 =
-            Mathf.Abs(player1Pos.x - NetworkPosition.Value.x) +
-            Mathf.Abs(player1Pos.y - NetworkPosition.Value.y);
+        int distanceToPlayer1 = GridUtils.ManhattanDistance(
+            player1Pos,
+            NetworkPosition.Value
+        );
 
-        int distanceToPlayer2 =
-            Mathf.Abs(player2Pos.x - NetworkPosition.Value.x) +
-            Mathf.Abs(player2Pos.y - NetworkPosition.Value.y);
+        int distanceToPlayer2 = GridUtils.ManhattanDistance(
+            player2Pos,
+            NetworkPosition.Value
+        );
 
         bool player1InRange =
             !player1Safe && distanceToPlayer1 <= distanceToChasePlayer;

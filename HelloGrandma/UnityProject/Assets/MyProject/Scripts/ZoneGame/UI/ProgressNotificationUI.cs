@@ -83,11 +83,15 @@ public class ProgressNotificationUI : NetworkBehaviour
     {
         int necessaryBouquets = CraftingSystem.BouquetsToWin;
 
-        int bouquets = player.inventory.GetAmount(ItemType.Bouquet) +
-            otherPlayer.inventory.GetAmount(ItemType.Bouquet);
+        int bouquets = player.inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.Bouquet
+        );
 
-        int flowers = player.inventory.GetAmount(ItemType.Flower) +
-            otherPlayer.inventory.GetAmount(ItemType.Flower);
+        int flowers = player.inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.Flower
+        );
 
         int totalBouquets = bouquets + flowers / CraftingSystem.flowersForBouquet;
 
@@ -98,11 +102,15 @@ public class ProgressNotificationUI : NetworkBehaviour
     {
         int necessaryLogs = CraftingSystem.logsForBridge;
 
-        int logs = player.inventory.GetAmount(ItemType.Log) +
-            otherPlayer.inventory.GetAmount(ItemType.Log);
+        int logs = player.inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.Log
+        );
 
-        int branches = player.inventory.GetAmount(ItemType.Branch) +
-            otherPlayer.inventory.GetAmount(ItemType.Branch);
+        int branches = player.inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.Branch
+        );
 
         int totalBouquets = logs + branches / CraftingSystem.branchesForLog;
 

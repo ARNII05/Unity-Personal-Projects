@@ -90,9 +90,10 @@ public class GrandmaUI : NetworkBehaviour
         if (!IsServer || !initialized)
             return;
 
-        bouquetCount =
-            player.inventory.GetAmount(ItemType.Bouquet) +
-            otherPlayer.inventory.GetAmount(ItemType.Bouquet);
+        bouquetCount = player.inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.Bouquet
+        );
 
         ZoneData[,] map = MapManager.Instance.map;
 
@@ -179,9 +180,10 @@ public class GrandmaUI : NetworkBehaviour
             senderId != otherPlayer.OwnerClientId)
             return;
 
-        int totalBouquets =
-            player.inventory.GetAmount(ItemType.Bouquet) +
-            otherPlayer.inventory.GetAmount(ItemType.Bouquet);
+        int totalBouquets = player.inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.Bouquet
+        );
 
         ZoneData[,] map = MapManager.Instance.map;
         Vector2Int playerPos = player.NetworkMapPos.Value;

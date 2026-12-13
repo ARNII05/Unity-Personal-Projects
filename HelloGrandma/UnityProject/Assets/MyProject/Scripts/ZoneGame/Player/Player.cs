@@ -334,8 +334,7 @@ public class Player : NetworkBehaviour
         if (!IsServer ||
             rpcParams.Receive.SenderClientId != OwnerClientId ||
             position != NetworkMapPos.Value ||
-            position.x < 0 || position.x >= MapManager.mapWidth ||
-            position.y < 0 || position.y >= MapManager.mapHeight ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight) ||
             MapManager.Instance.map[position.y, position.x] == null)
             return;
 
@@ -356,9 +355,10 @@ public class Player : NetworkBehaviour
     {
         Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
 
-        int totalFragments =
-            inventory.GetAmount(ItemType.PurificationFragment) +
-            otherPlayer.inventory.GetAmount(ItemType.PurificationFragment);
+        int totalFragments = inventory.GetCombinedAmount(
+            otherPlayer.inventory,
+            ItemType.PurificationFragment
+        );
 
         SendFragmentsToClientRpc(totalFragments);
         otherPlayer.SendFragmentsToClientRpc(totalFragments);
@@ -789,10 +789,8 @@ public class Player : NetworkBehaviour
         ZoneData[,] map = MapManager.Instance.map;
 
         if (offset == Vector2Int.zero ||
-            currentPosition.x < 0 || currentPosition.x >= MapManager.mapWidth ||
-            currentPosition.y < 0 || currentPosition.y >= MapManager.mapHeight ||
-            nextPosition.x < 0 || nextPosition.x >= MapManager.mapWidth ||
-            nextPosition.y < 0 || nextPosition.y >= MapManager.mapHeight ||
+            BoundsUtils.IsOutOfBounds(currentPosition, MapManager.mapWidth, MapManager.mapHeight) ||
+            BoundsUtils.IsOutOfBounds(nextPosition, MapManager.mapWidth, MapManager.mapHeight) ||
             map[currentPosition.y, currentPosition.x] == null ||
             map[nextPosition.y, nextPosition.x] == null ||
             map[currentPosition.y, currentPosition.x].blockedDirections.Contains(direction))
@@ -825,8 +823,7 @@ public class Player : NetworkBehaviour
     private bool CanForgottenCrossroadsTeleportTo(Vector2Int position)
     {
         if (position == NetworkMapPos.Value ||
-            position.x < 0 || position.x >= MapManager.mapWidth ||
-            position.y < 0 || position.y >= MapManager.mapHeight ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight) ||
             !discoveredZones.Contains(position))
             return false;
 
@@ -1156,8 +1153,7 @@ public class Player : NetworkBehaviour
         {
             Vector2Int pos = positions[i];
 
-            if (pos.x < 0 || pos.x >= MapManager.mapWidth ||
-                pos.y < 0 || pos.y >= MapManager.mapHeight)
+            if (BoundsUtils.IsOutOfBounds(pos, MapManager.mapWidth, MapManager.mapHeight))
                 continue;
 
             map[pos.y, pos.x].chestInventory.Add(itemTypes[i], amounts[i]);

@@ -459,8 +459,8 @@ public class Owl : NetworkBehaviour
                 continue;
 
             int distance = Mathf.Min(
-                Mathf.Abs(pos.x - p1Pos.x) + Mathf.Abs(pos.y - p1Pos.y),
-                Mathf.Abs(pos.x - p2Pos.x) + Mathf.Abs(pos.y - p2Pos.y)
+                GridUtils.ManhattanDistance(pos, p1Pos),
+                GridUtils.ManhattanDistance(pos, p2Pos)
             );
 
             int weight = distance switch
@@ -783,9 +783,10 @@ public class Owl : NetworkBehaviour
         if (senderId != builder.OwnerClientId)
             return;
 
-        int totalFragments =
-            player1.inventory.GetAmount(ItemType.PurificationFragment) +
-            player2.inventory.GetAmount(ItemType.PurificationFragment);
+        int totalFragments = player1.inventory.GetCombinedAmount(
+            player2.inventory,
+            ItemType.PurificationFragment
+        );
 
         if (totalFragments <
             CraftingSystem.purificationFragmentsForPurificationAmulet)
@@ -834,14 +835,12 @@ public class Owl : NetworkBehaviour
 
         Vector2Int pos = player.NetworkMapPos.Value;
 
-        if (pos.x < 0 || pos.x >= mapWidth ||
-            pos.y < 0 || pos.y >= mapHeight)
+        if (BoundsUtils.IsOutOfBounds(pos, mapWidth, mapHeight))
             return;
 
         Vector2Int nextPos = pos + DirectionUtils.GetDirectionOffset(direction);
 
-        if (nextPos.x < 0 || nextPos.x >= mapWidth ||
-            nextPos.y < 0 || nextPos.y >= mapHeight)
+        if (BoundsUtils.IsOutOfBounds(nextPos, mapWidth, mapHeight))
             return;
 
         if (cursedZones.Contains(pos) == cursedZones.Contains(nextPos))

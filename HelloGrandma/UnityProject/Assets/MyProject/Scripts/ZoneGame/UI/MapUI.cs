@@ -243,8 +243,7 @@ public class MapUI : MonoBehaviour
             if (zone.chestInventory.GetAmount(ItemType.PurificationFragment) <= 0)
                 continue;
 
-            int distance = Mathf.Abs(pos.y - zone.position.y) +
-                           Mathf.Abs(pos.x - zone.position.x);
+            int distance = GridUtils.ManhattanDistance(pos, zone.position);
 
             if (distance < minDistance)
             {
@@ -328,8 +327,7 @@ public class MapUI : MonoBehaviour
 
     private bool IsOutOfBounds(Vector2Int pos)
     {
-        return pos.x < 0 || pos.x >= map.GetLength(1) ||
-            pos.y < 0 || pos.y >= map.GetLength(0);
+        return BoundsUtils.IsOutOfBounds(pos, map.GetLength(1), map.GetLength(0));
     }
 
     public void HideZoneTooltip()
