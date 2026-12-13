@@ -257,12 +257,12 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = GoTo(ZoneType.ForgottenCrossroads, startPos);
+                //startPos = MapDebugTools.GoTo(map, ZoneType.ForgottenCrossroads, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
                 player2.NetworkMapPos.Value = startPos;
 
-                PrintMap();
+                MapDebugTools.PrintMap(map, player1, grandmaPos);
                 CreateInitialZones();
                 IsMapReady = true;
                 SendMapToClient();
@@ -308,83 +308,6 @@ public class MapManager : MonoBehaviour
                 Debug.Log("Main enemy is None");
                 break;
         }
-    }
-
-    private void TestMapGeneration()
-    {
-        const int testCount = 20;
-        const int maxAttempts = 100;
-
-        for (int test = 0; test < testCount; test++)
-        {
-            bool success = false;
-
-            for (int attempt = 0; attempt < maxAttempts; attempt++)
-            {
-                map = new ZoneData[mapHeight, mapWidth];
-
-                GenerateStartPositions();
-                InitPlayersInfo();
-                ImplementRiver();
-
-                if (!HasEnoughAccessibleTilesBeforeRiver())
-                    continue;
-
-                PutWolfDenPos(startPos, grandmaPos);
-                ImplementCamps();
-                PutForgottenCrossroadsInMap();
-                GenerateRequiredZones();
-                FillOtherZones();
-
-                Debug.Log($"===== MAPA {test + 1} =====");
-                PrintMap(false);
-                PrintZoneCount();
-
-                success = true;
-                break;
-            }
-
-            if (!success)
-                Debug.LogWarning($"No se pudo generar el mapa {test + 1}");
-        }
-    }
-
-    private void PrintZoneCount()
-    {
-        Dictionary<ZoneType, int> zones = new();
-
-        foreach (ZoneData zone in map)
-        {
-            zones[zone.type] = zones.GetValueOrDefault(zone.type) + 1;
-        }
-
-        foreach (var zone in zones)
-        {
-            Debug.Log($"{zone.Key} => {zone.Value}");
-        }
-    }
-
-    private Vector2Int GoTo(ZoneType zoneType, Vector2Int initialPos)
-    {
-        Vector2Int nearestPosition = initialPos;
-        int nearestDistance = int.MaxValue;
-
-        ZoneData[] zonesDesired = map.Cast<ZoneData>()
-            .Where(z => z.type == zoneType)
-            .ToArray();
-
-        foreach (ZoneData zone in zonesDesired)
-        {
-            int distance = GridUtils.ManhattanDistance(zone.position, initialPos);
-
-            if (distance < nearestDistance)
-            {
-                nearestDistance = distance;
-                nearestPosition = zone.position;
-            }
-        }
-
-        return nearestPosition;
     }
 
     private void SetZoneAt(Vector2Int position, ZoneData zoneData)
@@ -491,7 +414,7 @@ public class MapManager : MonoBehaviour
 
         IsMapReady = true;
 
-        PrintMap();
+        MapDebugTools.PrintMap(map, player1, grandmaPos);
     }
 
     private void InitPlayersInfo()
@@ -1069,74 +992,6 @@ public class MapManager : MonoBehaviour
         {
             SetZoneAt(pos, ZoneVault.GenerateZone(riverType));
         }
-    }
-
-    private void PrintMap(bool showPIconOnMap = true)
-    {
-        StringBuilder mapLayout =
-            new();
-
-        mapLayout.AppendLine(
-            "\n=== MAP GRID (7x7) ==="
-        );
-
-        for (
-            int y = mapHeight - 1;
-            y >= 0;
-            y--)
-        {
-            for (
-                int x = 0;
-                x < mapWidth;
-                x++)
-            {
-                Vector2Int currentPos =
-                    new(x, y);
-
-                if (
-                    player1 != null &&
-                    currentPos ==
-                    player1.NetworkMapPos.Value &&
-                    showPIconOnMap)
-                {
-                    mapLayout.Append("[P]");
-                }
-                else if (
-                    currentPos == grandmaPos)
-                {
-                    mapLayout.Append("[A]");
-                }
-                else if (
-                    map[y, x] != null)
-                {
-                    string zoneName =
-                        map[y, x]
-                            .GetType()
-                            .Name;
-
-                    string tag =
-                        zoneName.Length >= 2
-                            ? zoneName.Substring(
-                                0,
-                                2)
-                            : zoneName.PadRight(2);
-
-                    mapLayout.Append(
-                        $"[{tag}]"
-                    );
-                }
-                else
-                {
-                    mapLayout.Append("[??]");
-                }
-            }
-
-            mapLayout.AppendLine();
-        }
-
-        Debug.Log(
-            mapLayout.ToString()
-        );
     }
 
     public void OnSwapingZone(
