@@ -968,50 +968,53 @@ public class Player : NetworkBehaviour
     private void InitializeGameplay()
     {
         if (IsOwner)
-        {
-            controls.Gameplay.Enable();
-
-            RoleSelectorUI.Instance.InitPlayer(this);
-
-            GameObject inventoryPanel =
-                GameObject.Find("InventoryPanel");
-
-            inventoryUI =
-                inventoryPanel.GetComponent<InventoryUI>();
-
-            inventoryUI.SetPlayer(this);
-
-            buffsUI = GameObject.Find("BuffsPanel").GetComponent<BuffsUI>();
-
-            buffsUI.SetPlayer(this);
-
-            TradeUI.Instance.Init(this);
-
-            wolfUI =
-                GameObject.Find("WolfManager").GetComponent<WolfUI>();
-
-            pauseMenuUI = GameObject.Find("PausePanel").GetComponent<PauseMenuUI>();
-
-            pauseMenuUI.InitPlayer(this);
-
-            AncientChestUI.Instance.InitPlayer(this);
-
-            InteractionTooltipUI.Instance.Init(this);
-
-            MissingLogsUI.Instance.Init(this);
-
-            ProgressNotificationUI.Instance.Init(this);
-
-            GameManager.Instance.Init(this);
-
-            if (otherPlayerVisualController != null)
-                otherPlayerVisualController.Initialize(this);
-        }
+            InitializeOwnerGameplay();
 
         MapManager.Instance.RegisterPlayer(this, IsServer);
 
         if (IsOwner)
             StartCoroutine(InitRoleSelectorWhenReady());
+    }
+
+    private void InitializeOwnerGameplay()
+    {
+        controls.Gameplay.Enable();
+
+        RoleSelectorUI.Instance.InitPlayer(this);
+
+        GameObject inventoryPanel =
+            GameObject.Find("InventoryPanel");
+
+        inventoryUI =
+            inventoryPanel.GetComponent<InventoryUI>();
+
+        inventoryUI.SetPlayer(this);
+
+        buffsUI = GameObject.Find("BuffsPanel").GetComponent<BuffsUI>();
+
+        buffsUI.SetPlayer(this);
+
+        TradeUI.Instance.Init(this);
+
+        wolfUI =
+            GameObject.Find("WolfManager").GetComponent<WolfUI>();
+
+        pauseMenuUI = GameObject.Find("PausePanel").GetComponent<PauseMenuUI>();
+
+        pauseMenuUI.InitPlayer(this);
+
+        AncientChestUI.Instance.InitPlayer(this);
+
+        InteractionTooltipUI.Instance.Init(this);
+
+        MissingLogsUI.Instance.Init(this);
+
+        ProgressNotificationUI.Instance.Init(this);
+
+        GameManager.Instance.Init(this);
+
+        if (otherPlayerVisualController != null)
+            otherPlayerVisualController.Initialize(this);
     }
 
     public void InitRoleSelector()

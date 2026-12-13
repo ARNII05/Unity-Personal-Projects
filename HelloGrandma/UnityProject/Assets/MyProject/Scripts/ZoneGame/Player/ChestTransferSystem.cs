@@ -102,23 +102,29 @@ public class ChestTransferSystem : MonoBehaviour
         {
             if (!player.AddBuff(item))
             {
-                zone.chestInventory.Add(item, amount - originalLuckyAmount);
-
-                if (originalLuckyAmount > 0)
-                    zone.chestInventory.Add(item, originalLuckyAmount, true);
+                RestoreChestItems(zone, item, amount, originalLuckyAmount);
                 return false;
             }
         }
         else if (!player.inventory.Add(item, finalAmount))
         {
-            zone.chestInventory.Add(item, amount - originalLuckyAmount);
-
-            if (originalLuckyAmount > 0)
-                zone.chestInventory.Add(item, originalLuckyAmount, true);
+            RestoreChestItems(zone, item, amount, originalLuckyAmount);
             return false;
         }
 
         return true;
+    }
+
+    private void RestoreChestItems(
+        ZoneData zone,
+        ItemType item,
+        int amount,
+        int originalLuckyAmount)
+    {
+        zone.chestInventory.Add(item, amount - originalLuckyAmount);
+
+        if (originalLuckyAmount > 0)
+            zone.chestInventory.Add(item, originalLuckyAmount, true);
     }
 
     private int ApplyLuckBonus(ItemType item, int amount, int luckyAmount)
