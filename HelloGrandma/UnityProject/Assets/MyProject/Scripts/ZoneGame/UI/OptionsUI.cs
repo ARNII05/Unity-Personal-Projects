@@ -6,6 +6,8 @@ public class OptionsUI : MonoBehaviour
 
     private GameObject optionsUI, menu, infoSelected;
 
+    public bool PanelIsActive => optionsUI.activeSelf;
+
     private void Awake()
     {
         if (Instance != null && Instance != this)
@@ -23,8 +25,13 @@ public class OptionsUI : MonoBehaviour
         optionsUI.SetActive(false);
     }
 
-    private void SetUI()
+    private void SetAudio()
     {
 
+    }
+
+    public void Close()
+    {
+        optionsUI.SetActive(false);
     }
 }

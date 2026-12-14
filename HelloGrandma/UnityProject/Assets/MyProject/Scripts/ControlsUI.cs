@@ -2,14 +2,25 @@ using UnityEngine;
 
 public class ControlsUI : MonoBehaviour
 {
-    private GameObject controlsUI;
+    [SerializeField] private GameObject controlsPanel; // Optional: assign in Inspector to override auto-detection
 
-    public bool PanelIsActive => controlsUI.activeSelf;
+    private GameObject panel;
+
+    public bool PanelIsActive => panel != null && panel.activeSelf;
 
     private void Awake()
     {
-        controlsUI = transform.GetChild(0).gameObject;
-        controlsUI.SetActive(false);
+        // Use assigned panel or auto-detect first child
+        if (controlsPanel != null)
+        {
+            panel = controlsPanel;
+        }
+        else
+        {
+            panel = transform.GetChild(0).gameObject;
+        }
+
+        panel.SetActive(false);
     }
 
     public void OpenPanel()
@@ -17,11 +28,13 @@ public class ControlsUI : MonoBehaviour
         if (!PlayerPrefs.HasKey("PlayerName"))
             return;
 
-        controlsUI.SetActive(true);
+        if (panel != null)
+            panel.SetActive(true);
     }
 
     public void ClosePanel()
     {
-        controlsUI.SetActive(false);
+        if (panel != null)
+            panel.SetActive(false);
     }
 }

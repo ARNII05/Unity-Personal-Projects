@@ -9,14 +9,14 @@ public class PauseMenuUI : MonoBehaviour
 
     private PlayerState previousPlayerState;
 
-    private ControlsUI controlsUI;
+    private OptionsUI optionsUI;
 
     private void Awake()
     {
         pauseUI = transform.GetChild(0).gameObject;
         pauseUI.SetActive(false);
 
-        controlsUI = GameObject.Find("ControlsPanel").GetComponent<ControlsUI>();
+        optionsUI = GameObject.Find("OptionsPanel").GetComponent<OptionsUI>();
     }
 
     public void InitPlayer(Player player)
@@ -42,9 +42,9 @@ public class PauseMenuUI : MonoBehaviour
 
     public void ResumeGame()
     {
-        if (controlsUI.PanelIsActive)
+        if (optionsUI.PanelIsActive)
         {
-            controlsUI.ClosePanel();
+            optionsUI.Close();
             return;
         }
 
