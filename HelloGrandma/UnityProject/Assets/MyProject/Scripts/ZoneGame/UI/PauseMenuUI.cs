@@ -3,20 +3,18 @@ using UnityEngine;
 
 public class PauseMenuUI : MonoBehaviour
 {
-    private GameObject pauseUI;
+    private GameObject pausePanel;
+    private OptionsUI optionsUI;
 
     private Player player;
-
     private PlayerState previousPlayerState;
-
-    private OptionsUI optionsUI;
 
     private void Awake()
     {
-        pauseUI = transform.GetChild(0).gameObject;
-        pauseUI.SetActive(false);
+        pausePanel = transform.GetChild(0).gameObject;
+        optionsUI = FindFirstObjectByType<OptionsUI>();
 
-        optionsUI = GameObject.Find("OptionsPanel").GetComponent<OptionsUI>();
+        pausePanel.SetActive(false);
     }
 
     public void InitPlayer(Player player)
@@ -35,21 +33,28 @@ public class PauseMenuUI : MonoBehaviour
             return;
 
         previousPlayerState = player.LocalState;
-
         player.SetState(PlayerState.PauseMenu);
-        pauseUI.SetActive(true);
+        pausePanel.SetActive(true);
+    }
+
+    public void OpenOptions()
+    {
+        if (optionsUI != null)
+        {
+            optionsUI.OpenOptions();
+        }
     }
 
     public void ResumeGame()
     {
-        if (optionsUI.PanelIsActive)
+        if (optionsUI != null && optionsUI.IsOpen)
         {
-            optionsUI.Close();
+            optionsUI.CloseOptions();
             return;
         }
 
         player.SetState(previousPlayerState);
-        pauseUI.SetActive(false);
+        pausePanel.SetActive(false);
     }
 
     public void ApplicationQuit()

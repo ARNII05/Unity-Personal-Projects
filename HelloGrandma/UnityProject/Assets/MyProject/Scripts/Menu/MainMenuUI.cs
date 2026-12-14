@@ -6,16 +6,16 @@ using UnityEngine;
 public class MainMenuUI : MonoBehaviour
 {
     [SerializeField] private GameObject infoPanel, joinGamePanel;
+    [SerializeField] private OptionsUI optionsUI;
+
+    [SerializeField] private AudioClip menuMusic;
+    [SerializeField] private AudioClip menuAmbience;
 
     private ZoneGameControls controls;
-
-    private ControlsUI controlsUI;
-
     private UserName userNameUI;
-
     private CustomGame customGame;
-
     private TMP_Text infoText;
+    
     public static string PendingMessage { get; set; }
     public static bool IsErrorMsg { get; set; }
 
@@ -29,40 +29,19 @@ public class MainMenuUI : MonoBehaviour
 
         infoText = infoPanel.GetComponentInChildren<TMP_Text>();
 
-        controlsUI = GameObject.Find("ControlsPanel").GetComponent<ControlsUI>();
-
         customGame = GameObject.Find("CustomGamePanel").GetComponent<CustomGame>();
 
         controls = new ZoneGameControls();
-
         controls.Gameplay.Enable();
 
         userNameUI = GetComponent<UserName>();
-    }
-
-    private void Update()
-    {
-        if (controlsUI.PanelIsActive && controls.Gameplay.Esc.WasPressedThisFrame())
-            controlsUI.ClosePanel();
-
-        else if (userNameUI.IsPanelActive && controls.Gameplay.Esc.WasPressedThisFrame())
-            userNameUI.HidePanel();
-
-        else if (joinGamePanel.activeSelf && controls.Gameplay.Esc.WasPressedThisFrame())
-            CloseJoinGamePanel();
-
-        else if (infoPanel.activeSelf && controls.Gameplay.Esc.WasPressedThisFrame())
-            CloseInfoPanel();
-
-        else if (customGame.PanelIsActive && controls.Gameplay.Esc.WasPressedThisFrame())
-            customGame.GoBack();
     }
 
     private void Start()
     {
         Cursor.visible = true;
         Cursor.lockState = CursorLockMode.None;
-        
+
         if (!string.IsNullOrEmpty(PendingMessage))
         {
             infoPanel.SetActive(true);
@@ -71,6 +50,41 @@ public class MainMenuUI : MonoBehaviour
             PendingMessage = string.Empty;
 
             OpenInfoPanel();
+        }
+
+        AudioManager.Instance.PlayMusic(menuMusic);
+        AudioManager.Instance.PlaySFXSound(menuAmbience);
+    }
+
+    private void Update()
+    {
+        if (userNameUI.IsPanelActive && controls.Gameplay.Esc.WasPressedThisFrame())
+        {
+            userNameUI.HidePanel();
+        }
+        else if (joinGamePanel.activeSelf && controls.Gameplay.Esc.WasPressedThisFrame())
+        {
+            CloseJoinGamePanel();
+        }
+        else if (infoPanel.activeSelf && controls.Gameplay.Esc.WasPressedThisFrame())
+        {
+            CloseInfoPanel();
+        }
+        else if (customGame.PanelIsActive && controls.Gameplay.Esc.WasPressedThisFrame())
+        {
+            customGame.GoBack();
+        }
+        else if (optionsUI != null && optionsUI.IsOpen && controls.Gameplay.Esc.WasPressedThisFrame())
+        {
+            optionsUI.CloseOptions();
+        }
+    }
+
+    public void OpenOptions()
+    {
+        if (optionsUI != null)
+        {
+            optionsUI.OpenOptions();
         }
     }
 

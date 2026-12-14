@@ -11,13 +11,17 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private TMP_Text masterVolumeText;
     [SerializeField] private TMP_Text sfxVolumeText;
 
-    private AudioSource sfxAudioSource;
+    private AudioSource sfxAudioSource, ambienceAudioSource;
 
     private const string MASTER_VOLUME = "MasterVolume";
     private const string SFX_VOLUME = "SFXVolume";
 
     private const string MASTER_PREF = "MasterVolume";
     private const string SFX_PREF = "SFXVolume";
+
+    private const float DEFAULT_MASTER_VOLUME = 100f;
+    private const float DEFAULT_SFX_VOLUME = 60f;
+    private const float DEFAULT_AMBIENCE_VOLUME = 35f;
 
     private void Awake()
     {
@@ -31,9 +35,12 @@ public class AudioManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        sfxAudioSource = GameObject.Find("SFXSounds")
-            .GetComponent<AudioSource>();
+        ambienceAudioSource = GameObject.Find("AmbienceAudioSource").GetComponent<AudioSource>();
+        sfxAudioSource = GameObject.Find("SFXAudioSource").GetComponent<AudioSource>();
+    }
 
+    private void Start()
+    {
         LoadAudioSettings();
     }
 
@@ -47,6 +54,20 @@ public class AudioManager : MonoBehaviour
 
         sfxAudioSource.volume = volume;
         sfxAudioSource.PlayOneShot(audioClip);
+    }
+
+    public void PlayMusic(AudioClip audioClip)
+    {
+        if (!audioClip)
+            return;
+
+        ambienceAudioSource.clip = audioClip;
+        ambienceAudioSource.Play();
+    }
+
+    public void StopMusic()
+    {
+        ambienceAudioSource.Stop();
     }
 
     public void SetMasterVolume(float volume)
@@ -77,6 +98,36 @@ public class AudioManager : MonoBehaviour
         sfxVolumeText.text = $"{Mathf.RoundToInt(volume)}%";
     }
 
+    public void SetVolume(AudioChannel channel, float volume)
+    {
+        volume = Mathf.Clamp(volume, 0f, 100f);
+
+        string mixerParameter = channel + "Volume";
+        string playerPrefsKey = channel + "Volume";
+
+        audioMixer.SetFloat(mixerParameter, ConvertToDecibels(volume));
+
+        PlayerPrefs.SetFloat(playerPrefsKey, volume);
+    }
+
+    public float GetVolume(AudioChannel channel)
+    {
+        string playerPrefsKey = channel + "Volume";
+
+        return PlayerPrefs.GetFloat(playerPrefsKey, GetDefaultVolume(channel));
+    }
+
+    private float GetDefaultVolume(AudioChannel channel)
+    {
+        return channel switch
+        {
+            AudioChannel.Master => DEFAULT_MASTER_VOLUME,
+            AudioChannel.SFX => DEFAULT_SFX_VOLUME,
+            AudioChannel.Ambience => DEFAULT_AMBIENCE_VOLUME,
+            _ => 100f,
+        };
+    }
+
     private float ConvertToDecibels(float volume)
     {
         if (volume <= 0f)
@@ -87,10 +138,31 @@ public class AudioManager : MonoBehaviour
 
     private void LoadAudioSettings()
     {
-        float masterVolume = PlayerPrefs.GetFloat(MASTER_PREF, 100f);
-        float sfxVolume = PlayerPrefs.GetFloat(SFX_PREF, 100f);
+        foreach (AudioChannel channel in System.Enum.GetValues(typeof(AudioChannel)))
+        {
+            string mixerParameter = channel + "Volume";
 
-        audioMixer.SetFloat(MASTER_VOLUME, ConvertToDecibels(masterVolume));
-        audioMixer.SetFloat(SFX_VOLUME, ConvertToDecibels(sfxVolume));
+            audioMixer.SetFloat(
+                mixerParameter,
+                ConvertToDecibels(GetVolume(channel))
+            );
+        }
     }
+
+    public float GetMasterVolume()
+    {
+        return PlayerPrefs.GetFloat(MASTER_PREF, 100f);
+    }
+
+    public float GetSFXVolume()
+    {
+        return PlayerPrefs.GetFloat(SFX_PREF, 100f);
+    }
+}
+
+public enum AudioChannel
+{
+    Master,
+    SFX,
+    Ambience
 }

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class ControlsUI : MonoBehaviour
 {
-    [SerializeField] private GameObject controlsPanel; // Optional: assign in Inspector to override auto-detection
+    [SerializeField] private GameObject controlsPanel;
 
     private GameObject panel;
 
@@ -10,7 +10,6 @@ public class ControlsUI : MonoBehaviour
 
     private void Awake()
     {
-        // Use assigned panel or auto-detect first child
         if (controlsPanel != null)
         {
             panel = controlsPanel;
