@@ -7540,6 +7540,7 @@ GameObject:
   - component: {fileID: 1442636694}
   - component: {fileID: 1442636698}
   - component: {fileID: 1442636699}
+  - component: {fileID: 1442636700}
   m_Layer: 5
   m_Name: Canvas
   m_TagString: Untagged
@@ -7658,7 +7659,6 @@ MonoBehaviour:
   joinGamePanel: {fileID: 865907336}
   optionsUI: {fileID: 2061709170}
   menuMusic: {fileID: 8300000, guid: e58ad5086393bd3478a2e9593e682a32, type: 3}
-  menuAmbience: {fileID: 8300000, guid: 8ebb38cf8c768014fab6c56f7f3d312c, type: 3}
 --- !u!114 &1442636699
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7671,6 +7671,22 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 6a1f7baed3f43524eae23269eadc0dc0, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+--- !u!114 &1442636700
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1442636693}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 689216e839b9f364387df5d80d2909a8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::WolfSound
+  menuAmbience: {fileID: 8300000, guid: 8ebb38cf8c768014fab6c56f7f3d312c, type: 3}
+  probToTriggerSound: 15
+  minTimeBetweenSounds: 30
+  cdAfterSound: 60
 --- !u!1 &1450352114
 GameObject:
   m_ObjectHideFlags: 0

@@ -40,18 +40,15 @@ public class PauseMenuUI : MonoBehaviour
     public void OpenOptions()
     {
         if (optionsUI != null)
-        {
             optionsUI.OpenOptions();
-        }
+
+        pausePanel.SetActive(false);
     }
 
     public void ResumeGame()
     {
         if (optionsUI != null && optionsUI.IsOpen)
-        {
             optionsUI.CloseOptions();
-            return;
-        }
 
         player.SetState(previousPlayerState);
         pausePanel.SetActive(false);

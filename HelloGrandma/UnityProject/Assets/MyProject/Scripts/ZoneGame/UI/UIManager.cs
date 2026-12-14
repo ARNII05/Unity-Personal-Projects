@@ -37,6 +37,8 @@ public class UIManager : MonoBehaviour
     {
         this.player = player;
 
+        AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.ZoneTransition), 0.2f);
+
         player.SetState(PlayerState.Transitioning);
 
         onTransitionCovered = onCovered;

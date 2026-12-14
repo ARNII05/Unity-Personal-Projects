@@ -53,11 +53,7 @@ public class Player : NetworkBehaviour
     public PlayerState LocalState { get; private set; } = PlayerState.Normal;
 
     private const float forgottenCrossroadsTeleportCooldown = 60f;
-
-    // Server-owned cooldown used to authorize Forgotten Crossroads teleports.
     private float nextForgottenCrossroadsTeleportTime;
-    // Local UI cooldown is kept separate so a host's local prediction
-    // cannot make the server reject its own teleport request.
     private float nextLocalForgottenCrossroadsTeleportTime;
     private bool forgottenCrossroadsTeleportPending;
     private Vector2Int pendingForgottenCrossroadsTeleportPosition;
@@ -224,8 +220,6 @@ public class Player : NetworkBehaviour
         if (InteractionTooltipUI.Instance != null)
             InteractionTooltipUI.Instance.UpdateVisibility(newState);
 
-        // Transitioning is accepted only through the server-validated
-        // zone-move request. InSwamp and Endgame are server-controlled.
         if (newState != PlayerState.Transitioning &&
             newState != PlayerState.InSwamp &&
             newState != PlayerState.Endgame)
@@ -337,9 +331,7 @@ public class Player : NetworkBehaviour
             BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight) ||
             MapManager.Instance.map[position.y, position.x] == null)
             return;
-
-        // This set on the server is the authority used by Forgotten Crossroads
-        // teleport validation; the client's local set remains UI state.
+        
         discoveredZones.Add(position);
 
         bool isNew = discoveredZonesStats.Add(position);
@@ -1256,6 +1248,8 @@ public class Player : NetworkBehaviour
         GrandmaUI.Instance.Init(this);
 
         MapManager.Instance.InitMainEnemy();
+
+        AudioManager.Instance.PlayMusic(GameSounds.GetMusicSound(MusicName.ForestAmbience));
     }
 
     public void SetInventory()

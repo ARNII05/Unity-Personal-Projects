@@ -189,6 +189,8 @@ public class RelayManager : MonoBehaviour
 
         CurrentJoinCode = joinCode;
 
+        AudioManager.Instance.StopMusic();
+
         Debug.Log($"Relay creado. Código: {joinCode}");
 
         LoadRoleScene();
@@ -229,6 +231,8 @@ public class RelayManager : MonoBehaviour
 
         if (!NetworkManager.Singleton.StartClient())
             throw new Exception("No se pudo iniciar el Client.");
+
+        AudioManager.Instance.StopMusic();
 
         Debug.Log("Conexión de cliente iniciada.");
     }

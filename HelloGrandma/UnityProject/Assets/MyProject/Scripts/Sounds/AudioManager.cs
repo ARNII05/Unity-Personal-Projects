@@ -47,11 +47,11 @@ public class AudioManager : MonoBehaviour
         LoadAudioSettings();
     }
 
-    public void PlaySFXSound(AudioClip audioClip, float volume = 0.1f)
+    public void PlaySFXSound(AudioClip audioClip, float volume = 0.4f)
     {
         if (!audioClip)
         {
-            Debug.LogError("AudioClip in AudioManager is NULL");
+            Debug.LogWarning("SFX sound is NULL");
             return;
         }
 
@@ -62,7 +62,10 @@ public class AudioManager : MonoBehaviour
     public void PlayMusic(AudioClip audioClip)
     {
         if (!audioClip)
+        {
+            Debug.LogWarning("Music sound is NULL");
             return;
+        }
 
         ambienceAudioSource.clip = audioClip;
         ambienceAudioSource.Play();

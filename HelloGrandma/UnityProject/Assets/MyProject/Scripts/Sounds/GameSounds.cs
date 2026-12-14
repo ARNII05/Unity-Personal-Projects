@@ -4,8 +4,10 @@ using UnityEngine;
 public static class GameSounds
 {
     private const string baseSoundPath = "Sounds/ZoneGame/";
+    private const string baseMusicPath = "Music/ZoneGame/";
 
     private static readonly Dictionary<SFXType, AudioClip> sounds = new();
+    private static readonly Dictionary<MusicName, AudioClip> music = new();
 
     public static AudioClip GetSFXSound(SFXType soundType)
     {
@@ -21,6 +23,24 @@ public static class GameSounds
         }
 
         sounds.Add(soundType, audioClip);
+
+        return audioClip;
+    }
+
+    public static AudioClip GetMusicSound(MusicName musicSound)
+    {
+        if (music.TryGetValue(musicSound, out AudioClip audioClip))
+            return audioClip;
+
+        audioClip = Resources.Load<AudioClip>($"{baseMusicPath}{musicSound}");
+
+        if (audioClip == null)
+        {
+            Debug.LogWarning($"No se ha encontrado el sonido: {musicSound}");
+            return null;
+        }
+
+        music.Add(musicSound, audioClip);
 
         return audioClip;
     }
@@ -46,4 +66,10 @@ public enum SFXType
     OwlPurification,
     BreakingCursedRocks,
     AncestralNecklaceProtection,
+    ZoneTransition,
+}
+
+public enum MusicName
+{
+    ForestAmbience,
 }

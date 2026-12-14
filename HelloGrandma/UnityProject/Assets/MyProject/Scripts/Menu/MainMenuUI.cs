@@ -9,7 +9,6 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private OptionsUI optionsUI;
 
     [SerializeField] private AudioClip menuMusic;
-    [SerializeField] private AudioClip menuAmbience;
 
     private ZoneGameControls controls;
     private UserName userNameUI;
@@ -53,7 +52,6 @@ public class MainMenuUI : MonoBehaviour
         }
 
         AudioManager.Instance.PlayMusic(menuMusic);
-        AudioManager.Instance.PlaySFXSound(menuAmbience);
     }
 
     private void Update()

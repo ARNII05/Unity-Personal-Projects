@@ -3,7 +3,7 @@ using UnityEngine;
 
 public class WolfSound : MonoBehaviour
 {
-    [SerializeField] private AudioSource wolfSound;
+    [SerializeField] private AudioClip menuAmbience;
     [SerializeField] private int probToTriggerSound = 15;
     [SerializeField] private float minTimeBetweenSounds = 30f;
     [SerializeField] private float cdAfterSound = 60f;
@@ -38,7 +38,7 @@ public class WolfSound : MonoBehaviour
 
             if (randomValue < probToTriggerSound)
             {
-                wolfSound.Play();
+                AudioManager.Instance.PlaySFXSound(menuAmbience);
                 soundTriggered = true;
             }
         }
