@@ -35,8 +35,11 @@ public class AudioManager : MonoBehaviour
 
         DontDestroyOnLoad(gameObject);
 
-        ambienceAudioSource = GameObject.Find("AmbienceAudioSource").GetComponent<AudioSource>();
-        sfxAudioSource = GameObject.Find("SFXAudioSource").GetComponent<AudioSource>();
+        ambienceAudioSource = transform.Find("AmbienceAudioSource")
+            .GetComponent<AudioSource>();
+
+        sfxAudioSource = transform.Find("SFXAudioSource")
+            .GetComponent<AudioSource>();
     }
 
     private void Start()
