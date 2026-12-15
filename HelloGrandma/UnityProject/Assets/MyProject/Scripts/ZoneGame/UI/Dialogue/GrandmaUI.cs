@@ -223,8 +223,9 @@ public class GrandmaUI : NetworkBehaviour
         if (localPlayer != null)
             localPlayer.SetLocalState(PlayerState.Endgame);
 
-        AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.Victory), 0.2f);
-
+        AudioManager.Instance.StopMusic();
+        AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.Victory));
+        
         EndgameUI.Instance.ShowStats(gardenerData,
             builderData, gameTime);
     }

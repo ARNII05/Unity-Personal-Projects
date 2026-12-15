@@ -177,7 +177,6 @@ public class Owl : NetworkBehaviour
         ResetExpansionTimer();
     }
 
-
     [Rpc(SendTo.Everyone)]
     private void AddNewCursedZoneRpc(Vector2Int newCursedZone)
     {
@@ -347,11 +346,11 @@ public class Owl : NetworkBehaviour
     {
         Vector2Int playerPos = player.NetworkMapPos.Value;
 
-        if (!cursed.Contains(playerPos))
-            return true;
-
         if (!HasAtLeastOneExit(playerPos, cursed))
             return false;
+
+        if (!cursed.Contains(playerPos))
+            return true;
 
         List<ZoneData> rivers = RiversInCursedZone(cursed);
 
@@ -438,6 +437,8 @@ public class Owl : NetworkBehaviour
                 GridUtils.ManhattanDistance(pos, p1Pos),
                 GridUtils.ManhattanDistance(pos, p2Pos)
             );
+
+            //int distance = GridUtils.ManhattanDistance(pos, p2Pos);
 
             int weight = distance switch
             {

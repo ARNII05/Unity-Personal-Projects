@@ -47,7 +47,7 @@ public class AudioManager : MonoBehaviour
         LoadAudioSettings();
     }
 
-    public void PlaySFXSound(AudioClip audioClip, float volume = 0.4f)
+    public void PlaySFXSound(AudioClip audioClip, float volume = 0.3f)
     {
         if (!audioClip)
         {
