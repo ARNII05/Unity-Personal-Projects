@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -294,7 +295,16 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         bool playerIsCursed = MapManager.Instance.owl
             .IsZoneCursed(player.NetworkMapPos.Value);
 
-        foreach (Transform child in grid.transform)
+        Transform[] orderedTransforms = grid.transform
+            .Cast<Transform>()
+            .OrderByDescending(child => GetZonePosition(child.name).x)
+            .ThenByDescending(child => GetZonePosition(child.name).y)
+            .ToArray();
+
+        for (int i = 0; i < orderedTransforms.Length; i++)
+            orderedTransforms[i].SetSiblingIndex(i);
+
+        foreach (Transform child in orderedTransforms)
         {
             Vector2Int zonePos = GetZonePosition(child.name);
 
@@ -310,13 +320,6 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
                 sameCurseSide
             );
         }
-    }
-
-    private enum ForgottenCrossroadsCooldownDisplayType
-    {
-        TpNotAvailable,
-        IsInSameZone,
-        TpAvailable
     }
 
     private void OnDestroy()
