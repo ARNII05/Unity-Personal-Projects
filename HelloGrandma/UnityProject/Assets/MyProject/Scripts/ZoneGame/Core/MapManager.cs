@@ -256,7 +256,7 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = MapDebugTools.GoTo(map, ZoneType.Camp, startPos);
+                //startPos = MapDebugTools.GoTo(map, ZoneType.GrandmaHouse, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
                 player2.NetworkMapPos.Value = startPos;

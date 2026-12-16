@@ -587,11 +587,6 @@ public class Owl : NetworkBehaviour
         List<ItemType> items,
         List<int> amounts)
     {
-        for (int i = 0; i < positions.Count; i++)
-        {
-            Vector2Int pos = positions[i];
-        }
-
         player2.SyncChestItemsRpc(
             positions.ToArray(),
             items.ToArray(),
