@@ -4,6 +4,24 @@
 
 The project focuses on cooperative gameplay, procedural map generation, networked systems and enemy AI.
 
+## Screenshots
+
+### Main Menu
+
+![Main Menu](../screenshots/MainMenu.png)
+
+### Choose Your Role
+
+![Role Selection](../screenshots/RolSelector.png)
+
+### Cooperative Gameplay
+
+![Cooperative Gameplay](../screenshots/NormalGameplay.png)
+
+### World Map
+
+![World Map](../screenshots/Map.png)
+
 ## Gameplay
 
 Each match takes place on a procedurally generated **7 × 7 map** made up of interconnected zones. Players choose complementary roles and explore the world, collecting resources and overcoming obstacles together.
@@ -27,11 +45,31 @@ The wolf explores the map, detects and chases players, and can steal items from 
 
 Players can use meat to distract the wolf, while the Bestiary and other tools help them understand and track its behaviour.
 
+![Wolf](../screenshots/Wolf.png)
+
 ### Owl
 
 The owl creates a curse that affects parts of the map by blocking connections between zones. The cursed area can expand, changing the routes available to players as the match progresses.
 
 Players can use runic keys to break cursed barriers. The Builder can also craft a purification amulet by collecting purification fragments, giving the team another way to deal with the curse.
+
+![Owl Curse](../screenshots/OwlCurse.gif)
+
+## Bestiary
+
+The Bestiary provides information about the creatures players may encounter during a match.
+
+| Wolf | Owl |
+| --- | --- |
+| ![Wolf Bestiary](../screenshots/BestiaryWolf.png) | ![Owl Bestiary](../screenshots/BestiaryOwl.png) |
+
+## Inventory and Match Results
+
+Players manage their resources and items through an inventory system, and can review the outcome of a match on the end-game screen.
+
+| Inventory | Match Results |
+| --- | --- |
+| ![Inventory](../screenshots/Inventory_.png) | ![Match Results](../screenshots/EndGamePanel.png) |
 
 ## World and gameplay systems
 
