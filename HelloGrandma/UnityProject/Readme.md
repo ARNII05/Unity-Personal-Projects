@@ -1,100 +1,96 @@
-# Hello, Grandma! — Online Co-op Adventure
+# Hello, Grandma!
 
-**Hello, Grandma!** is a 2D online cooperative exploration and survival game developed with **Unity and C#** for two players. Explore a procedurally generated forest, gather resources, craft items and work together to deliver two bouquets of flowers to Grandma while avoiding a dangerous wolf.
+**Hello, Grandma!** is a 2D online cooperative adventure for two players, developed with Unity and C#. Explore a procedurally generated world, gather resources, craft useful items and work together to complete Grandma's request while dealing with dangerous creatures.
 
-> **Development status:** Playable alpha. Core gameplay and online multiplayer systems are implemented, with ongoing testing, balancing and polish.
+The project focuses on cooperative gameplay, procedural map generation, networked systems and enemy AI.
 
 ## Gameplay
 
-Each match takes place in a randomly generated **7 × 7 grid of 49 interconnected zones**. Players share the same world but can explore independently, manage their own inventories and cooperate using complementary abilities.
+Each match takes place on a procedurally generated **7 × 7 map** made up of interconnected zones. Players choose complementary roles and explore the world, collecting resources and overcoming obstacles together.
 
-- **Gardener:** Crafts bouquets from flowers and starts with a Radar to track the wolf.
-- **Builder:** Crafts logs from branches to build bridges across rivers and starts with a Map to explore surrounding zones.
+The main objective is to deliver **two bouquets to Grandma**. Each bouquet requires **20 flowers**, so both players need to coordinate their exploration and resource gathering.
 
-To win, players must deliver **two bouquets (20 flowers each)** to Grandma's House. They can also collect Ancient Relics, unlock the special chest in the Ruins, trade with the Village and recover stolen resources from the wolf's den.
+### Playable roles
 
-## Features
+- **Gardener:** Collects flowers and crafts bouquets. Starts with the Bestiary, which provides information about the enemy.
+- **Builder:** Collects branches and crafts logs, which are used to build bridges across rivers.
 
-### Online multiplayer
+Both roles have different responsibilities and crafting recipes, encouraging players to cooperate.
 
-- Two-player online co-op using Unity Relay and Netcode for GameObjects.
-- Host and join sessions using a join code.
-- Role selection lobby, player names and connection latency display.
-- Shared world state with server-authoritative gameplay operations.
-- Synchronized inventories, item interactions, crafting, trading and match progression.
-- Network-aware scene transitions, disconnection handling and return to the main menu.
+## Enemies
 
-### World and gameplay systems
+At the start of a match, players can configure which enemy will appear. They can choose a specific enemy or let the game select one.
 
-- **Procedural generation:** Randomized map layouts, resource distribution and special-zone placement constraints.
-- **Zone-based exploration:** Independent player movement, rivers, bridges, swamps, ruins, villages and other interactive locations.
-- **Inventory and storage:** Limited inventory capacity, shared chests, item transfers and validation of quantities and available space.
-- **Role-specific crafting:** Complementary recipes for bouquets and logs.
-- **Village economy:** Buy and sell items with coins, shared shop stock and transaction validation.
-- **Ancient Relics:** Collect three relics to unlock a special chest containing unique rewards.
-- **Buffs and special items:** Agility Potion, Luck Potion and Ancestral Necklace provide movement or survival advantages.
-- **Resource recovery:** Periodic checks replenish essential resources when necessary to help prevent unwinnable matches.
-- **Victory system:** Shared objective tracking and end-of-match flow.
+### Wolf
 
-### Wolf AI
+The wolf explores the map, detects and chases players, and can steal items from their inventories. After catching a player, it takes stolen resources back to its den.
 
-The wolf navigates the generated world using BFS pathfinding and a priority-based behaviour system:
+Players can use meat to distract the wolf, while the Bestiary and other tools help them understand and track its behaviour.
 
-1. Return to its den to store stolen items.
-2. Pursue meat used as a distraction.
-3. Detect and chase nearby players.
-4. Roam the forest when no higher-priority target is available.
+### Owl
 
-When the wolf catches a player, it can steal resources and carry them back to its den. Players can use meat to distract it, special items to protect themselves and the Radar to track its behaviour.
+The owl creates a curse that affects parts of the map by blocking connections between zones. The cursed area can expand, changing the routes available to players as the match progresses.
 
-### User interface and presentation
+Players can use runic keys to break cursed barriers. The Builder can also craft a purification amulet by collecting purification fragments, giving the team another way to deal with the curse.
 
-- Main menu with a layered forest parallax background and ambient audio.
-- Online session creation and joining interface.
-- Player name customization and cooperative role selection.
-- Inventory, chest, crafting and trading interfaces with contextual feedback.
-- Item tooltips and descriptions.
-- Map coordinates and Radar information, including the wolf's current behaviour.
-- End-of-match and disconnection messages.
+## World and gameplay systems
 
-## Technical overview
+- **Procedural map generation:** A 7 × 7 grid of zones, generated with configurable seeds.
+- **Exploration:** Different zone types, including camps, rivers, swamps, ruins, villages, fields and other locations.
+- **Resource gathering:** Collect flowers, branches, meat, coins and special items.
+- **Crafting:** Convert flowers into bouquets and branches into logs.
+- **Bridges:** Use crafted logs to cross rivers and reach otherwise inaccessible areas.
+- **Inventory and storage:** Manage individual inventories, interact with chests and transfer items.
+- **Village trading:** Buy and sell items using coins.
+- **Ancient chests:** Find Ancient Relics and use them to unlock special chests. Each chest requires **one Ancient Relic**.
+- **Special items and buffs:** Discover items such as the Map, Bestiary, Agility Potion, Luck Potion and Ancestral Necklace.
+- **Cooperative objective:** Work together to deliver the required bouquets to Grandma.
 
-The game uses a **host-client architecture**, with Unity Relay providing online connectivity. Important shared gameplay operations are handled by the server, including trading and inventory-related validation.
+## Online multiplayer
 
-The project brings together procedural generation, grid-based pathfinding, enemy AI, resource management and networked gameplay systems within a single cooperative experience.
+Hello, Grandma! is designed for **two-player online co-op**.
 
-| Technology | Purpose |
+- One player hosts a session and the other joins using a join code.
+- Unity Relay provides connectivity between players.
+- Netcode for GameObjects synchronizes the multiplayer session.
+- Important gameplay operations are server-authoritative, including inventory changes and item transactions.
+- Player roles, positions, interactions and shared game state are synchronized across the session.
+
+## User interface and features
+
+The project includes a main menu, online lobby, role selection, player names, inventory and chest interfaces, crafting and trading menus, an in-game map, Bestiary, buffs interface and match-end screens.
+
+It also includes audio settings and ambient presentation elements in the menu.
+
+## Procedural generation and replayability
+
+Matches can be generated using a configurable seed, allowing the same map layout to be reproduced for testing or shared challenges. The enemy can also be selected through the game configuration, making it possible to test different combinations of maps and enemy behaviour.
+
+## Technology
+
+| Technology | Use |
 | --- | --- |
 | Unity 6.3 | Game engine |
-| C# | Gameplay and system development |
-| Universal Render Pipeline (URP) | 2D rendering |
-| Netcode for GameObjects | Multiplayer synchronization and RPCs |
-| Unity Transport | Network communication |
-| Unity Relay | Online connectivity through join codes |
-| Unity Authentication | Player authentication for online services |
-| Input System | Player input |
-| UGUI and TextMeshPro | User interface |
-| BFS | Grid-based pathfinding |
-| Git and GitHub | Version control |
+| C# | Gameplay and systems programming |
+| Universal Render Pipeline (URP) | Rendering |
+| Netcode for GameObjects | Multiplayer networking |
+| Unity Transport | Network transport |
+| Unity Relay | Online connectivity |
+| Unity Authentication | Player authentication |
+| Input System | Input handling |
+| TextMesh Pro | UI text |
+| Git / GitHub | Version control |
 
-## How to play
+## Development status
 
-1. One player creates an online session from the main menu.
-2. Share the generated join code with the second player.
-3. Join the session and select complementary roles.
-4. Explore the forest, gather resources and cooperate to overcome obstacles.
-5. Deliver two bouquets to Grandma to complete the match.
-
-## Project status
-
-The core gameplay loop is playable, from creating an online session to completing the cooperative objective. Ongoing development focuses on multiplayer testing, gameplay balance, UI refinement and overall polish.
+Hello, Grandma! is an ongoing personal project. Its main gameplay systems and two-player online structure are implemented, and development continues with gameplay testing, balancing, bug fixing and presentation improvements.
 
 ## Project structure
 
-The Unity project is located in [`ConcursilloV3/ZoneGame`](https://github.com/ARNII05/Unity-Personal-Projects/tree/main/ConcursilloV3/ZoneGame).
+This repository contains the Unity project, including its scenes, scripts, prefabs, assets, packages and project settings.
 
-Gameplay scripts, scenes, prefabs, assets and project settings are organized within the Unity project.
+The main gameplay code is organized under `Assets/MyProject/Scripts/ZoneGame`.
 
-## About the project
+## About
 
-Hello, Grandma! is a personal game development project focused on building a complete cooperative multiplayer experience and gaining practical experience with C#, software architecture, network synchronization, procedural generation, AI and interconnected gameplay systems.
+Hello, Grandma! is a personal game development project created to explore the challenges of building a cooperative multiplayer game, including network synchronization, procedural generation, enemy behaviour, resource management and interconnected gameplay systems.
