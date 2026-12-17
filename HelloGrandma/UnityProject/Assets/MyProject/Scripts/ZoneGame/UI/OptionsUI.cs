@@ -136,5 +136,7 @@ public class OptionsUI : MonoBehaviour
 public enum OptionsCategory
 {
     Audio,
-    Controls
+    Controls,
+    Player,
+    Video
 }
