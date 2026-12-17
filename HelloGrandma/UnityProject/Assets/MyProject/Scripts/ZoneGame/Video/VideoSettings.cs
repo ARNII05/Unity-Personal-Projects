@@ -43,8 +43,6 @@ public class VideoSettings : MonoBehaviour
         InitScreenTypes();
 
         LoadVideoSettings();
-
-        LogCanvasScale();
     }
 
     private void InitResolutions()
@@ -217,15 +215,11 @@ public class VideoSettings : MonoBehaviour
 
         Resolution resolution = availableResolutions[actualResolutionIndex];
 
-        Debug.Log($"Selected resolution: {resolution.width}x{resolution.height}");
-
         Screen.SetResolution(
             resolution.width,
             resolution.height,
             GetScreenMode(actualScreenIndex)
         );
-
-        Debug.Log($"Immediately after SetResolution: {Screen.width}x{Screen.height}");
 
         resolutionText.text = $"{resolution.width} x {resolution.height}";
 
