@@ -323,78 +323,42 @@ public class Wolf : NetworkBehaviour
     private Direction MoveTowards(Vector2Int targetPos)
     {
         Vector2Int startPos = NetworkPosition.Value;
-        
+
         if (startPos == targetPos)
             return Direction.None;
-        
-        Queue<Vector2Int> positionsToVisit = new();
 
-        Dictionary<Vector2Int, Vector2Int> previousPositions = new();
+        Queue<(Vector2Int position, Direction firstDirection)> positionsToVisit = new();
 
-        positionsToVisit.Enqueue(startPos);
-        previousPositions[startPos] = startPos;
+        HashSet<Vector2Int> visitedPositions = new();
+
+        positionsToVisit.Enqueue((startPos, Direction.None));
+
+        visitedPositions.Add(startPos);
 
         while (positionsToVisit.Count > 0)
         {
-            Vector2Int currentPos = positionsToVisit.Dequeue();
+            var (position, firstDirection) = positionsToVisit.Dequeue();
 
             foreach (Direction direction in DirectionUtils.CardinalDirections)
             {
-                Vector2Int move = CanSwapZone(currentPos, direction);
-                
-                if (move.x == -1)
+                Vector2Int nextPos = CanSwapZone(position, direction);
+
+                if (nextPos.x == -1)
                     continue;
 
-                Vector2Int nextPos = move;
-
-                if (previousPositions.ContainsKey(nextPos))
+                if (!visitedPositions.Add(nextPos))
                     continue;
-                
-                previousPositions[nextPos] = currentPos;
 
                 if (nextPos == targetPos)
-                {
-                    return GetFirstDirection(
-                        startPos,
-                        targetPos,
-                        previousPositions
-                    );
-                }
+                    return position == startPos
+                    ? direction
+                    : firstDirection;
 
-                positionsToVisit.Enqueue(nextPos);
+                positionsToVisit.Enqueue((nextPos, firstDirection));
             }
         }
 
-        Debug.LogError($"El lobo no encuentra una ruta hasta {targetPos}.");
-
-        return Direction.None;
-    }
-
-    private Direction GetFirstDirection(
-        Vector2Int startPos,
-        Vector2Int targetPos,
-        Dictionary<Vector2Int, Vector2Int> previousPositions)
-    {
-        Vector2Int currentPos = targetPos;
-
-        while (previousPositions[currentPos] != startPos)
-        {
-            currentPos = previousPositions[currentPos];
-        }
-
-        Vector2Int difference = currentPos - startPos;
-
-        if (difference == Vector2Int.up)
-            return Direction.North;
-
-        if (difference == Vector2Int.down)
-            return Direction.South;
-
-        if (difference == Vector2Int.right)
-            return Direction.East;
-
-        if (difference == Vector2Int.left)
-            return Direction.West;
+        Debug.LogError($"Wolf cannot find a valid path to {targetPos}.");
 
         return Direction.None;
     }
