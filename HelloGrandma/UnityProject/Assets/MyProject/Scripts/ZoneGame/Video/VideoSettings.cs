@@ -48,7 +48,15 @@ public class VideoSettings : MonoBehaviour
 
     private void InitResolutions()
     {
-        availableResolutions = Screen.resolutions;
+        availableResolutions = Screen.resolutions
+            .Where(resolution => !(resolution.width == 1280 && resolution.height == 720))
+            .GroupBy(resolution => new { resolution.width, resolution.height })
+            .Select(group => group
+                .OrderByDescending(resolution => resolution.refreshRateRatio.value)
+                .First())
+            .OrderByDescending(resolution => resolution.width)
+            .ThenByDescending(resolution => resolution.height)
+            .ToArray();
 
         resolutionDropdown.ClearOptions();
 
@@ -56,7 +64,9 @@ public class VideoSettings : MonoBehaviour
 
         foreach (Resolution resolution in availableResolutions)
         {
-            string option = $"{resolution.width} x {resolution.height}";
+            string option = $"{resolution.width} x {resolution.height} " +
+                $"({Mathf.RoundToInt((float)resolution.refreshRateRatio.value)} Hz)";
+
             options.Add(option);
         }
 
@@ -92,12 +102,17 @@ public class VideoSettings : MonoBehaviour
 
         int screenMode = PlayerPrefs.GetInt(ScreenModeKey, 1);
 
-        FullScreenMode mode = GetScreenMode(screenMode);
-
-        Screen.SetResolution(width, height, mode);
-
         SelectResolution(width, height);
         SelectScreenMode(screenMode);
+
+        Resolution resolution = availableResolutions[actualResolutionIndex];
+
+        Screen.SetResolution(
+            resolution.width,
+            resolution.height,
+            GetScreenMode(actualScreenIndex),
+            resolution.refreshRateRatio
+        );
     }
 
     private void SelectResolution(int width, int height)
@@ -219,7 +234,8 @@ public class VideoSettings : MonoBehaviour
         Screen.SetResolution(
             resolution.width,
             resolution.height,
-            GetScreenMode(actualScreenIndex)
+            GetScreenMode(actualScreenIndex),
+            resolution.refreshRateRatio
         );
 
         resolutionText.text = $"{resolution.width} x {resolution.height}";
