@@ -43,6 +43,8 @@ public class VideoSettings : MonoBehaviour
         InitScreenTypes();
 
         LoadVideoSettings();
+
+        LogCanvasScale();
     }
 
     private void InitResolutions()
@@ -70,7 +72,8 @@ public class VideoSettings : MonoBehaviour
         {
             "Pantalla completa",
             "Ventana sin bordes",
-            "Ventana"
+            "Ventana",
+            "Pantalla completa exclusiva"
         };
 
         modeDropdown.AddOptions(options);
@@ -127,7 +130,7 @@ public class VideoSettings : MonoBehaviour
 
     private void SelectScreenMode(int index)
     {
-        if (index < 0 || index > 2)
+        if (index < 0 || index > 3)
             index = 1;
 
         modeDropdown.SetValueWithoutNotify(index);
@@ -146,7 +149,7 @@ public class VideoSettings : MonoBehaviour
 
     public void ChangeScreenMode(int index)
     {
-        if (index < 0 || index > 2)
+        if (index < 0 || index > 3)
             return;
 
         actualScreenIndex = index;
@@ -214,11 +217,15 @@ public class VideoSettings : MonoBehaviour
 
         Resolution resolution = availableResolutions[actualResolutionIndex];
 
+        Debug.Log($"Selected resolution: {resolution.width}x{resolution.height}");
+
         Screen.SetResolution(
             resolution.width,
             resolution.height,
             GetScreenMode(actualScreenIndex)
         );
+
+        Debug.Log($"Immediately after SetResolution: {Screen.width}x{Screen.height}");
 
         resolutionText.text = $"{resolution.width} x {resolution.height}";
 
@@ -229,9 +236,10 @@ public class VideoSettings : MonoBehaviour
     {
         return index switch
         {
-            0 => FullScreenMode.ExclusiveFullScreen,
+            0 => FullScreenMode.FullScreenWindow,
             1 => FullScreenMode.FullScreenWindow,
             2 => FullScreenMode.Windowed,
+            3 => FullScreenMode.ExclusiveFullScreen,
             _ => FullScreenMode.FullScreenWindow
         };
     }
