@@ -295,15 +295,15 @@ public class Wolf : NetworkBehaviour
 
         foreach (Direction direction in directions)
         {
-            Vector2Int newPos = CanSwapZone(NetworkPosition.Value, direction);
+            Vector2Int? newPos = CanSwapZone(NetworkPosition.Value, direction);
 
-            if (newPos.x == -1)
+            if (newPos == null)
                 continue;
 
-            return newPos;
+            return newPos.Value;
         }
 
-        Debug.LogError("El lobo no tiene movimientos disponibles.");
+        Debug.LogError("Wolf has no valid movements");
 
         return NetworkPosition.Value;
     }
@@ -341,12 +341,14 @@ public class Wolf : NetworkBehaviour
 
             foreach (Direction direction in DirectionUtils.CardinalDirections)
             {
-                Vector2Int nextPos = CanSwapZone(position, direction);
+                Vector2Int? nextPos = CanSwapZone(position, direction);
 
-                if (nextPos.x == -1)
+                if (nextPos == null)
                     continue;
 
-                if (!visitedPositions.Add(nextPos))
+                Vector2Int nextValidPos = nextPos.Value;
+
+                if (!visitedPositions.Add(nextValidPos))
                     continue;
 
                 if (nextPos == targetPos)
@@ -354,7 +356,7 @@ public class Wolf : NetworkBehaviour
                     ? direction
                     : firstDirection;
 
-                positionsToVisit.Enqueue((nextPos, firstDirection));
+                positionsToVisit.Enqueue((nextValidPos, firstDirection));
             }
         }
 
@@ -363,7 +365,7 @@ public class Wolf : NetworkBehaviour
         return Direction.None;
     }
 
-    private Vector2Int CanSwapZone(
+    private Vector2Int? CanSwapZone(
         Vector2Int position,
         Direction direction)
     {
@@ -394,7 +396,7 @@ public class Wolf : NetworkBehaviour
             newPos.y < mapHeight &&
             map[newPos.y, newPos.x].type != ZoneType.Camp;
 
-        return canMove ? newPos : new Vector2Int(-1, -1);
+        return canMove ? newPos : null;
     }
    
     private Player CanMoveToPlayer()
