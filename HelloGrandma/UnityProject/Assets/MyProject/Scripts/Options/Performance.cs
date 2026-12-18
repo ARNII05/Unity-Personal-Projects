@@ -37,7 +37,6 @@ public class Performance : MonoBehaviour
         InitFps();
         InitPing();
         UpdateSettings();
-        ApplySettings();
     }
 
     private void Update()
