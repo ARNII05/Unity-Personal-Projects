@@ -3444,6 +3444,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4bc65f754adacfd4bb6701f1fe8f27f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::OptionsUI
+  userName: {fileID: 0}
 --- !u!114 &2983724233556313074
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3477,6 +3478,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::UserName
   errorText: {fileID: 3186602084497492630}
+  currentNameText: {fileID: 0}
   inputField: {fileID: 5511816622854581376}
   applyButton: {fileID: 2575868428185502272}
 --- !u!1 &2090948361362920581
@@ -3827,8 +3829,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+    rgba: 4279090249
+  m_fontColor: {r: 0.28627452, g: 0.7372549, b: 0.050980393, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -11269,8 +11271,8 @@ MonoBehaviour:
   m_fontMaterials: []
   m_fontColor32:
     serializedVersion: 2
-    rgba: 2150773298
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 0.5}
+    rgba: 4279090249
+  m_fontColor: {r: 0.28627452, g: 0.7372549, b: 0.050980393, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:

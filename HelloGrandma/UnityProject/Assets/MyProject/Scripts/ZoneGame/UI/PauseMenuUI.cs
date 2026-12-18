@@ -1,13 +1,22 @@
+using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
 public class PauseMenuUI : MonoBehaviour
 {
+    [SerializeField]
+    private GameObject confirmationPanel;
+
+    [SerializeField]
+    private TMP_Text confirmationPanelText;
+
     private GameObject pausePanel;
     private OptionsUI optionsUI;
 
     private Player player;
     private PlayerState previousPlayerState;
+
+    private ConfirmationAction currentAction;
 
     private void Awake()
     {
@@ -15,6 +24,7 @@ public class PauseMenuUI : MonoBehaviour
         optionsUI = FindFirstObjectByType<OptionsUI>();
 
         pausePanel.SetActive(false);
+        confirmationPanel.SetActive(false);
     }
 
     public void InitPlayer(Player player)
@@ -52,6 +62,44 @@ public class PauseMenuUI : MonoBehaviour
 
         player.SetState(previousPlayerState);
         pausePanel.SetActive(false);
+        confirmationPanel.SetActive(false);
+    }
+
+    public void ShowReturnToMenuConfirmation()
+    {
+        ShowConfirmation(ConfirmationAction.ReturnToMenu);
+    }
+
+    public void ShowExitGameConfirmation()
+    {
+        ShowConfirmation(ConfirmationAction.ExitGame);
+    }
+
+    private void ShowConfirmation(ConfirmationAction action)
+    {
+        currentAction = action;
+
+        confirmationPanelText.text = action switch
+        {
+            ConfirmationAction.ExitGame => "¿Estás seguro de que quieres salir del juego?",
+            _ => "¿Estás seguro de que quieres volver al menú principal?"
+        };
+
+        confirmationPanel.SetActive(true);
+    }
+    
+    public void ConfirmAction()
+    {
+        switch (currentAction)
+        {
+            case ConfirmationAction.ReturnToMenu:
+                ReturnToMainMenu();
+                break;
+
+            case ConfirmationAction.ExitGame:
+                ApplicationQuit();
+                break;
+        }
     }
 
     public void ApplicationQuit()
@@ -68,5 +116,11 @@ public class PauseMenuUI : MonoBehaviour
     public void ReturnToMainMenu()
     {
         PersistentNetworkManager.Instance.ReturnToMainMenu("", false);
+    }
+
+    public enum ConfirmationAction
+    {
+        ReturnToMenu,
+        ExitGame
     }
 }
