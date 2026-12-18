@@ -144,5 +144,6 @@ public enum OptionsCategory
     Audio,
     Controls,
     Player,
-    Video
+    Video,
+    Performance
 }
