@@ -74,6 +74,10 @@ public class ChestTransferSystem : MonoBehaviour
                 player.inventory.ActiveBuffs.Count >= Inventory.maxBuffs)
                 return false;
         }
+        else if (!player.inventory.HasSpaceFor(item))
+        {
+            return false;
+        }
 
         if (ZoneChestAmount(position, item) < amount)
             return false;

@@ -12,6 +12,9 @@ public class InventoryUI : MonoBehaviour
     
     [SerializeField] private int toWho;
 
+    [SerializeField]
+    private GameObject inventoryFullImg;
+
     private GameObject inventoryUI, itemTransferControlsGrid, boxesGrid, luckyItems;
 
     public Inventory inventory;
@@ -24,7 +27,7 @@ public class InventoryUI : MonoBehaviour
 
     private const string boxPrefabPath = "Prefabs/Objects/InventoryBox";
 
-    private Coroutine luckBonusCoroutine;
+    private Coroutine luckBonusCoroutine, inventoryFullCoroutine;
 
     private TMP_Text luckyItemsText;
 
@@ -44,6 +47,7 @@ public class InventoryUI : MonoBehaviour
 
         ChangeItemBoxStatus(false);
         inventoryUI.SetActive(false);
+        inventoryFullImg.SetActive(false);
     }
 
     private void InitLuckyItems()
@@ -240,6 +244,25 @@ public class InventoryUI : MonoBehaviour
         luckyItems.SetActive(false);
         accumulatedLuckyItems = 0;
         luckBonusCoroutine = null;
+    }
+
+    public void ShowInventoryFullIcon()
+    {
+        if (inventoryFullCoroutine != null)
+            StopCoroutine(inventoryFullCoroutine);
+
+        inventoryFullCoroutine = StartCoroutine(ShowInventoryFullIconCoroutine());
+    }
+
+    private IEnumerator ShowInventoryFullIconCoroutine()
+    {
+        inventoryFullImg.SetActive(true);
+
+        yield return _waitForSeconds1_5;
+
+        inventoryFullImg.SetActive(false);
+
+        inventoryFullCoroutine = null;
     }
 
     public void ToggleInventory()

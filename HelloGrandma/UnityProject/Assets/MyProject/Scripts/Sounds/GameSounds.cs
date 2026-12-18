@@ -67,6 +67,7 @@ public enum SFXType
     BreakingCursedRocks,
     AncestralNecklaceProtection,
     ZoneTransition,
+    InventoryFull
 }
 
 public enum MusicName

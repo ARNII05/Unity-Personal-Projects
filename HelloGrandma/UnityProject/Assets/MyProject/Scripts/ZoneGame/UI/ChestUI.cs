@@ -6,18 +6,13 @@ using UnityEngine;
 
 public class ChestUI : MonoBehaviour
 {
+    [SerializeField]
     private InventoryUI playerInventoryUI;
     public InventoryUI chestInventoryUI;
 
     private Player player;
 
     public event Action OnInventoryChanged;
-
-    private void Awake()
-    {
-        playerInventoryUI = GameObject.Find("InventoryPanel").GetComponent<InventoryUI>();
-        chestInventoryUI = transform.GetComponent<InventoryUI>();
-    }
 
     public void InitPlayer(Player player)
     {
@@ -45,7 +40,11 @@ public class ChestUI : MonoBehaviour
             return;
 
         if (!chestInventoryUI.inventory.HasSpaceFor(itemType))
+        {
+            chestInventoryUI.ShowInventoryFullIcon();
+            AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.InventoryFull));
             return;
+        }
 
         player.SendItemsToChestServerRpc(itemType, 1);
     }
@@ -66,7 +65,11 @@ public class ChestUI : MonoBehaviour
             return;
 
         if (!chestInventoryUI.inventory.HasSpaceFor(itemType))
+        {
+            chestInventoryUI.ShowInventoryFullIcon();
+            AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.InventoryFull));
             return;
+        }
 
         player.SendItemsToChestServerRpc(itemType, itemAmount);
     }
@@ -86,7 +89,11 @@ public class ChestUI : MonoBehaviour
             return;
 
         if (!playerInventoryUI.inventory.HasSpaceFor(itemType))
+        {
+            playerInventoryUI.ShowInventoryFullIcon();
+            AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.InventoryFull));
             return;
+        }
 
         player.SendItemsToPlayerServerRpc(itemType, 1);
     }
@@ -107,7 +114,11 @@ public class ChestUI : MonoBehaviour
             return;
 
         if (!playerInventoryUI.inventory.HasSpaceFor(itemType))
+        {
+            playerInventoryUI.ShowInventoryFullIcon();
+            AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.InventoryFull));
             return;
+        }
 
         player.SendItemsToPlayerServerRpc(itemType, itemAmount);
     }
