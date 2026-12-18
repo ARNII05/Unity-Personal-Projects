@@ -2,7 +2,6 @@ using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 
-[RequireComponent(typeof(UserName))]
 public class MainMenuUI : MonoBehaviour
 {
     [SerializeField] private GameObject infoPanel, joinGamePanel;
@@ -11,7 +10,6 @@ public class MainMenuUI : MonoBehaviour
     [SerializeField] private AudioClip menuMusic;
 
     private ZoneGameControls controls;
-    private UserName userNameUI;
     private CustomGame customGame;
     private TMP_Text infoText;
     
@@ -32,8 +30,6 @@ public class MainMenuUI : MonoBehaviour
 
         controls = new ZoneGameControls();
         controls.Gameplay.Enable();
-
-        userNameUI = GetComponent<UserName>();
     }
 
     private void Start()
@@ -56,11 +52,7 @@ public class MainMenuUI : MonoBehaviour
 
     private void Update()
     {
-        if (userNameUI.IsPanelActive && controls.Gameplay.Esc.WasPressedThisFrame())
-        {
-            userNameUI.HidePanel();
-        }
-        else if (joinGamePanel.activeSelf && controls.Gameplay.Esc.WasPressedThisFrame())
+        if (joinGamePanel.activeSelf && controls.Gameplay.Esc.WasPressedThisFrame())
         {
             CloseJoinGamePanel();
         }

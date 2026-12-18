@@ -6,6 +6,9 @@ using UnityEngine.UI;
 
 public class OptionsUI : MonoBehaviour
 {
+    [SerializeField]
+    private UserName userName;
+
     private GameObject optionsUI;
     private GameObject menuPanel;
 
@@ -112,6 +115,9 @@ public class OptionsUI : MonoBehaviour
 
             selectedLines.gameObject.SetActive(buttonObject.name == category + "Obj");
         }
+
+        if (userName != null && category == OptionsCategory.Player)
+            userName.SetPlayerName();
     }
 
     private void UpdateButtonColor(OptionsCategory category)
