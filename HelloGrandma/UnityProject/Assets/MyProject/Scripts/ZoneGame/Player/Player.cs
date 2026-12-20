@@ -342,10 +342,21 @@ public class Player : NetworkBehaviour
         Stats.SaveStats(StatsType.DiscoveredZones, 1);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void GetPurificationsFragmentsRpc()
     {
+        SendPurificationFragmentsToClients();
+    }
+
+    private void SendPurificationFragmentsToClients()
+    {
+        if (!IsServer)
+            return;
+
         Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
+
+        if (otherPlayer == null)
+            return;
 
         int totalFragments = inventory.GetCombinedAmount(
             otherPlayer.inventory,
@@ -356,7 +367,7 @@ public class Player : NetworkBehaviour
         otherPlayer.SendFragmentsToClientRpc(totalFragments);
     }
 
-    [Rpc(SendTo.Owner)]
+    [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
     private void SendFragmentsToClientRpc(int totalFragments)
     {
         if (inventory.GetAmount(ItemType.Bestiary) > 0)
@@ -587,7 +598,7 @@ public class Player : NetworkBehaviour
         SendItemsToChestClientRpc(item, amount, pos);
 
         if (item == ItemType.PurificationFragment)
-            GetPurificationsFragmentsRpc();
+            SendPurificationFragmentsToClients();
     }
 
     [Rpc(SendTo.Everyone)]
@@ -640,7 +651,7 @@ public class Player : NetworkBehaviour
             ShowLuckBonusRpc(extraAmount);
 
         if (item == ItemType.PurificationFragment)
-            GetPurificationsFragmentsRpc();
+            SendPurificationFragmentsToClients();
     }
 
     [Rpc(SendTo.Everyone)]
@@ -861,18 +872,20 @@ public class Player : NetworkBehaviour
         MapManager.Instance.ApplyForgottenCrossroadsTeleportVisual(this, position);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Server)]
     public void SendFirstRiverDirectionServerRpc(
         Vector2Int position,
         Direction direction)
     {
-        ZoneData zoneData =
-            MapManager.Instance.map[
-                position.y,
-                position.x
-            ];
+        if (direction is not (Direction.North or Direction.South) ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight))
+            return;
 
-        if (zoneData.firstRiverDirection != Direction.None)
+        ZoneData zoneData = MapManager.Instance.map[position.y, position.x];
+
+        if (zoneData == null ||
+            zoneData.type != ZoneType.HorizontalRiver ||
+            zoneData.firstRiverDirection != Direction.None)
             return;
 
         zoneData.firstRiverDirection = direction;
@@ -1272,7 +1285,7 @@ public class Player : NetworkBehaviour
         inventory.SetContents(items, amounts);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void NotifyPlayerReadyRpc()
     {
         MapManager.Instance.RegisterPlayerReady(this);
