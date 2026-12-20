@@ -379,6 +379,9 @@ public class Player : NetworkBehaviour
 
     public bool AddBuff(ItemType buff)
     {
+        if (!IsServer)
+            return false;
+
         if (!inventory.Add(buff))
             return false;
 
@@ -387,7 +390,7 @@ public class Player : NetworkBehaviour
         return true;
     }
 
-    [Rpc(SendTo.SpecifiedInParams)]
+    [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void AddBuffClientRpc(ItemType buff, RpcParams rpcParams = default)
     {
         if (IsServer)
@@ -401,6 +404,9 @@ public class Player : NetworkBehaviour
     public void TradeItemRpc(ItemType item, ItemType itemToAdd, ItemType itemToRemove, int actualAmount, TradeMode tradeMode)
     {
         Vector2Int pos = NetworkMapPos.Value;
+
+        if (BoundsUtils.IsOutOfBounds(pos, MapManager.mapWidth, MapManager.mapHeight))
+            return;
 
         ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
 
@@ -441,14 +447,18 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void RiverInteractionServerRpc(Vector2Int pos)
     {
-        if (pos != NetworkMapPos.Value)
+        if (pos != NetworkMapPos.Value ||
+            BoundsUtils.IsOutOfBounds(pos, MapManager.mapWidth, MapManager.mapHeight))
             return;
 
-        if (MapManager.Instance.map[pos.y, pos.x].type != ZoneType.HorizontalRiver &&
-            MapManager.Instance.map[pos.y, pos.x].type != ZoneType.VerticalRiver)
+        ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
+
+        if (zone == null ||
+            (zone.type != ZoneType.HorizontalRiver &&
+             zone.type != ZoneType.VerticalRiver))
             return;
 
-        if (!currentZone.TryGetComponent<River>(out var river))
+        if (currentZone == null || !currentZone.TryGetComponent<River>(out var river))
             return;
 
         InteractResult interactResult = river.Interact(this);
@@ -771,7 +781,7 @@ public class Player : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.SpecifiedInParams)]
+    [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void ApplyZoneMoveVisualClientRpc(
         Vector2Int position,
         Direction direction,
@@ -866,7 +876,7 @@ public class Player : NetworkBehaviour
         }
     }
 
-    [Rpc(SendTo.SpecifiedInParams)]
+    [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void ApplyForgottenCrossroadsTeleportClientRpc(Vector2Int position, RpcParams rpcParams = default)
     {
         MapManager.Instance.ApplyForgottenCrossroadsTeleportVisual(this, position);
@@ -1276,7 +1286,7 @@ public class Player : NetworkBehaviour
         SetInventoryClientRpc(items, amounts, RpcTarget.Single(OwnerClientId, RpcTargetUse.Temp));
     }
 
-    [Rpc(SendTo.SpecifiedInParams)]
+    [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void SetInventoryClientRpc(
         ItemType[] items,
         int[] amounts,
@@ -1303,7 +1313,7 @@ public class Player : NetworkBehaviour
         SyncPlayerNameRpc(playerName);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void SyncPlayerNameRpc(string playerName)
     {
         name = playerName;
@@ -1313,7 +1323,7 @@ public class Player : NetworkBehaviour
             RoleSelectorUI.Instance.RefreshPlayers();
     }
 
-    [Rpc(SendTo.NotServer)]
+    [Rpc(SendTo.NotServer, InvokePermission = RpcInvokePermission.Server)]
     private void UpdatePlayerNameRpc(string playerName)
     {
         name = playerName;
