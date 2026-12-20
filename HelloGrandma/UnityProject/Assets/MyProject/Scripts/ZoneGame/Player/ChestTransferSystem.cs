@@ -18,7 +18,13 @@ public class ChestTransferSystem : MonoBehaviour
     {
         position = player.NetworkMapPos.Value;
 
-        if (player.State.Value != PlayerState.ChestInventory)
+        if (MapManager.Instance == null ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight))
+            return false;
+
+        ZoneData zone = MapManager.Instance.map[position.y, position.x];
+
+        if (zone == null || player.State.Value != PlayerState.ChestInventory)
             return false;
 
         if (!ItemVault.IsTransferable(item))
@@ -27,11 +33,6 @@ public class ChestTransferSystem : MonoBehaviour
         if (amount <= 0 ||
             player.inventory.GetAmount(item) < amount)
             return false;
-
-        ZoneData zone = MapManager.Instance.map[
-            position.y,
-            position.x
-        ];
 
         if (!zone.chestInventory.HasSpaceFor(item))
             return false;
@@ -58,7 +59,13 @@ public class ChestTransferSystem : MonoBehaviour
 
         position = player.NetworkMapPos.Value;
 
-        if (player.State.Value != PlayerState.ChestInventory)
+        if (MapManager.Instance == null ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight))
+            return false;
+
+        ZoneData zone = MapManager.Instance.map[position.y, position.x];
+
+        if (zone == null || player.State.Value != PlayerState.ChestInventory)
             return false;
 
         if (!ItemVault.IsTransferable(item) || amount <= 0)
@@ -81,11 +88,6 @@ public class ChestTransferSystem : MonoBehaviour
 
         if (ZoneChestAmount(position, item) < amount)
             return false;
-
-        ZoneData zone = MapManager.Instance.map[
-            position.y,
-            position.x
-        ];
 
         bool hasLuckPotion = player.inventory.TryToGet(
             ItemType.LuckPotion
@@ -160,12 +162,14 @@ public class ChestTransferSystem : MonoBehaviour
     {
         amountOfAncientRelics = 0;
 
-        if (position != player.NetworkMapPos.Value)
+        if (position != player.NetworkMapPos.Value ||
+            MapManager.Instance == null ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight))
             return AncientRelicsResult.InvalidInteraction;
 
         ZoneData zone = MapManager.Instance.map[position.y, position.x];
 
-        if (zone.type != ZoneType.Ruins)
+        if (zone == null || zone.type != ZoneType.Ruins)
             return AncientRelicsResult.InvalidInteraction;
 
         Ruins ruinsZone = (Ruins)zone;
