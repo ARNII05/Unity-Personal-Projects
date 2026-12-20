@@ -166,7 +166,8 @@ public class BestiaryUI : MonoBehaviour
         UpdateOwlStatus();
         UpdateOwlExtraInfo();
 
-        playerWithBestiary.GetPurificationsFragmentsRpc();
+        if (playerWithBestiary != null && playerWithBestiary.IsOwner)
+            playerWithBestiary.GetPurificationsFragmentsRpc();
     }
 
     private void UpdateOwlStatus()
