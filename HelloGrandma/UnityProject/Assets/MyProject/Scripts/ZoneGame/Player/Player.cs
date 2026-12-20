@@ -555,7 +555,9 @@ public class Player : NetworkBehaviour
         SetInventory();
 
         Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
-        otherPlayer.SetInventory();
+
+        if (otherPlayer != null)
+            otherPlayer.SetInventory();
 
         UpdateOpenedChestClientRpc(position);
         OpenChestClientRpc(position);
