@@ -172,13 +172,13 @@ public class ChestTransferSystem : MonoBehaviour
         if (zone == null || zone.type != ZoneType.Ruins)
             return AncientRelicsResult.InvalidInteraction;
 
+        if (chestType != ChestType.Ancient)
+            return AncientRelicsResult.InvalidInteraction;
+
         Ruins ruinsZone = (Ruins)zone;
 
         if (ruinsZone.ancientRelicsRemoved)
             return AncientRelicsResult.Success;
-
-        if (chestType != ChestType.Ancient)
-            return AncientRelicsResult.InvalidInteraction;
 
         Player otherPlayer = MapManager.Instance.GetOtherPlayer(player);
 
