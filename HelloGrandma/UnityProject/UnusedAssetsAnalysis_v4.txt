@@ -1,0 +1,95 @@
+﻿HELLO GRANDMA - INFORME DE ANÁLISIS DE RECURSOS V4
+Generado: 2026-12-20 17:13:06
+
+SEGURIDAD:
+- Este análisis solo genera informes; no mueve, renombra ni borra archivos.
+- 'SIN REFERENCIAS DETECTADAS' no demuestra que un archivo sea innecesario.
+- Conserva los archivos .meta al mover recursos dentro de Unity.
+
+ESCENAS HABILITADAS:
+- Assets/MyProject/Scenes/MainMenu.unity
+- Assets/MyProject/Scenes/ZoneMap.unity
+
+ALCANCE DEL ANÁLISIS DE CÓDIGO:
+- Scripts C# alcanzables desde las escenas habilitadas: 65
+- Se excluyen scripts bajo carpetas Editor y los analizadores UnusedAssetsFinder.
+- Las llamadas AssetDatabase.LoadAssetAtPath no se consideran carga de runtime.
+- AssetBundle solo se señala si se detectan llamadas runtime de carga o assets con bundle asignado; no se busca la palabra aislada.
+- Addressables se inspecciona mediante GUIDs en Assets/AddressableAssetsData, si existe.
+
+MECANISMOS DETECTADOS:
+- Carga dinámica Resources.Load sin ruta inferible: No
+- Carpeta de datos Addressables: No
+- Llamadas Addressables en scripts activos: No
+- Llamadas runtime AssetBundle en scripts activos: No
+- Assets con AssetBundle asignado: 0
+
+CARGAS RESOURCES DETECTADAS:
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/Interactions/Chest.cs
+  Expresión: "Prefabs/Objects/OpenedBox"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/Objects/OpenedBox.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/Interactions/Chest.cs
+  Expresión: "Prefabs/Objects/AncientVaseOpened"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/Objects/AncientVaseOpened.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/Interactions/Chest.cs
+  Expresión: "Prefabs/Objects/ClosedBox"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/Objects/ClosedBox.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/Interactions/Chest.cs
+  Expresión: "Prefabs/Objects/AncientVaseClosed"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/Objects/AncientVaseClosed.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/CraftingUI.cs
+  Expresión: itemsBasePath + "Flower"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/ItemsImg/Flower.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/CraftingUI.cs
+  Expresión: itemsBasePath + "Branch"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/ItemsImg/Branch.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/CraftingUI.cs
+  Expresión: itemsBasePath + "Bouquet"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/ItemsImg/Bouquet.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/CraftingUI.cs
+  Expresión: itemsBasePath + "Log"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/ItemsImg/Log.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/ForgottenCrossroadsMapUI.cs
+  Expresión: "Prefabs/Objects/ZoneZell"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/Objects/ZoneZell.prefab
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/InventoryUI.cs
+  Expresión: boxPrefabPath
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/Objects/InventoryBox.prefab
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/MapUI.cs
+  Expresión: "Prefabs/ZoneIcons/WolfDen"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/ZoneIcons/WolfDen.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/MapUI.cs
+  Expresión: "Prefabs/ItemsImg/PurificationFragment"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/ItemsImg/PurificationFragment.png
+- [Resources.Load] Assets/MyProject/Scripts/ZoneGame/UI/MapUI.cs
+  Expresión: "Prefabs/ZoneIcons/Cross"
+  Tipo: Estática
+  Resultado: Assets/MyProject/Resources/Prefabs/ZoneIcons/Cross.png
+
+RESUMEN:
+- En uso: 208
+- Referenciados fuera de escenas: 215
+- Sin referencias detectadas: 260
+- Revisión manual: 196
+
+LIMITACIONES:
+- El análisis estático no ejecuta el juego ni simula todos los caminos.
+- Solo se inspeccionan llamadas Resources.Load en scripts C# alcanzables desde las escenas habilitadas.
+- Las cargas construidas con variables no constantes se acotan usando fragmentos literales; si no hay una ruta inferible, se marca Resources para revisión manual.
+- La inferencia dinámica es conservadora y puede incluir candidatos que nunca se carguen.
+- Reflection, nombres construidos desde datos externos, plugins nativos, escenas de pruebas no habilitadas y código generado pueden quedar fuera del análisis.
+- Las entradas Addressables se detectan por GUID en los archivos de datos; cargas por address/key y catálogos externos requieren comprobación adicional.
+- Los assets asignados a AssetBundle se marcan para revisión, pero no se simula la construcción ni la carga del bundle.
+- Antes de borrar candidatos, crea un commit/copia y prueba el juego y la build.
