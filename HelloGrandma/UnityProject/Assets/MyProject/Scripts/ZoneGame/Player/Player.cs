@@ -386,7 +386,7 @@ public class Player : NetworkBehaviour
     }
 
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void TradeItemRpc(ItemType item, ItemType itemToAdd, ItemType itemToRemove, int actualAmount, TradeMode tradeMode)
     {
         Vector2Int pos = NetworkMapPos.Value;
@@ -427,7 +427,7 @@ public class Player : NetworkBehaviour
             TradeUI.Instance.tradeObjects.WriteOnAdviceText(result, true);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void RiverInteractionServerRpc(Vector2Int pos)
     {
         if (pos != NetworkMapPos.Value)
@@ -515,7 +515,7 @@ public class Player : NetworkBehaviour
         TradeUI.Instance.OpenUI();
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void TryToRemoveAncientRelicsRpc(ChestType chestType, Vector2Int position)
     {
         AncientRelicsResult result =
@@ -561,7 +561,7 @@ public class Player : NetworkBehaviour
         nearbyChest.chestUI.ToggleInventory();
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void UpdateOpenedChestServerRpc()
     {
         UpdateOpenedChestClientRpc(NetworkMapPos.Value);
@@ -573,7 +573,7 @@ public class Player : NetworkBehaviour
         MapManager.Instance.UpdateChestUINetworking(position);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void SendItemsToChestServerRpc(ItemType item, int amount)
     {
         if (!chestTransferSystem.TrySendItemsToChest(
@@ -619,7 +619,7 @@ public class Player : NetworkBehaviour
             inventoryUI.ChangeButtonStatus(true);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void SendItemsToPlayerServerRpc(ItemType item, int amount)
     {
         if (!chestTransferSystem.TrySendItemsToPlayer(
@@ -677,7 +677,7 @@ public class Player : NetworkBehaviour
         inventoryUI.UpdateLuckyItems(extraAmount);
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void CraftCoreItemServerRpc()
     {
         if (!craftingSystem.TryCraftCoreItem())
@@ -1035,7 +1035,7 @@ public class Player : NetworkBehaviour
         base.OnDestroy();
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void DeselectRoleServerRpc(PlayerRole playerRole)
     {
         if (Role.Value != playerRole)
@@ -1050,7 +1050,7 @@ public class Player : NetworkBehaviour
         );
     }
 
-    [Rpc(SendTo.Server)]
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void SelectRoleServerRpc(PlayerRole playerRole)
     {
         if (playerRole == PlayerRole.None)
