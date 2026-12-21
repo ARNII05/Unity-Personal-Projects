@@ -14,16 +14,21 @@ public class ResourcesGenerator : MonoBehaviour
     private ZoneData[,] map;
     
     private int mapHeight;
+    
     private int mapWidth;
+    
     private float recoveryTimer;
+    
     private const float recoveryInterval = 20f;
 
     public bool canActivateRecoveryTimer = false;
 
     private List<Vector2Int> momPart = new();
+    
     private readonly List<Vector2Int> allMap = new();
 
     private readonly List<Vector2Int> allMapToSearch = new();
+    
     private List<Vector2Int> momPartToSearch = new();
 
     private Player localPlayer;

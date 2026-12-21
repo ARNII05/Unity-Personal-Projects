@@ -8,11 +8,13 @@ public class Inventory
     private readonly List<InventorySlot> items = new();
 
     public IReadOnlyList<InventorySlot> Items => items;
+    
     private readonly HashSet<ItemType> activeBuffs = new();
 
     public IReadOnlyCollection<ItemType> ActiveBuffs => activeBuffs;
 
     public event Action OnInventoryChanged;
+    
     public const int maxCapacity = 6;
 
     public const int maxBuffs = 6;

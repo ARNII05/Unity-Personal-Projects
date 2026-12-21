@@ -256,10 +256,10 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = MapDebugTools.GoTo(map, ZoneType.GrandmaHouse, startPos);
+                //startPos = MapDebugTools.GoTo(map, ZoneType.WolfDen, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
-                player2.NetworkMapPos.Value = MapDebugTools.GoTo(map, ZoneType.Camp, startPos);
+                player2.NetworkMapPos.Value = startPos;
 
                 MapDebugTools.PrintMap(map, player1, grandmaPos);
                 CreateInitialZones();

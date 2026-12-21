@@ -433,14 +433,12 @@ public class Owl : NetworkBehaviour
             if (zone.type == ZoneType.Camp)
                 continue;
 
-            /*
             int distance = Mathf.Min(
                 GridUtils.ManhattanDistance(pos, p1Pos),
                 GridUtils.ManhattanDistance(pos, p2Pos)
             );
-            */
 
-            int distance = GridUtils.ManhattanDistance(pos, p1Pos);
+            //int distance = GridUtils.ManhattanDistance(pos, p1Pos);
 
             int weight = distance switch
             {
