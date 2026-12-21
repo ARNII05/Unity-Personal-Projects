@@ -259,7 +259,7 @@ public class MapManager : MonoBehaviour
                 //startPos = MapDebugTools.GoTo(map, ZoneType.GrandmaHouse, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
-                player2.NetworkMapPos.Value = startPos;
+                player2.NetworkMapPos.Value = MapDebugTools.GoTo(map, ZoneType.Camp, startPos);
 
                 MapDebugTools.PrintMap(map, player1, grandmaPos);
                 CreateInitialZones();
