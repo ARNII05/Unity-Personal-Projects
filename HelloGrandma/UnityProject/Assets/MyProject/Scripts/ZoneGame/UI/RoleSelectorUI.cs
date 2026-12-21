@@ -18,7 +18,7 @@ public class RoleSelectorUI : MonoBehaviour
 
     private GameObject background, gardenerRoleObject, builderRoleObject;
     private GameObject roleLobbyUI, startGameObj, player1Box, 
-        player2Box, lockObj, copyCodeBtn, codeSavedObj;
+        player2Box, copyCodeBtn, codeSavedObj;
     private TextMeshProUGUI relayCodeText;
 
     private Player player;
@@ -49,10 +49,8 @@ public class RoleSelectorUI : MonoBehaviour
         codeSavedObj = roleLobbyUI.transform.Find("CodeSavedText").gameObject;
         player1Box = builderRoleObject.transform.Find("Player1Box").gameObject;
         player2Box = gardenerRoleObject.transform.Find("Player2Box").gameObject;
-        lockObj = startGameObj.transform.Find("Lock").gameObject;
 
         roleLobbyUI.SetActive(false);
-        lockObj.SetActive(false);
         codeSavedObj.SetActive(false);
     }
 
@@ -216,8 +214,6 @@ public class RoleSelectorUI : MonoBehaviour
         bool bothReady = otherPlayer != null &&
                          player.Role.Value != PlayerRole.None &&
                          otherPlayer.Role.Value != PlayerRole.None;
-
-        lockObj.SetActive(!bothReady);
 
         canvasGroup.alpha = bothReady ? 1 : 0.4f;
         canvasGroup.interactable = bothReady;
