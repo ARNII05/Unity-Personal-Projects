@@ -475,6 +475,8 @@ public class Wolf : NetworkBehaviour
                 RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp)
             );
 
+            wolfState.Value = WolfState.MovingToDen;
+
             return false;
         }
 
