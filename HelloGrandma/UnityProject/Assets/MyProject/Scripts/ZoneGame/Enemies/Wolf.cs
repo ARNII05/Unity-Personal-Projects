@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
@@ -23,6 +24,8 @@ public class Wolf : NetworkBehaviour
     private ZoneData[,] map;
 
     private WolfUI wolfUI;
+
+    private readonly HashSet<ulong> pendingSteals = new();
 
     public NetworkVariable<Vector2Int> NetworkPosition = new(
         Vector2Int.zero,
@@ -130,10 +133,34 @@ public class Wolf : NetworkBehaviour
 
     private void StealFromPlayer(Player player)
     {
-        if (player.State.Value == PlayerState.Transitioning)
+        if (player.State.Value == PlayerState.Endgame)
             return;
 
-        ItemsStolenResult itemsStolen = StealingItems(Random.Range(1, maxItemsToSteal + 1), player);
+        ulong clientId = player.OwnerClientId;
+
+        if (!pendingSteals.Add(clientId))
+            return;
+
+        StartCoroutine(StealFromPlayerCoroutine(player, clientId));
+    }
+
+    private IEnumerator StealFromPlayerCoroutine(Player player, ulong clientId)
+    {
+        yield return new WaitUntil(() =>
+           player.State.Value != PlayerState.Transitioning
+        );
+
+        if (!IsServer ||
+            player.State.Value == PlayerState.Endgame)
+        {
+            pendingSteals.Remove(clientId);
+            yield break;
+        }
+
+        ItemsStolenResult itemsStolen = StealingItems(
+            Random.Range(1, maxItemsToSteal + 1),
+            player
+        );
 
         player.SetInventory();
 
@@ -143,6 +170,8 @@ public class Wolf : NetworkBehaviour
             itemsStolen.stealResult,
             RpcTarget.Single(player.OwnerClientId, RpcTargetUse.Temp)
         );
+
+        pendingSteals.Remove(clientId);
     }
 
     [Rpc(SendTo.SpecifiedInParams)]
@@ -460,7 +489,7 @@ public class Wolf : NetworkBehaviour
 
     private bool CanPlayerBeCaught(Player player)
     {
-        if (player.State.Value == PlayerState.Transitioning || 
+        if (player.State.Value == PlayerState.Transitioning ||
             player.State.Value == PlayerState.Endgame)
             return false;
 
