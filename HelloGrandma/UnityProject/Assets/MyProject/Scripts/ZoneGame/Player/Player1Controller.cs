@@ -38,11 +38,13 @@ public class Player1Controller : NetworkBehaviour
 
     public override void OnNetworkDespawn()
     {
+        UnsubscribeFromInventory();
         controls.Gameplay.Disable();
     }
 
     public override void OnDestroy()
     {
+        UnsubscribeFromInventory();
         controls?.Dispose();
         base.OnDestroy();
     }
@@ -59,6 +61,12 @@ public class Player1Controller : NetworkBehaviour
         UpdateMovementSpeed();
 
         player.inventory.OnInventoryChanged += UpdateMovementSpeed;
+    }
+
+    private void UnsubscribeFromInventory()
+    {
+        if (player != null)
+            player.inventory.OnInventoryChanged -= UpdateMovementSpeed;
     }
 
     private void UpdateMovementSpeed()

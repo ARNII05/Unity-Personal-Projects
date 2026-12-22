@@ -50,6 +50,8 @@ public class Wolf : NetworkBehaviour
 
         if (IsServer)
         {
+            UnsubscribeFromPlayers();
+
             player1 = MapManager.Instance.Player1;
             player2 = MapManager.Instance.Player2;
 
@@ -59,6 +61,21 @@ public class Wolf : NetworkBehaviour
             NetworkPosition.Value = MapManager.Instance.wolfDenPos;
             readyToMove = true;
         }
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        UnsubscribeFromPlayers();
+        base.OnNetworkDespawn();
+    }
+
+    private void UnsubscribeFromPlayers()
+    {
+        if (player1 != null)
+            player1.NetworkMapPos.OnValueChanged -= UpdateWolfState;
+
+        if (player2 != null)
+            player2.NetworkMapPos.OnValueChanged -= UpdateWolfState;
     }
 
     public void UpdateWolfState(Vector2Int oldPos, Vector2Int newPos)

@@ -36,8 +36,12 @@ public class ZoneTooltipUI : MonoBehaviour
 
     public void Init(Player player)
     {
+        if (this.player != null)
+            this.player.OnChestInventoryChanged -= UpdateChestIcon;
+
         this.player = player;
 
+        this.player.OnChestInventoryChanged -= UpdateChestIcon;
         player.OnChestInventoryChanged += UpdateChestIcon;
     }
 

@@ -72,6 +72,12 @@ public class BuffsUI : MonoBehaviour
         }
     }
 
+    private void OnDestroy()
+    {
+        if (inventory != null)
+            inventory.OnInventoryChanged -= Refresh;
+    }
+
     public void ToggleBuffsUI()
     {
         if (!buffsUI.activeSelf)

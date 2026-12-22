@@ -11,6 +11,7 @@ public class BestiaryUI : MonoBehaviour
     private TextMeshProUGUI infoText, enemyStatusText, extraInfoText;
 
     private Player playerWithBestiary;
+    private Player otherPlayer;
 
     private Wolf wolf;
 
@@ -47,24 +48,27 @@ public class BestiaryUI : MonoBehaviour
 
     public void Init(Player player)
     {
+        UnsubscribeEvents();
+
         playerWithBestiary = player;
         SetupEnemyUI();
-        Player otherPlayer = MapManager.instance.GetOtherPlayer(playerWithBestiary);
+        otherPlayer = MapManager.instance.GetOtherPlayer(playerWithBestiary);
         UpdateBestiary();
 
-        playerWithBestiary.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
-        otherPlayer.NetworkMapPos.OnValueChanged += OnPlayerAndWolfPosChanged;
+        playerWithBestiary.NetworkMapPos.OnValueChanged += OnNetworkVariableChanged;
+        otherPlayer.NetworkMapPos.OnValueChanged += OnNetworkVariableChanged;
 
         if (MapManager.instance.enemyType == EnemyType.Wolf)
         {
             InitWolfDenInventory();
 
-            wolf.NetworkPosition.OnValueChanged += OnPlayerAndWolfPosChanged;
-            wolf.wolfState.OnValueChanged += OnWolfStateChanged;
+            wolf.NetworkPosition.OnValueChanged += OnNetworkVariableChanged;
+            wolf.wolfState.OnValueChanged += OnNetworkVariableChanged;
             return;
         }
 
-        owl.State.OnValueChanged += OnOwlStateChanged;
+        owl.State.OnValueChanged += OnNetworkVariableChanged;
+        owl.OnCursedZonesCountChanged += OnNetworkVariableChanged;
     }
 
     private void SetupEnemyUI()
@@ -94,27 +98,18 @@ public class BestiaryUI : MonoBehaviour
         wolfDenInventory =
             MapManager.Instance.map[pos.y, pos.x].chestInventory;
 
+        wolfDenInventory.OnInventoryChanged -= UpdateWolfExtraInfo;
         wolfDenInventory.OnInventoryChanged += UpdateWolfExtraInfo;
 
         UpdateWolfExtraInfo();
     }
 
-    private void OnPlayerAndWolfPosChanged(Vector2Int oldPos, Vector2Int newPos)
+    private void OnNetworkVariableChanged<T>(T oldValue, T newValue)
     {
         UpdateBestiary();
     }
 
-    private void OnWolfStateChanged(WolfState oldState, WolfState newState)
-    {
-        UpdateBestiary();
-    }
-
-    private void OnOwlStateChanged(OwlState oldState, OwlState newState)
-    {
-        UpdateBestiary();
-    }
-
-    public void ToggleRadar()
+    public void ToggleBestiary()
     {
         if (bestiaryUI.activeSelf)
             OnClose();
@@ -187,11 +182,9 @@ public class BestiaryUI : MonoBehaviour
             ? new Color32(217, 75, 168, 255)
             : Color.white;
 
-        infoText.text = isCurseActive ? "Activa" : "Inactiva";
+        infoText.SetText("{0}", owl.CursedZonesCount);
 
-        infoText.color = isCurseActive
-            ? new Color32(217, 75, 168, 255)
-            : Color.white;
+        infoText.color = Color.white;
     }
 
     private void UpdateOwlExtraInfo()
@@ -266,9 +259,35 @@ public class BestiaryUI : MonoBehaviour
         extraInfoText.color = Color.white;
     }
 
+    private void UnsubscribeEvents()
+    {
+        if (playerWithBestiary != null)
+            playerWithBestiary.NetworkMapPos.OnValueChanged -= OnNetworkVariableChanged;
+
+        if (otherPlayer != null)
+            otherPlayer.NetworkMapPos.OnValueChanged -= OnNetworkVariableChanged;
+
+        if (wolf != null)
+        {
+            wolf.NetworkPosition.OnValueChanged -= OnNetworkVariableChanged;
+            wolf.wolfState.OnValueChanged -= OnNetworkVariableChanged;
+        }
+
+        if (owl != null)
+        {
+            owl.State.OnValueChanged -= OnNetworkVariableChanged;
+            owl.OnCursedZonesCountChanged -= OnNetworkVariableChanged;
+        }
+
+        if (wolfDenInventory != null)
+        {
+            wolfDenInventory.OnInventoryChanged -= UpdateWolfExtraInfo;
+            wolfDenInventory = null;
+        }
+    }
+
     private void OnDestroy()
     {
-        if (wolfDenInventory != null)
-            wolfDenInventory.OnInventoryChanged -= UpdateWolfExtraInfo;
+        UnsubscribeEvents();
     }
 }

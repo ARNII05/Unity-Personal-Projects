@@ -38,6 +38,16 @@ public class Owl : NetworkBehaviour
 
     public event Action OnCurseStateChanged;
 
+    private readonly NetworkVariable<int> cursedZonesCount = new();
+
+    public int CursedZonesCount => cursedZonesCount.Value;
+
+    public event NetworkVariable<int>.OnValueChangedDelegate OnCursedZonesCountChanged
+    {
+        add => cursedZonesCount.OnValueChanged += value;
+        remove => cursedZonesCount.OnValueChanged -= value;
+    }
+
     public bool IsZoneCursed(Vector2Int pos) => cursedZones.Contains(pos);
 
     public NetworkVariable<OwlState> State = new(
@@ -172,6 +182,8 @@ public class Owl : NetworkBehaviour
         Vector2Int newCursedZone = candidates.ElementAt(
             Random.Range(0, candidates.Count));
 
+        cursedZonesCount.Value++;
+
         AddNewCursedZoneRpc(newCursedZone);
 
         ResetExpansionTimer();
@@ -248,7 +260,8 @@ public class Owl : NetworkBehaviour
 
             isCurseActive = true;
             State.Value = OwlState.WaitingForPurification;
-
+            cursedZonesCount.Value += generatedZones.Count;
+            
             ApplyCurseRpc(generatedZones.ToArray());
 
             success = true;
@@ -764,6 +777,11 @@ public class Owl : NetworkBehaviour
             CraftingSystem.purificationFragmentsForPurificationAmulet)
             return;
 
+        cursedZonesCount.Value = 0;
+        isCurseActive = false;
+        State.Value = OwlState.Resting;
+        ResetCurseTimer();
+
         ClearCursedZonesRpc();
     }
 
@@ -781,13 +799,6 @@ public class Owl : NetworkBehaviour
         RemoveFragments();
 
         OnCurseStateChanged?.Invoke();
-
-        if (!IsServer)
-            return;
-
-        isCurseActive = false;
-        State.Value = OwlState.Resting;
-        ResetCurseTimer();
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]

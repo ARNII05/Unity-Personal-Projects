@@ -20,6 +20,7 @@ public class MapUI : MonoBehaviour
 
     private Player mapPlayer;
     private Player otherPlayer;
+    private Owl subscribedOwl;
 
     private ZoneData[,] map;
 
@@ -66,6 +67,7 @@ public class MapUI : MonoBehaviour
 
     public void Init(Player player)
     {
+        UnsubscribeEvents();
         mapPlayer = player;
         otherPlayer = MapManager.Instance.GetOtherPlayer(player);
         zoneTooltipUI.Init(mapPlayer);
@@ -99,7 +101,16 @@ public class MapUI : MonoBehaviour
             MapManager.instance != null &&
             MapManager.Instance.IsMapReady);
 
-        MapManager.instance.owl.OnCurseStateChanged += UpdateMap;
+        if (subscribedOwl != MapManager.instance.owl)
+        {
+            if (subscribedOwl != null)
+                subscribedOwl.OnCurseStateChanged -= UpdateMap;
+
+            subscribedOwl = MapManager.instance.owl;
+        }
+
+        subscribedOwl.OnCurseStateChanged -= UpdateMap;
+        subscribedOwl.OnCurseStateChanged += UpdateMap;
 
         map = MapManager.Instance.map;
 
@@ -330,5 +341,33 @@ public class MapUI : MonoBehaviour
     public void HideZoneTooltip()
     {
         zoneTooltipUI.HideTooltip();
+    }
+
+    private void UnsubscribeEvents()
+    {
+        if (mapPlayer != null)
+        {
+            mapPlayer.NetworkMapPos.OnValueChanged -= OnPlayerPositionChanged;
+            mapPlayer.OnChestInventoryChanged -= SetZoneChestIcon;
+        }
+
+        if (otherPlayer != null)
+        {
+            otherPlayer.NetworkMapPos.OnValueChanged -= OnPlayerPositionChanged;
+            otherPlayer.OnChestInventoryChanged -= SetZoneChestIcon;
+        }
+
+        if (subscribedOwl != null)
+        {
+            subscribedOwl.OnCurseStateChanged -= UpdateMap;
+            subscribedOwl = null;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeEvents();
+        if (Instance == this)
+            Instance = null;
     }
 }

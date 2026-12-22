@@ -121,6 +121,12 @@ public class InventoryUI : MonoBehaviour
         Refresh();
     }
 
+    private void OnDestroy()
+    {
+        if (inventory != null)
+            inventory.OnInventoryChanged -= Refresh;
+    }
+
     private void ChangeItemBoxStatus(bool status)
     {
         for (int i = 0; i < Inventory.maxCapacity && i < boxesGrid.transform.childCount; i++)

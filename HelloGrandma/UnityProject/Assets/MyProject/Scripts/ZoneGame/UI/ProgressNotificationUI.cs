@@ -19,6 +19,7 @@ public class ProgressNotificationUI : NetworkBehaviour
 
     private readonly Queue<(string msg, float time)> notificationQueue = new();
     private Coroutine notificationCoroutine;
+    private Coroutine waitForOtherPlayerCoroutine;
 
     private void Awake()
     {
@@ -42,11 +43,12 @@ public class ProgressNotificationUI : NetworkBehaviour
         if (!IsServer)
             return;
 
+        UnsubscribeFromInventories();
         this.player = player;
 
         player.inventory.OnInventoryChanged += CheckProgressNotifications;
 
-        StartCoroutine(WaitForOtherPlayer());
+        waitForOtherPlayerCoroutine = StartCoroutine(WaitForOtherPlayer());
     }
 
     private IEnumerator WaitForOtherPlayer()
@@ -62,6 +64,30 @@ public class ProgressNotificationUI : NetworkBehaviour
         });
 
         otherPlayer.inventory.OnInventoryChanged += CheckProgressNotifications;
+        waitForOtherPlayerCoroutine = null;
+    }
+
+    public override void OnNetworkDespawn()
+    {
+        UnsubscribeFromInventories();
+        base.OnNetworkDespawn();
+    }
+
+    private void UnsubscribeFromInventories()
+    {
+        if (waitForOtherPlayerCoroutine != null)
+        {
+            StopCoroutine(waitForOtherPlayerCoroutine);
+            waitForOtherPlayerCoroutine = null;
+        }
+
+        if (player != null && player.inventory != null)
+            player.inventory.OnInventoryChanged -= CheckProgressNotifications;
+
+        if (otherPlayer != null && otherPlayer.inventory != null)
+            otherPlayer.inventory.OnInventoryChanged -= CheckProgressNotifications;
+
+        otherPlayer = null;
     }
 
     private void CheckProgressNotifications()

@@ -58,7 +58,7 @@ public class PlayerInputHandler : MonoBehaviour
 
             case PlayerState.UsingBestiary:
                 if (controls.Gameplay.InitialObj.WasPressedThisFrame())
-                    BestiaryUI.Instance.ToggleRadar();
+                    BestiaryUI.Instance.ToggleBestiary();
                 break;
         }
     }
@@ -95,7 +95,7 @@ public class PlayerInputHandler : MonoBehaviour
                 break;
 
             case PlayerState.UsingBestiary:
-                BestiaryUI.Instance.ToggleRadar();
+                BestiaryUI.Instance.ToggleBestiary();
                 break;
 
             case PlayerState.ForgottenCrossroadsMapUI:
@@ -159,7 +159,7 @@ public class PlayerInputHandler : MonoBehaviour
     {
         if (player.inventory.Has(ItemType.Bestiary))
         {
-            BestiaryUI.Instance.ToggleRadar();
+            BestiaryUI.Instance.ToggleBestiary();
             return true;
         }
 

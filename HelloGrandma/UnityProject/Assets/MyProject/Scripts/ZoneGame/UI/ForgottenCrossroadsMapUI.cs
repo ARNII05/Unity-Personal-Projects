@@ -23,6 +23,8 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
     private ZoneData[,] map;
 
     private Player player;
+    private MapManager subscribedMapManager;
+    private Owl subscribedOwl;
 
     private Vector2Int zoneToTp;
 
@@ -99,11 +101,19 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     public void Init(Player player)
     {
+        if (subscribedMapManager != null)
+            subscribedMapManager.OnChestOpened -= UpdateZoneInfo;
+
+        if (subscribedOwl != null)
+            subscribedOwl.OnCurseStateChanged -= UpdateMap;
+
         map = MapManager.Instance.map;
         this.player = player;
 
-        MapManager.Instance.OnChestOpened += UpdateZoneInfo;
-        MapManager.instance.owl.OnCurseStateChanged += UpdateMap;
+        subscribedMapManager = MapManager.Instance;
+        subscribedMapManager.OnChestOpened += UpdateZoneInfo;
+        subscribedOwl = MapManager.instance.owl;
+        subscribedOwl.OnCurseStateChanged += UpdateMap;
 
         InitMap();
     }
@@ -324,10 +334,10 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     private void OnDestroy()
     {
-        if (MapManager.Instance != null)
-            MapManager.Instance.OnChestOpened -= UpdateZoneInfo;
+        if (subscribedMapManager != null)
+            subscribedMapManager.OnChestOpened -= UpdateZoneInfo;
 
-        if (MapManager.Instance != null)
-            MapManager.instance.owl.OnCurseStateChanged -= UpdateMap;
+        if (subscribedOwl != null)
+            subscribedOwl.OnCurseStateChanged -= UpdateMap;
     }
 }

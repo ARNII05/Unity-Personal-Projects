@@ -307,4 +307,16 @@ public class RoleSelectorUI : MonoBehaviour
     {
         player.DeselectRoleServerRpc(PlayerRole.Builder);
     }
+
+    private void OnDestroy()
+    {
+        if (player != null)
+            player.Role.OnValueChanged -= OnRoleChanged;
+
+        if (otherPlayer != null)
+            otherPlayer.Role.OnValueChanged -= OnRoleChanged;
+
+        if (Instance == this)
+            Instance = null;
+    }
 }

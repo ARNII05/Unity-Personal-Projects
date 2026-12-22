@@ -15,6 +15,7 @@ public class CraftingUI : MonoBehaviour
     private Button boxItemBtn;
     
     private Player player, otherPlayer;
+    private Coroutine waitForStartingGameCoroutine;
 
     private const string itemsBasePath = "Prefabs/ItemsImg/";
 
@@ -36,13 +37,15 @@ public class CraftingUI : MonoBehaviour
 
     public void SetPlayer(Player player)
     {
+        UnsubscribeFromCraftingButtons();
+        UnsubscribeFromInventories();
         this.player = player;
         player.inventory.OnInventoryChanged += UpdateUI;
 
         if (!player.IsServer)
             return;
 
-        StartCoroutine(WaitForStartingGame());
+        waitForStartingGameCoroutine = StartCoroutine(WaitForStartingGame());
     }
 
     private IEnumerator WaitForStartingGame()
@@ -55,7 +58,9 @@ public class CraftingUI : MonoBehaviour
 
         otherPlayer = MapManager.instance.GetOtherPlayer(player);
 
+        player.inventory.OnInventoryChanged -= UpdateOwlIcon;
         player.inventory.OnInventoryChanged += UpdateOwlIcon;
+        otherPlayer.inventory.OnInventoryChanged -= UpdateOwlIcon;
         otherPlayer.inventory.OnInventoryChanged += UpdateOwlIcon;
 
         UpdateOwlIcon();
@@ -63,6 +68,8 @@ public class CraftingUI : MonoBehaviour
 
     public void Init()
     {
+        boxItemBtn.onClick.RemoveListener(player.craftingSystem.CraftBouquet);
+        boxItemBtn.onClick.RemoveListener(player.craftingSystem.CraftLog);
         if (player.Role.Value == PlayerRole.Gardener)
         {
             boxItemBtn.onClick.AddListener(player.craftingSystem.CraftBouquet);
@@ -169,5 +176,40 @@ public class CraftingUI : MonoBehaviour
     public void CloseCraftingUI()
     {
         craftingUI.SetActive(false);
+    }
+
+    private void UnsubscribeFromInventories()
+    {
+        if (waitForStartingGameCoroutine != null)
+        {
+            StopCoroutine(waitForStartingGameCoroutine);
+            waitForStartingGameCoroutine = null;
+        }
+
+        if (player != null && player.inventory != null)
+        {
+            player.inventory.OnInventoryChanged -= UpdateUI;
+            player.inventory.OnInventoryChanged -= UpdateOwlIcon;
+        }
+
+        if (otherPlayer != null && otherPlayer.inventory != null)
+            otherPlayer.inventory.OnInventoryChanged -= UpdateOwlIcon;
+
+        otherPlayer = null;
+    }
+
+    private void OnDestroy()
+    {
+        UnsubscribeFromInventories();
+        UnsubscribeFromCraftingButtons();
+    }
+
+    private void UnsubscribeFromCraftingButtons()
+    {
+        if (boxItemBtn != null && player != null && player.craftingSystem != null)
+        {
+            boxItemBtn.onClick.RemoveListener(player.craftingSystem.CraftBouquet);
+            boxItemBtn.onClick.RemoveListener(player.craftingSystem.CraftLog);
+        }
     }
 }
