@@ -240,7 +240,7 @@ public class MapUI : MonoBehaviour
 
         foreach (ZoneData zone in map)
         {
-            if (zone.chestInventory.GetAmount(ItemType.PurificationFragment) <= 0)
+            if (!zone.chestInventory.Has(ItemType.PurificationFragment))
                 continue;
 
             int distance = GridUtils.ManhattanDistance(pos, zone.position);

@@ -139,7 +139,7 @@ public class PlayerNearbyObjects : MonoBehaviour
         if (tradeCollider != null)
             return "E - Comerciar";
 
-        if (cursedArea != null && player.inventory.GetAmount(ItemType.RunicKey) > 0)
+        if (cursedArea != null && player.inventory.Has(ItemType.RunicKey))
             return "E - Desbloquear camino";
 
         return null;

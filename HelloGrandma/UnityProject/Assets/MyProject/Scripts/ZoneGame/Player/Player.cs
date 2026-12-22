@@ -370,7 +370,7 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
     private void SendFragmentsToClientRpc(int totalFragments)
     {
-        if (inventory.GetAmount(ItemType.Bestiary) > 0)
+        if (inventory.Has(ItemType.Bestiary))
             BestiaryUI.Instance.SetTotalFragments(totalFragments);
 
         if (Role.Value == PlayerRole.Builder)

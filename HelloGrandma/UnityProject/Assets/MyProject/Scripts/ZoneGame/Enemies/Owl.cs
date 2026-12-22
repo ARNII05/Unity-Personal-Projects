@@ -819,7 +819,7 @@ public class Owl : NetworkBehaviour
         if (!map[pos.y, pos.x].blockedDirections.Contains(direction))
             return;
 
-        if (player.inventory.GetAmount(ItemType.RunicKey) <= 0)
+        if (!player.inventory.Has(ItemType.RunicKey))
             return;
 
         if (!player.inventory.Remove(ItemType.RunicKey, 1))

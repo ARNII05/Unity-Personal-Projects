@@ -156,6 +156,11 @@ public class Inventory
         return items.Count == 0;
     }
 
+    public bool Has(ItemType itemType)
+    {
+        return items.Exists(x => x.Item == itemType);
+    }
+
     public int GetLuckyAmount(ItemType itemType, int amount)
     {
         InventorySlot slot = items.Find(x => x.Item == itemType);

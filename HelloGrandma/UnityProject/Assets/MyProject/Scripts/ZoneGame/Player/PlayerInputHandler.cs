@@ -157,13 +157,13 @@ public class PlayerInputHandler : MonoBehaviour
 
     private bool HandleTabInput()
     {
-        if (player.inventory.GetAmount(ItemType.Bestiary) > 0)
+        if (player.inventory.Has(ItemType.Bestiary))
         {
             BestiaryUI.Instance.ToggleRadar();
             return true;
         }
 
-        if (player.inventory.GetAmount(ItemType.Map) > 0)
+        if (player.inventory.Has(ItemType.Map))
         {
             MapUI.Instance.ToggleMap();
             return true;
