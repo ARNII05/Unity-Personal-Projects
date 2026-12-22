@@ -158,7 +158,9 @@ public class Inventory
 
     public bool Has(ItemType itemType)
     {
-        return items.Exists(x => x.Item == itemType);
+        return ItemVault.IsBuff(itemType)
+            ? activeBuffs.Contains(itemType)
+            : items.Exists(x => x.Item == itemType);
     }
 
     public int GetLuckyAmount(ItemType itemType, int amount)
