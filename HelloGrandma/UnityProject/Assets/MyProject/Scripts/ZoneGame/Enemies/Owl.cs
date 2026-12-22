@@ -774,8 +774,6 @@ public class Owl : NetworkBehaviour
     {
         owlUI.PlayCurseEndAnimation(isTalisman);
 
-        Debug.Log($"Zones have been purificated");
-
         cursedZones.Clear();
 
         foreach (var zone in map)
