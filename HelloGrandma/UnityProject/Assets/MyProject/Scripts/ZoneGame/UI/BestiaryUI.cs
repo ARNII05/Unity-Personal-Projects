@@ -196,8 +196,11 @@ public class BestiaryUI : MonoBehaviour
 
     private void UpdateOwlExtraInfo()
     {
-        extraInfoText.text =
-            $"{totalFragments} / {CraftingSystem.purificationFragmentsForPurificationAmulet}";
+        extraInfoText.SetText(
+            "{0} / {1}",
+            totalFragments,
+            CraftingSystem.purificationFragmentsForPurificationAmulet
+        );
 
         extraInfoText.color = Color.white;
     }
@@ -259,8 +262,7 @@ public class BestiaryUI : MonoBehaviour
         foreach (InventorySlot slot in wolfDenInventory.Items)
             totalItems += slot.Amount;
 
-        extraInfoText.text = totalItems.ToString();
-
+        extraInfoText.SetText("{0}", totalItems);
         extraInfoText.color = Color.white;
     }
 

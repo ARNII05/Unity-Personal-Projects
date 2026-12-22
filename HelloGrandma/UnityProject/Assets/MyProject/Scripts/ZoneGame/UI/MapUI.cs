@@ -221,14 +221,15 @@ public class MapUI : MonoBehaviour
         Vector2Int startPos = MapManager.Instance.startPos;
         EnemyType enemyType = MapManager.instance.enemyType;
 
-        p1Coordinates.text = $"X: {playerPos.x + 1} Y: {playerPos.y + 1}";
-        p2Coordinates.text = $"X: {otherPlayerPos.x + 1} Y: {otherPlayerPos.y + 1}";
+        p1Coordinates.SetText("X: {0} Y: {1}", playerPos.x + 1, playerPos.y + 1);
+        p2Coordinates.SetText("X: {0} Y: {1}", otherPlayerPos.x + 1, otherPlayerPos.y + 1);
 
-        grandmaHouseCoordinates.text = $"X: {grandmaHousePos.x + 1} Y: {grandmaHousePos.y + 1}";
+        grandmaHouseCoordinates.SetText("X: {0} Y: {1}", grandmaHousePos.x + 1, grandmaHousePos.y + 1);
         enemyCoordinates.text = enemyType == EnemyType.Wolf
             ? $"X: {wolfDenPos.x + 1} Y: {wolfDenPos.y + 1}"
             : GetNearestFragment();
-        momHouseCoordinates.text = $"X: {startPos.x + 1} Y: {startPos.y + 1}";
+
+        momHouseCoordinates.SetText("X: {0} Y: {1}", startPos.x + 1, startPos.y + 1);
     }
 
     private string GetNearestFragment()

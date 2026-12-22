@@ -133,9 +133,8 @@ public class GrandmaUI : NetworkBehaviour
             bouquetCount >= bouquetsToWin &&
             playersAtGrandma == 2;
 
-        requirement1.text = $" -> {bouquetCount} / {bouquetsToWin}";
-
-        requirement2.text = $" -> {playersAtGrandma} / 2";
+        requirement1.SetText(" -> {0} / {1}", bouquetCount, bouquetsToWin);
+        requirement2.SetText(" -> {0} / {1}", playersAtGrandma, bouquetsToWin);
 
         denyTextObj.SetActive(!canWin);
         acceptBtn.interactable = canWin;
