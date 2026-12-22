@@ -182,7 +182,7 @@ public class Owl : NetworkBehaviour
     {
         ZoneData actualZone = map[newCursedZone.y, newCursedZone.x];
 
-        foreach (var direction in DirectionUtils.CardinalDirections)
+        foreach (Direction direction in DirectionUtils.CardinalDirections)
         {
             Vector2Int next = newCursedZone + DirectionUtils.GetDirectionOffset(direction);
 
@@ -192,20 +192,18 @@ public class Owl : NetworkBehaviour
 
             ZoneData nextZone = map[next.y, next.x];
 
+            Direction oppositeDirection = DirectionUtils.GetOppositeDirection(direction);
+
             if (cursedZones.Contains(next))
             {
                 actualZone.blockedDirections.Remove(direction);
-                nextZone.blockedDirections.Remove(GetOppositeDirection(direction));
-
-                //Debug.Log($"Owl opened connection: {actualZone.type} {newCursedZone} <-> {nextZone.type} {next}");
+                nextZone.blockedDirections.Remove(oppositeDirection);
 
                 continue;
             }
 
             actualZone.blockedDirections.Add(direction);
-            nextZone.blockedDirections.Add(GetOppositeDirection(direction));
-
-            //Debug.Log($"Owl blocked connection: {actualZone.type} {newCursedZone} <-> {nextZone.type} {next}");
+            nextZone.blockedDirections.Add(oppositeDirection);
         }
 
         cursedZones.Add(newCursedZone);
@@ -297,7 +295,7 @@ public class Owl : NetworkBehaviour
 
                 actualZone.blockedDirections.Add(dir);
 
-                nextZone.blockedDirections.Add(GetOppositeDirection(dir));
+                nextZone.blockedDirections.Add(DirectionUtils.GetOppositeDirection(dir));
             }
         }
 
@@ -843,7 +841,7 @@ public class Owl : NetworkBehaviour
         ZoneData nextZone = map[nextPos.y, nextPos.x];
 
         zone.blockedDirections.Remove(direction);
-        nextZone.blockedDirections.Remove(GetOppositeDirection(direction));
+        nextZone.blockedDirections.Remove(DirectionUtils.GetOppositeDirection(direction));
 
         UpdatePlayerCurrentZone();
 
@@ -871,18 +869,6 @@ public class Owl : NetworkBehaviour
 
         if (player.currentZone.TryGetComponent(out Zone zone))
             zone.Setup(player.NetworkMapPos.Value, map);
-    }
-
-    private Direction GetOppositeDirection(Direction direction)
-    {
-        return direction switch
-        {
-            Direction.North => Direction.South,
-            Direction.South => Direction.North,
-            Direction.East => Direction.West,
-            Direction.West => Direction.East,
-            _ => Direction.None
-        };
     }
 }
 
