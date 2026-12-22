@@ -54,6 +54,7 @@ public class BestiaryUI : MonoBehaviour
         SetupEnemyUI();
         otherPlayer = MapManager.instance.GetOtherPlayer(playerWithBestiary);
         UpdateBestiary();
+        UpdatePurificationFragments();
 
         playerWithBestiary.NetworkMapPos.OnValueChanged += OnNetworkVariableChanged;
         otherPlayer.NetworkMapPos.OnValueChanged += OnNetworkVariableChanged;
@@ -69,6 +70,9 @@ public class BestiaryUI : MonoBehaviour
 
         owl.State.OnValueChanged += OnNetworkVariableChanged;
         owl.OnCursedZonesCountChanged += OnNetworkVariableChanged;
+        
+        playerWithBestiary.inventory.OnInventoryChanged += UpdatePurificationFragments;
+        otherPlayer.inventory.OnInventoryChanged += UpdatePurificationFragments;
     }
 
     private void SetupEnemyUI()
@@ -102,6 +106,12 @@ public class BestiaryUI : MonoBehaviour
         wolfDenInventory.OnInventoryChanged += UpdateWolfExtraInfo;
 
         UpdateWolfExtraInfo();
+    }
+
+    private void UpdatePurificationFragments()
+    {
+        if (playerWithBestiary != null && playerWithBestiary.IsOwner)
+            playerWithBestiary.GetPurificationsFragmentsRpc();
     }
 
     private void OnNetworkVariableChanged<T>(T oldValue, T newValue)
@@ -160,9 +170,6 @@ public class BestiaryUI : MonoBehaviour
     {
         UpdateOwlStatus();
         UpdateOwlExtraInfo();
-
-        if (playerWithBestiary != null && playerWithBestiary.IsOwner)
-            playerWithBestiary.GetPurificationsFragmentsRpc();
     }
 
     private void UpdateOwlStatus()
@@ -262,10 +269,16 @@ public class BestiaryUI : MonoBehaviour
     private void UnsubscribeEvents()
     {
         if (playerWithBestiary != null)
+        {
             playerWithBestiary.NetworkMapPos.OnValueChanged -= OnNetworkVariableChanged;
+            playerWithBestiary.inventory.OnInventoryChanged -= UpdatePurificationFragments;
+        }
 
         if (otherPlayer != null)
+        {
             otherPlayer.NetworkMapPos.OnValueChanged -= OnNetworkVariableChanged;
+            otherPlayer.inventory.OnInventoryChanged -= UpdatePurificationFragments;
+        }
 
         if (wolf != null)
         {

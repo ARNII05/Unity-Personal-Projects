@@ -343,7 +343,7 @@ public class Owl : NetworkBehaviour
         if (!isCurseActive)
             yield break;
 
-        ClearCursedZonesRpc(isTalisman: true);
+        PurifyCurse(isTalisman: true);
     }
 
     private bool CanPurify(Player player)
@@ -777,12 +777,20 @@ public class Owl : NetworkBehaviour
             CraftingSystem.purificationFragmentsForPurificationAmulet)
             return;
 
+        PurifyCurse();
+    }
+
+    private void PurifyCurse(bool isTalisman = false)
+    {
+        if (!IsServer || !isCurseActive)
+            return;
+
         cursedZonesCount.Value = 0;
         isCurseActive = false;
         State.Value = OwlState.Resting;
         ResetCurseTimer();
 
-        ClearCursedZonesRpc();
+        ClearCursedZonesRpc(isTalisman);
     }
 
     [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
