@@ -348,7 +348,7 @@ public class Player : NetworkBehaviour
         SendPurificationFragmentsToClients();
     }
 
-    private void SendPurificationFragmentsToClients()
+    public void SendPurificationFragmentsToClients()
     {
         if (!IsServer)
             return;

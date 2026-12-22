@@ -502,6 +502,8 @@ public class Owl : NetworkBehaviour
             if (player.inventory.Remove(ItemType.PurificationFragment, amount))
                 player.SetInventory();
         }
+
+        player1.SendPurificationFragmentsToClients();
     }
 
     private bool DistributePurificationFragments(List<Vector2Int> generatedZones)
