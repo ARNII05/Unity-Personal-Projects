@@ -299,8 +299,9 @@ public class VideoSettings : MonoBehaviour
 
         while (timeLeft >= 0)
         {
-            confirmPanelSecondsLeftText.text =
-                $"La pantalla volverá a la configuración anterior en {timeLeft} segundos.";
+            confirmPanelSecondsLeftText.SetText(
+                "La pantalla volverá a la configuración anterior en {0} segundos.",
+                timeLeft);
 
             yield return _waitForSecondsRealtime;
 
@@ -375,7 +376,7 @@ public class VideoSettings : MonoBehaviour
                 resolution.refreshRateRatio
             );
 
-            resolutionText.text = $"{resolution.width} x {resolution.height}";
+            resolutionText.SetText("{0} x {1}", resolution.width, resolution.height);
 
             ApplyPerformanceSettings();
 

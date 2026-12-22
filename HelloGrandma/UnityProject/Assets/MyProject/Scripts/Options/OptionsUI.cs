@@ -135,7 +135,7 @@ public class OptionsUI : MonoBehaviour
 
     private void UpdateVolumeText(TMP_Text text, float volume)
     {
-        text.text = $"{Mathf.RoundToInt(volume)}%";
+        text.SetText("{0}%", Mathf.RoundToInt(volume));
     }
 }
 

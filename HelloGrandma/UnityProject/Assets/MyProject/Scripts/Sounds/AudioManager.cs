@@ -96,12 +96,12 @@ public class AudioManager : MonoBehaviour
 
     public void UpdateMasterVolumeText(float volume)
     {
-        masterVolumeText.text = $"{Mathf.RoundToInt(volume)}%";
+        masterVolumeText.SetText("{0}%", Mathf.RoundToInt(volume));
     }
 
     public void UpdateSFXVolumeText(float volume)
     {
-        sfxVolumeText.text = $"{Mathf.RoundToInt(volume)}%";
+        sfxVolumeText.SetText("{0}%", Mathf.RoundToInt(volume));
     }
 
     public void SetVolume(AudioChannel channel, float volume)

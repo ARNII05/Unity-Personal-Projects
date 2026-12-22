@@ -133,7 +133,7 @@ public class TradeObjects : MonoBehaviour
         if (!tradeUI.activeSelf)
             return;
         
-        playerCoinsText.text = $"x{player.inventory.GetAmount(ItemType.Coin)}";
+        playerCoinsText.SetText("x{0}", player.inventory.GetAmount(ItemType.Coin));
         UpdateComercialBox(callingInRpc);
         UpdateBuyBox();
     }
@@ -177,8 +177,8 @@ public class TradeObjects : MonoBehaviour
             if (background != null && !callingInRpc)
                 background.SetActive(false);
 
-            maxItemAmount.text = $"x{PurchaseSystem.Instance.GetAmountLeft(villagePos, itemType, tradeMode)}";
-            itemCost.text = $"x{PurchaseSystem.Instance.GetItemPrice(itemType)}";
+            maxItemAmount.SetText("x{0}", PurchaseSystem.Instance.GetAmountLeft(villagePos, itemType, tradeMode));
+            itemCost.SetText("x{0}", PurchaseSystem.Instance.GetItemPrice(itemType));
         }
     }
 
@@ -198,8 +198,8 @@ public class TradeObjects : MonoBehaviour
         GameObject coin = zell.transform.Find("Coin").gameObject;
 
         item.GetComponent<Image>().sprite = ItemVault.GetItemSprite(selectedItem);
-        item.GetComponentInChildren<TextMeshProUGUI>().text = $"x{actualAmount}";
-        coin.GetComponentInChildren<TextMeshProUGUI>().text = $"x{actualAmount * PurchaseSystem.Instance.GetItemPrice(selectedItem)}";
+        item.GetComponentInChildren<TextMeshProUGUI>().SetText("x{0}", actualAmount);
+        coin.GetComponentInChildren<TextMeshProUGUI>().SetText("x{0}", actualAmount * PurchaseSystem.Instance.GetItemPrice(selectedItem));
 
         UpdateBuyButton();
     }

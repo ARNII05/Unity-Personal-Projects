@@ -94,7 +94,7 @@ public class WolfUI : MonoBehaviour
             TextMeshProUGUI zellText = zell.GetComponentInChildren<TextMeshProUGUI>();
 
             zellImg.sprite = ItemVault.GetItemSprite(stolenItems[i]);
-            zellText.text = $"x {amounts[i]}";
+            zellText.SetText("x {0}", amounts[i]);
         }
     }
 }

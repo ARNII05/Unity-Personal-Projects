@@ -66,7 +66,7 @@ public class Performance : MonoBehaviour
         {
             float fps = frameCount / fpsTimer;
 
-            fpsText.text = $"FPS: {Mathf.RoundToInt(fps)}";
+            fpsText.SetText("FPS: {0}", Mathf.RoundToInt(fps));
 
             fpsTimer -= FpsUpdateInterval;
             frameCount = 0;

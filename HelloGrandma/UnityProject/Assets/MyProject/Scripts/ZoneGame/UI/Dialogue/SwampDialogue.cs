@@ -35,7 +35,7 @@ public class SwampDialogue : MonoBehaviour
         for (int i = 0; i < items.Length; i++)
         { 
             stolenItemBoxItemImg.sprite = ItemVault.GetItemSprite(items[i]);
-            countStolenText.text = $"x{amount[i]}";
+            countStolenText.SetText("x{0}", amount[i]);
         }
     }
 
@@ -53,7 +53,7 @@ public class SwampDialogue : MonoBehaviour
         TextMeshProUGUI amountText = recoverItemBoxItemImg.transform.GetComponentInChildren<TextMeshProUGUI>();
 
         recoverItemBoxItemImg.sprite = ItemVault.GetItemSprite(item);
-        amountText.text = $"x{amount}";
+        amountText.SetText("x{0}", amount);
     }
 
     public void Close()

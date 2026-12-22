@@ -127,7 +127,7 @@ public class CraftingUI : MonoBehaviour
         int itemAmount = player.inventory.GetAmount(itemType);
 
 
-        itemTextCount.text = $"{itemAmount}/{maxItemAmount}";
+        itemTextCount.SetText("{0}/{1}", itemAmount, maxItemAmount);
     }
 
     private void UpdateOwlIcon()

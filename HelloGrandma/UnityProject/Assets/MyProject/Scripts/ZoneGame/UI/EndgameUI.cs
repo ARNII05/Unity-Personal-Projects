@@ -51,7 +51,7 @@ public class EndgameUI : NetworkBehaviour
         int minutes = Mathf.FloorToInt(gameTime / 60f);
         int seconds = Mathf.FloorToInt(gameTime % 60f);
 
-        timeUsed.text = $"{minutes:00}:{seconds:00}";
+        timeUsed.SetText("{0:00}:{1:00}", minutes, seconds);
 
         for (int i = 0; i < gardenerData.Length &&
                 i < builderData.Length &&
@@ -61,8 +61,8 @@ public class EndgameUI : NetworkBehaviour
             TMP_Text gardenerText = zell.transform.Find("GardenerText").GetComponent<TMP_Text>();
             TMP_Text builderText = zell.transform.Find("BuilderText").GetComponent<TMP_Text>();
 
-            gardenerText.text = $"{gardenerData[i]}";
-            builderText.text = $"{builderData[i]}";
+            gardenerText.SetText("{0}", gardenerData[i]);
+            builderText.SetText("{0}", builderData[i]);
         }
     }
     

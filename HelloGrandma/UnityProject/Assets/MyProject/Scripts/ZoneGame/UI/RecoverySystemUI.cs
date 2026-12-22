@@ -41,7 +41,7 @@ public class RecoverySystemUI : MonoBehaviour
             TextMeshProUGUI zellText = zell.GetComponentInChildren<TextMeshProUGUI>();
 
             iconImg.sprite = ItemVault.GetItemSprite(items[i]);
-            zellText.text = $"X{amounts[i]}";
+            zellText.SetText("X{0}", amounts[i]);
         }
 
         yield return new WaitForSeconds(timeInPanel);

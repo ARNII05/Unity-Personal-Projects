@@ -206,7 +206,7 @@ public class InventoryUI : MonoBehaviour
             iconBox.transform.Find("ItemIcon").GetComponent<Image>();
 
         itemImage.sprite = ItemVault.GetItemSprite(itemType);
-        itemBoxText.text = amount.ToString();
+        itemBoxText.SetText("{0}", amount);
 
         iconBox.SetActive(true);
     }
@@ -237,7 +237,7 @@ public class InventoryUI : MonoBehaviour
     private IEnumerator StartLuckyTimer()
     {
         luckyItems.SetActive(true);
-        luckyItemsText.text = $"+{accumulatedLuckyItems}";
+        luckyItemsText.SetText("+{0}", accumulatedLuckyItems);
 
         yield return _waitForSeconds1_5;
 

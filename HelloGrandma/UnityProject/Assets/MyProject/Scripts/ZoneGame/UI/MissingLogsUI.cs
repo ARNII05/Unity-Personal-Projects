@@ -55,7 +55,7 @@ public class MissingLogsUI : MonoBehaviour
         GameObject itemBox = notBridged.transform.Find("ItemBox").gameObject;
         TMP_Text itemCount = itemBox.transform.Find("ItemCount").GetComponent<TMP_Text>();
 
-        itemCount.text = $"{playerLogs} / {necessaryLogs}";
+        itemCount.SetText("{0} / {1}", playerLogs, necessaryLogs);
         
         mainText.text = missingLogs == 1
             ? "Te falta 1 tronco para construir el puente"
