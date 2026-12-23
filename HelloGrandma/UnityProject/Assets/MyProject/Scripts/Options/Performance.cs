@@ -16,7 +16,7 @@ public class Performance : MonoBehaviour
     [SerializeField]
     private Button applyBtn;
 
-    private const string fpsKey = "FPS";
+    private const string fpsKey = "ShowFPS";
     private const string pingKey = "Ping";
 
     private int actualPingIndex, actualFpsIndex;

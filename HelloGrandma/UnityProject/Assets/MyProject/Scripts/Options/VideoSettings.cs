@@ -30,7 +30,7 @@ public class VideoSettings : MonoBehaviour
     private const string ResolutionHeightKey = "ResolutionHeight";
     private const string ScreenModeKey = "ScreenMode";
     private const string VsyncKey = "Vsync";
-    private const string FpsKey = "FPS";
+    private const string FpsKey = "TargetFPS";
 
     private int actualResolutionIndex, actualScreenIndex;
     private int actualVsyncIndex, actualFpsIndex;
