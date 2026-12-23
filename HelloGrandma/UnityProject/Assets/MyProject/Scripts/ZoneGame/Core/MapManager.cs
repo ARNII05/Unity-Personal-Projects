@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Linq;
 using Unity.Netcode;
 using Unity.Netcode.Components;
 using UnityEngine;
@@ -53,6 +54,9 @@ public class MapManager : MonoBehaviour
     public event Action<Vector2Int> OnChestOpened;
 
     public EnemyType enemyType = EnemyType.None;
+
+    public Predicate<ZoneData[,]> HasCompleteMap =
+        map => map != null && map.Cast<ZoneData>().All(zone => zone != null);
 
     public static MapManager Instance
     {
@@ -249,6 +253,12 @@ public class MapManager : MonoBehaviour
                 GenerateRequiredZones();
 
                 FillOtherZones();
+
+                if (!HasCompleteMap(map))
+                {
+                    Debug.LogWarning("Generated map contains empty positions. Retrying map generation.");
+                    continue;
+                }
 
                 ResourcesGenerator.Instance.Init();
 
@@ -763,7 +773,8 @@ public class MapManager : MonoBehaviour
                 ZoneType.WolfDen or
                 ZoneType.Camp or
                 ZoneType.Ruins or
-                ZoneType.ForgottenCrossroads))
+                ZoneType.ForgottenCrossroads or
+                ZoneType.None))
             {
                 allowedFillTypes.Add(type);
             }
