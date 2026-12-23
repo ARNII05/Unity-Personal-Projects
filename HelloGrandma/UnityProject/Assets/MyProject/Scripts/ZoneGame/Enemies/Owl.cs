@@ -189,7 +189,7 @@ public class Owl : NetworkBehaviour
         ResetExpansionTimer();
     }
 
-    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
     private void AddNewCursedZoneRpc(Vector2Int newCursedZone)
     {
         ZoneData actualZone = map[newCursedZone.y, newCursedZone.x];
@@ -284,7 +284,7 @@ public class Owl : NetworkBehaviour
         isPreparingCurse = false;
     }
 
-    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Everyone)]
+    [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
     private void ApplyCurseRpc(Vector2Int[] zones)
     {
         cursedZones.Clear();
