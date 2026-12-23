@@ -187,11 +187,11 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
             player.CanForgottenCrossroadsTeleport(),
             zonePos);
 
-        zoneImage.sprite = map[zonePos.y, zonePos.x].icon;
+        zoneImage.sprite = ZoneVault.GetZoneIcon(map[zonePos.y, zonePos.x]);
 
-        zoneName.text = $"{zone.name} ({zonePos.x + 1}, {zonePos.y + 1})";
+        zoneName.text = $"{ZoneVault.GetZoneName(zone)} ({zonePos.x + 1}, {zonePos.y + 1})";
 
-        zoneDesc.text = ZoneVault.GetZoneDescription(zone.type);
+        zoneDesc.text = ZoneVault.GetZoneDescription(ZoneVault.GetZoneType(zone));
         chestState.text = $"Cofre {(zone.chestOpened ? "abierto" : "sin abrir")}";
     }
 
@@ -255,7 +255,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     private Sprite GetZoneIcon(Vector2Int zonePos)
     {
-        return player.NetworkMapPos.Value == zonePos ? userSprite : map[zonePos.y, zonePos.x].icon;
+        return player.NetworkMapPos.Value == zonePos ? userSprite : ZoneVault.GetZoneIcon(map[zonePos.y, zonePos.x]);
     }
 
     private void InitMap()
@@ -290,8 +290,8 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
                     () => SetZoneInfo(true, actualZone.name)
                 );
 
-                bool isRiver = map[y, x].type == ZoneType.HorizontalRiver ||
-                    map[y, x].type == ZoneType.VerticalRiver;
+                bool isRiver = ZoneVault.GetZoneType(map[y, x]) == ZoneType.HorizontalRiver ||
+                    ZoneVault.GetZoneType(map[y, x]) == ZoneType.VerticalRiver;
 
                 actualZone.SetActive(
                     player.discoveredZones.Contains(new Vector2Int(x, y)) &&
@@ -318,7 +318,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         {
             Vector2Int zonePos = GetZonePosition(child.name);
 
-            bool isRiver = map[zonePos.y, zonePos.x].type is
+            bool isRiver = ZoneVault.GetZoneType(map[zonePos.y, zonePos.x]) is
                 ZoneType.HorizontalRiver or ZoneType.VerticalRiver;
 
             bool sameCurseSide = playerIsCursed ==

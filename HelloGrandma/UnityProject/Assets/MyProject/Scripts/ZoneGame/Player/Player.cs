@@ -413,7 +413,7 @@ public class Player : NetworkBehaviour
         if (zone == null)
             return;
 
-        if (zone.type != ZoneType.Village || State.Value != PlayerState.Trade)
+        if (ZoneVault.GetZoneType(zone) != ZoneType.Village || State.Value != PlayerState.Trade)
             return;
 
         PurchaseResult result = PurchaseSystem.Instance.TradeItem(item, itemToAdd, itemToRemove, 
@@ -454,8 +454,8 @@ public class Player : NetworkBehaviour
         ZoneData zone = MapManager.Instance.map[pos.y, pos.x];
 
         if (zone == null ||
-            (zone.type != ZoneType.HorizontalRiver &&
-             zone.type != ZoneType.VerticalRiver))
+            (ZoneVault.GetZoneType(zone) != ZoneType.HorizontalRiver &&
+             ZoneVault.GetZoneType(zone) != ZoneType.VerticalRiver))
             return;
 
         if (currentZone == null || !currentZone.TryGetComponent<River>(out var river))
@@ -844,7 +844,7 @@ public class Player : NetworkBehaviour
 
         ZoneData destination = MapManager.Instance.map[position.y, position.x];
         if (destination == null ||
-            destination.type is ZoneType.HorizontalRiver or ZoneType.VerticalRiver)
+            ZoneVault.GetZoneType(destination) is ZoneType.HorizontalRiver or ZoneType.VerticalRiver)
             return false;
 
         return MapManager.Instance.owl == null ||
@@ -896,7 +896,7 @@ public class Player : NetworkBehaviour
         ZoneData zoneData = MapManager.Instance.map[position.y, position.x];
 
         if (zoneData == null ||
-            zoneData.type != ZoneType.HorizontalRiver ||
+            ZoneVault.GetZoneType(zoneData) != ZoneType.HorizontalRiver ||
             zoneData.firstRiverDirection != Direction.None)
             return;
 

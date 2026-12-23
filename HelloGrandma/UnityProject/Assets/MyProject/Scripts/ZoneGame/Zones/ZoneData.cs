@@ -5,9 +5,6 @@ using UnityEngine;
 public abstract class ZoneData
 {
     public Vector2Int position { get; set; }
-    public ZoneType type;
-    public string name;
-    public Sprite icon;
     public Inventory chestInventory = new();
     public bool chestOpened = false;
     public bool riverBridged = false;
@@ -21,12 +18,8 @@ public abstract class ZoneData
     protected Vector3 player1TpZonePos;
     protected Vector3 player2TpZonePos;
 
-    public ZoneData(ZoneType type, string name)
+    protected ZoneData()
     {
-        icon = Resources.Load<Sprite>($"Prefabs/ZoneIcons/{type}");
-        this.type = type;
-        this.name = name;
-
         player1EntryPoints[0] = new Vector3(-116f, 37.5f, -6.2f);
         player1EntryPoints[1] = new Vector3(-116f, -23.2f, -6.2f);
         player1EntryPoints[2] = new Vector3(36.8f, 0.2f, -6.2f);
@@ -86,7 +79,7 @@ public abstract class ZoneData
 
 public class MomHouse : ZoneData
 {
-    public MomHouse() : base(ZoneType.MomHouse, "Casa de la Madre")
+    public MomHouse()
     {
     }
 
@@ -105,14 +98,14 @@ public class MomHouse : ZoneData
 
 public class GrandmaHouse : ZoneData
 {
-    public GrandmaHouse() : base(ZoneType.GrandmaHouse, "Casa de la abuela")
+    public GrandmaHouse()
     {
     }
 }
 
 public class Forest : ZoneData
 {
-    public Forest() : base(ZoneType.Forest, "Bosque")
+    public Forest()
     {
         player1EntryPoints[0] = new Vector3(-49.2f, 39.4f, -6.2f);
         player1EntryPoints[1] = new Vector3(-49.2f, -41.4f, -6.2f);
@@ -131,7 +124,7 @@ public class Forest : ZoneData
 
 public class ForgottenCrossroads : ZoneData
 {
-    public ForgottenCrossroads() : base(ZoneType.ForgottenCrossroads, "Cruce Olvidado")
+    public ForgottenCrossroads()
     {
         player1EntryPoints[0] = new Vector3(-49.2f, 39.4f, -6.2f);
         player1EntryPoints[1] = new Vector3(-49.2f, -41.4f, -6.2f);
@@ -162,7 +155,7 @@ public class ForgottenCrossroads : ZoneData
 
 public class FlowerField : ZoneData
 {
-    public FlowerField() : base(ZoneType.FlowerField, "Campo florido")
+    public FlowerField()
     {
         player1EntryPoints[0] = new Vector3(-49.2f, 39.4f, -6.2f);
         player1EntryPoints[1] = new Vector3(-49.2f, -41.4f, -6.2f);
@@ -195,7 +188,7 @@ public class Ruins : ZoneData
 {
     public bool ancientRelicsRemoved = false;
 
-    public Ruins() : base(ZoneType.Ruins, "Ruinas")
+    public Ruins()
     {
         canHaveChest = false;
 
@@ -218,7 +211,7 @@ public class Swamp : ZoneData
 {
     public Dictionary<ItemType, int> internalInventory = new();
 
-    public Swamp() : base(ZoneType.Swamp, "Pantano")
+    public Swamp()
     {
         canHaveChest = false;
 
@@ -239,7 +232,7 @@ public class Swamp : ZoneData
 
 public class Village : ZoneData
 {
-    public Village() : base(ZoneType.Village, "Pueblo")
+    public Village()
     {
         player1EntryPoints[0] = new Vector3(-54.7f, 8.5f, -6.2f);
         player1EntryPoints[1] = new Vector3(-36.7f, -49.5f, -6.2f);
@@ -270,7 +263,7 @@ public class Village : ZoneData
 
 public class Camp : ZoneData
 {
-    public Camp() : base(ZoneType.Camp, "Campamento")
+    public Camp()
     {
         player1EntryPoints[0] = new Vector3(-49.2f, 39.4f, -6.2f);
         player1EntryPoints[1] = new Vector3(-49.2f, -41.4f, -6.2f);
@@ -289,10 +282,8 @@ public class Camp : ZoneData
 
 public class VerticalRiver : ZoneData
 {
-    public VerticalRiver() : base(ZoneType.VerticalRiver, "Rio")
+    public VerticalRiver()
     {
-        icon = Resources.Load<Sprite>("Prefabs/ZoneIcons/River");
-
         //Left side entry
         player1EntryPoints[0] = new Vector3(-85.9f, 15.1f, -6.2f);
         player1EntryPoints[1] = new Vector3(-121.4f, -20.4f, -6.2f);
@@ -330,10 +321,8 @@ public class VerticalRiver : ZoneData
 
 public class HorizontalRiver : ZoneData
 {
-    public HorizontalRiver() : base(ZoneType.HorizontalRiver, "Rio")
+    public HorizontalRiver()
     {
-        icon = Resources.Load<Sprite>("Prefabs/ZoneIcons/River");
-
         player1EntryPoints[0] = new Vector3(-85.4f, 15.5f, -6.2f);
         player1EntryPoints[1] = new Vector3(-111.4f, -47.5f, -6.2f);
         player1EntryPoints[2] = new Vector3(35.5f, -11.5f, -6.2f);
@@ -351,7 +340,7 @@ public class HorizontalRiver : ZoneData
 
 public class WolfDen : ZoneData
 {
-    public WolfDen() : base(ZoneType.WolfDen, "Guarida del lobo")
+    public WolfDen()
     {
         canHaveChest = false;
         
@@ -383,5 +372,6 @@ public enum ZoneType
     VerticalRiver,
     HorizontalRiver,
     GrandmaHouse,
-    WolfDen
+    WolfDen,
+    None
 }

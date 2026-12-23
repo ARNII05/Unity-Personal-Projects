@@ -23,7 +23,7 @@ public static class MapSerializationUtils
             for (int x = 0; x < mapWidth; x++)
             {
                 ZoneData zone = map[y, x];
-                zoneTypes[index] = zone.type;
+                zoneTypes[index] = ZoneVault.GetZoneType(zone);
 
                 int itemCount = zone.chestInventory.Items.Count;
                 chestItemCounts[index] = itemCount;

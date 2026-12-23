@@ -232,15 +232,15 @@ public class MapUI : MonoBehaviour
         Vector2Int startPos = MapManager.Instance.startPos;
         EnemyType enemyType = MapManager.instance.enemyType;
 
-        p1Coordinates.SetText("X: {0} Y: {1}", playerPos.x + 1, playerPos.y + 1);
-        p2Coordinates.SetText("X: {0} Y: {1}", otherPlayerPos.x + 1, otherPlayerPos.y + 1);
+        p1Coordinates.SetText("{0}, {1}", playerPos.x + 1, playerPos.y + 1);
+        p2Coordinates.SetText("{0}, {1}", otherPlayerPos.x + 1, otherPlayerPos.y + 1);
 
-        grandmaHouseCoordinates.SetText("X: {0} Y: {1}", grandmaHousePos.x + 1, grandmaHousePos.y + 1);
+        grandmaHouseCoordinates.SetText("{0}, {1}", grandmaHousePos.x + 1, grandmaHousePos.y + 1);
         enemyCoordinates.text = enemyType == EnemyType.Wolf
-            ? $"X: {wolfDenPos.x + 1} Y: {wolfDenPos.y + 1}"
+            ? $"{wolfDenPos.x + 1}, {wolfDenPos.y + 1}"
             : GetNearestFragment();
 
-        momHouseCoordinates.SetText("X: {0} Y: {1}", startPos.x + 1, startPos.y + 1);
+        momHouseCoordinates.SetText("{0}, {1}", startPos.x + 1, startPos.y + 1);
     }
 
     private string GetNearestFragment()
@@ -279,7 +279,7 @@ public class MapUI : MonoBehaviour
 
         Vector2Int playerPos = mapPlayer.NetworkMapPos.Value;
 
-        actualZone.GetComponent<Image>().sprite = map[playerPos.y, playerPos.x].icon;
+        actualZone.GetComponent<Image>().sprite = ZoneVault.GetZoneIcon(map[playerPos.y, playerPos.x]);
         GetZoneIcon(new GameObject[] { northZone, southZone, eastZone, westZone });
         
         SetUnknownOverlayOnZone(new GameObject[] { northZone, southZone, eastZone, westZone });
@@ -310,7 +310,7 @@ public class MapUI : MonoBehaviour
             bool isValidZone = !IsOutOfBounds(targetPos);
 
             zones[i].GetComponent<Image>().sprite = isValidZone
-                ? map[targetPos.y, targetPos.x].icon
+                ? ZoneVault.GetZoneIcon(map[targetPos.y, targetPos.x])
                 : Resources.Load<Sprite>("Prefabs/ZoneIcons/Cross");
         }
     }

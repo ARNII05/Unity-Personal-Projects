@@ -102,10 +102,10 @@ public class GrandmaUI : NetworkBehaviour
 
         playersAtGrandma = 0;
 
-        if (map[playerPos.y, playerPos.x].type == ZoneType.GrandmaHouse)
+        if (ZoneVault.GetZoneType(map[playerPos.y, playerPos.x]) == ZoneType.GrandmaHouse)
             playersAtGrandma++;
 
-        if (map[otherPlayerPos.y, otherPlayerPos.x].type == ZoneType.GrandmaHouse)
+        if (ZoneVault.GetZoneType(map[otherPlayerPos.y, otherPlayerPos.x]) == ZoneType.GrandmaHouse)
             playersAtGrandma++;
 
         UpdateBouquetCountClientRpc(bouquetCount, playersAtGrandma);
@@ -188,8 +188,8 @@ public class GrandmaUI : NetworkBehaviour
         Vector2Int playerPos = player.NetworkMapPos.Value;
         Vector2Int otherPlayerPos = otherPlayer.NetworkMapPos.Value;
 
-        if (map[playerPos.y, playerPos.x].type != ZoneType.GrandmaHouse
-            || map[otherPlayerPos.y, otherPlayerPos.x].type != ZoneType.GrandmaHouse)
+        if (ZoneVault.GetZoneType(map[playerPos.y, playerPos.x]) != ZoneType.GrandmaHouse
+            || ZoneVault.GetZoneType(map[otherPlayerPos.y, otherPlayerPos.x]) != ZoneType.GrandmaHouse)
             return;
 
         if (!CanWin(totalBouquets, CraftingSystem.BouquetsToWin))

@@ -440,7 +440,7 @@ public class Wolf : NetworkBehaviour
             newPos.x < mapWidth &&
             newPos.y >= 0 &&
             newPos.y < mapHeight &&
-            map[newPos.y, newPos.x].type != ZoneType.Camp;
+            ZoneVault.GetZoneType(map[newPos.y, newPos.x]) != ZoneType.Camp;
 
         return canMove ? newPos : null;
     }
@@ -451,10 +451,10 @@ public class Wolf : NetworkBehaviour
         Vector2Int player2Pos = player2.NetworkMapPos.Value;
 
         bool player1Safe =
-            map[player1Pos.y, player1Pos.x].type == ZoneType.Camp;
+            ZoneVault.GetZoneType(map[player1Pos.y, player1Pos.x]) == ZoneType.Camp;
 
         bool player2Safe =
-            map[player2Pos.y, player2Pos.x].type == ZoneType.Camp;
+            ZoneVault.GetZoneType(map[player2Pos.y, player2Pos.x]) == ZoneType.Camp;
 
         int distanceToPlayer1 = GridUtils.ManhattanDistance(
             player1Pos,

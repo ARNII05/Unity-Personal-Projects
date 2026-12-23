@@ -155,7 +155,7 @@ public class Owl : NetworkBehaviour
 
                 ZoneData nextZone = map[next.y, next.x];
 
-                if (nextZone.type is ZoneType.Camp)
+                if (ZoneVault.GetZoneType(nextZone) is ZoneType.Camp)
                     continue;
 
                 HashSet<Vector2Int> expandedZones = new(cursedZones)
@@ -323,7 +323,7 @@ public class Owl : NetworkBehaviour
     {
         foreach (ZoneData zone in map)
         {
-            if (zone.type != ZoneType.Camp)
+            if (ZoneVault.GetZoneType(zone) != ZoneType.Camp)
                 continue;
 
             if (!HasAtLeastOneExit(zone.position, cursed))
@@ -405,8 +405,8 @@ public class Owl : NetworkBehaviour
 
             ZoneData nextZone = map[next.y, next.x];
 
-            if ((nextZone.type == ZoneType.HorizontalRiver
-                || nextZone.type == ZoneType.VerticalRiver) && !nextZone.riverBridged)
+            if ((ZoneVault.GetZoneType(nextZone) == ZoneType.HorizontalRiver
+                || ZoneVault.GetZoneType(nextZone) == ZoneType.VerticalRiver) && !nextZone.riverBridged)
                 continue;
 
             return true;
@@ -420,8 +420,8 @@ public class Owl : NetworkBehaviour
         List<ZoneData> rivers = new();
         foreach (ZoneData zone in map)
         {
-            bool isRiver = zone.type == ZoneType.HorizontalRiver ||
-                           zone.type == ZoneType.VerticalRiver;
+            bool isRiver = ZoneVault.GetZoneType(zone) == ZoneType.HorizontalRiver ||
+                           ZoneVault.GetZoneType(zone) == ZoneType.VerticalRiver;
 
             if (isRiver && cursed.Contains(zone.position))
                 rivers.Add(zone);
@@ -441,7 +441,7 @@ public class Owl : NetworkBehaviour
         {
             Vector2Int pos = zone.position;
 
-            if (zone.type == ZoneType.Camp)
+            if (ZoneVault.GetZoneType(zone) == ZoneType.Camp)
                 continue;
 
             /*
@@ -650,8 +650,8 @@ public class Owl : NetworkBehaviour
 
                 visited[next.y, next.x] = true;
 
-                bool isRiver = nextZone.type == ZoneType.VerticalRiver ||
-                               nextZone.type == ZoneType.HorizontalRiver;
+                bool isRiver = ZoneVault.GetZoneType(nextZone) == ZoneType.VerticalRiver ||
+                               ZoneVault.GetZoneType(nextZone) == ZoneType.HorizontalRiver;
 
                 if (isRiver)
                 {
@@ -683,7 +683,7 @@ public class Owl : NetworkBehaviour
 
                 ZoneData zone = map[pos.y, pos.x];
 
-                if (zone.type is ZoneType.Swamp 
+                if (ZoneVault.GetZoneType(zone) is ZoneType.Swamp
                     or ZoneType.Ruins
                     or ZoneType.WolfDen)
                     continue;
@@ -739,7 +739,7 @@ public class Owl : NetworkBehaviour
                         candidates.Contains(next))
                         continue;
 
-                    if (map[next.y, next.x].type is ZoneType.Camp)
+                    if (ZoneVault.GetZoneType(map[next.y, next.x]) is ZoneType.Camp)
                         continue;
 
                     candidates.Add(next);

@@ -14,7 +14,7 @@ public static class MapDebugTools
         int nearestDistance = int.MaxValue;
 
         ZoneData[] zonesDesired = map.Cast<ZoneData>()
-            .Where(z => z.type == zoneType)
+            .Where(z => ZoneVault.GetZoneType(z) == zoneType)
             .ToArray();
 
         foreach (ZoneData zone in zonesDesired)
@@ -37,7 +37,7 @@ public static class MapDebugTools
 
         foreach (ZoneData zone in map)
         {
-            zones[zone.type] = zones.GetValueOrDefault(zone.type) + 1;
+            zones[ZoneVault.GetZoneType(zone)] = zones.GetValueOrDefault(ZoneVault.GetZoneType(zone)) + 1;
         }
 
         foreach (var zone in zones)

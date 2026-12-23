@@ -1,12 +1,8 @@
 using System;
-using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using Unity.Netcode;
 using Unity.Netcode.Components;
 using UnityEngine;
-using UnityEngine.UIElements;
 using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
@@ -455,7 +451,7 @@ public class MapManager : MonoBehaviour
 
         ZoneData zoneData = map[position.y, position.x];
 
-        GameObject prefab = ZoneVault.GetZonePrefab(zoneData.type);
+        GameObject prefab = ZoneVault.GetZonePrefab(ZoneVault.GetZoneType(zoneData));
 
         if (prefab == null)
             return;
@@ -496,7 +492,7 @@ public class MapManager : MonoBehaviour
         );
 
         if (NetworkManager.Singleton.IsServer &&
-            zoneData.type == ZoneType.HorizontalRiver &&
+            ZoneVault.GetZoneType(zoneData) == ZoneType.HorizontalRiver &&
             zoneData.firstRiverDirection == Direction.None &&
             (direction == Direction.North || direction == Direction.South))
         {
@@ -510,14 +506,14 @@ public class MapManager : MonoBehaviour
                 });
         }
 
-        if (zoneData.type == ZoneType.HorizontalRiver ||
-            zoneData.type == ZoneType.VerticalRiver)
+        if (ZoneVault.GetZoneType(zoneData) == ZoneType.HorizontalRiver ||
+            ZoneVault.GetZoneType(zoneData) == ZoneType.VerticalRiver)
         {
             River actualRiver = zone.GetComponent<River>();
             actualRiver.Init(position);
         }
 
-        if (zoneData.type == ZoneType.Swamp)
+        if (ZoneVault.GetZoneType(zoneData) == ZoneType.Swamp)
         {
             SwampZone swamp = zone.GetComponent<SwampZone>();
             swamp.Init(position, player);
@@ -633,8 +629,8 @@ public class MapManager : MonoBehaviour
                     continue;
 
                 if (map[y, x] != null &&
-                    (map[y, x].type == ZoneType.HorizontalRiver ||
-                     map[y, x].type == ZoneType.VerticalRiver))
+                    (ZoneVault.GetZoneType(map[y, x]) == ZoneType.HorizontalRiver ||
+                     ZoneVault.GetZoneType(map[y, x]) == ZoneType.VerticalRiver))
                 {
                     continue;
                 }
@@ -690,8 +686,8 @@ public class MapManager : MonoBehaviour
                     continue;
 
                 if (map[y, x] != null &&
-                    (map[y, x].type == ZoneType.HorizontalRiver ||
-                     map[y, x].type == ZoneType.VerticalRiver))
+                    (ZoneVault.GetZoneType(map[y, x]) == ZoneType.HorizontalRiver ||
+                     ZoneVault.GetZoneType(map[y, x]) == ZoneType.VerticalRiver))
                 {
                     continue;
                 }
@@ -970,7 +966,7 @@ public class MapManager : MonoBehaviour
             ZoneData zone = map[pos.y, pos.x];
 
             return zone == null ||
-                zone.type is not (ZoneType.VerticalRiver or ZoneType.HorizontalRiver);
+                ZoneVault.GetZoneType(zone) is not (ZoneType.VerticalRiver or ZoneType.HorizontalRiver);
         }
 
         return accessibleTiles >= MinAccessibleTilesBeforeRiver;

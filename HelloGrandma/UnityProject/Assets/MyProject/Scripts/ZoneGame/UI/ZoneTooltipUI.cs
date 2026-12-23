@@ -118,9 +118,9 @@ public class ZoneTooltipUI : MonoBehaviour
 
         UpdateTooltipPosition(slotRect);
 
-        zoneName.text = zone.name;
-        zoneType.text = ZoneVault.GetZoneType(zone.type);
-        zoneDesc.text = ZoneVault.GetZoneDescription(zone.type);
+        zoneName.text = ZoneVault.GetZoneName(zone);
+        zoneType.text = ZoneVault.GetZoneType(ZoneVault.GetZoneType(zone));
+        zoneDesc.text = ZoneVault.GetZoneDescription(ZoneVault.GetZoneType(zone));
 
         UpdateChestIcon();
     }

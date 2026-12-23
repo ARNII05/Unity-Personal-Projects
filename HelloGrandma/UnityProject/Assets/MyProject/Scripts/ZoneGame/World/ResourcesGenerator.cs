@@ -188,11 +188,11 @@ public class ResourcesGenerator : MonoBehaviour
             return 0;
 
         int logsInWolfDen = map.Cast<ZoneData>()
-            .Where(zone => zone.type == ZoneType.WolfDen)
+            .Where(zone => ZoneVault.GetZoneType(zone) == ZoneType.WolfDen)
             .Sum(zone => zone.chestInventory.GetAmount(ItemType.Log));
 
         int branchesInWolfDen = map.Cast<ZoneData>()
-            .Where(zone => zone.type == ZoneType.WolfDen)
+            .Where(zone => ZoneVault.GetZoneType(zone) == ZoneType.WolfDen)
             .Sum(zone => zone.chestInventory.GetAmount(ItemType.Branch))
             + logsInWolfDen * CraftingSystem.branchesForLog;
 
@@ -218,7 +218,7 @@ public class ResourcesGenerator : MonoBehaviour
         {
             ZoneData zone = map[pos.y, pos.x];
 
-            if (zone.type == ZoneType.WolfDen && !checkWolfDen)
+            if (ZoneVault.GetZoneType(zone) == ZoneType.WolfDen && !checkWolfDen)
                 continue;
 
             foreach (var item in zone.chestInventory.Items)
@@ -287,7 +287,7 @@ public class ResourcesGenerator : MonoBehaviour
             if (!zone.chestInventory.Add(ItemType.AncientRelic, 1))
             {
                 Debug.LogError(
-                    $"Can't add ancient relic in {zone.name} " +
+                    $"Can't add ancient relic in {ZoneVault.GetZoneName(zone)} " +
                     $"({position.y + 1}, {position.x + 1})."
                 );
                 return;
@@ -297,7 +297,7 @@ public class ResourcesGenerator : MonoBehaviour
 
     private void FillRuinChest()
     {
-        ZoneData ruins = map.Cast<ZoneData>().FirstOrDefault(zone => zone.type == ZoneType.Ruins);
+        ZoneData ruins = map.Cast<ZoneData>().FirstOrDefault(zone => ZoneVault.GetZoneType(zone) == ZoneType.Ruins);
 
         if (ruins == null)
         {
@@ -455,8 +455,8 @@ public class ResourcesGenerator : MonoBehaviour
 
                 visited[next.y, next.x] = true;
 
-                bool isRiver = nextZone.type == ZoneType.VerticalRiver ||
-                               nextZone.type == ZoneType.HorizontalRiver;
+                bool isRiver = ZoneVault.GetZoneType(nextZone) == ZoneType.VerticalRiver ||
+                               ZoneVault.GetZoneType(nextZone) == ZoneType.HorizontalRiver;
 
                 if (isRiver)
                 {

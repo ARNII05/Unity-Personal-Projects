@@ -169,7 +169,7 @@ public class ChestTransferSystem : MonoBehaviour
 
         ZoneData zone = MapManager.Instance.map[position.y, position.x];
 
-        if (zone == null || zone.type != ZoneType.Ruins)
+        if (zone == null || ZoneVault.GetZoneType(zone) != ZoneType.Ruins)
             return AncientRelicsResult.InvalidInteraction;
 
         if (chestType != ChestType.Ancient)

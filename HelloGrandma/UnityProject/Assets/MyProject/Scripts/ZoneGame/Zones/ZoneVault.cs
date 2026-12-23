@@ -4,8 +4,76 @@ using UnityEngine;
 public static class ZoneVault
 {
     private static readonly Dictionary<ZoneType, GameObject> zonePrefabs = new();
+    private static readonly Dictionary<ZoneType, Sprite> zoneIcons = new();
     
     private const string ZonePrefabPath = "Prefabs/Zones/";
+    private const string ZoneIconPath = "Prefabs/ZoneIcons/";
+
+    public static ZoneType GetZoneType(ZoneData zoneData)
+    {
+        return zoneData switch
+        {
+            MomHouse => ZoneType.MomHouse,
+            Forest => ZoneType.Forest,
+            GrandmaHouse => ZoneType.GrandmaHouse,
+            Swamp => ZoneType.Swamp,
+            Village => ZoneType.Village,
+            Camp => ZoneType.Camp,
+            VerticalRiver => ZoneType.VerticalRiver,
+            HorizontalRiver => ZoneType.HorizontalRiver,
+            FlowerField => ZoneType.FlowerField,
+            Ruins => ZoneType.Ruins,
+            ForgottenCrossroads => ZoneType.ForgottenCrossroads,
+            WolfDen => ZoneType.WolfDen,
+            _ => ZoneType.None
+        };
+    }
+
+    public static string GetZoneName(ZoneData zoneData)
+    {
+        return GetZoneName(GetZoneType(zoneData));
+    }
+
+    public static string GetZoneName(ZoneType zoneType)
+    {
+        return zoneType switch
+        {
+            ZoneType.MomHouse => "Casa de la Madre",
+            ZoneType.GrandmaHouse => "Casa de la abuela",
+            ZoneType.Forest => "Bosque",
+            ZoneType.ForgottenCrossroads => "Cruce Olvidado",
+            ZoneType.FlowerField => "Campo florido",
+            ZoneType.Ruins => "Ruinas",
+            ZoneType.Swamp => "Pantano",
+            ZoneType.Village => "Pueblo",
+            ZoneType.Camp => "Campamento",
+            ZoneType.VerticalRiver or ZoneType.HorizontalRiver => "Rio",
+            ZoneType.WolfDen => "Guarida del lobo",
+            _ => "Desconocida"
+        };
+    }
+
+    public static Sprite GetZoneIcon(ZoneData zoneData)
+    {
+        return GetZoneIcon(GetZoneType(zoneData));
+    }
+
+    public static Sprite GetZoneIcon(ZoneType zoneType)
+    {
+        if (zoneIcons.TryGetValue(zoneType, out Sprite icon))
+            return icon;
+
+        string iconName = zoneType is ZoneType.VerticalRiver or ZoneType.HorizontalRiver
+            ? "River"
+            : zoneType.ToString();
+
+        icon = Resources.Load<Sprite>($"{ZoneIconPath}{iconName}");
+
+        if (icon != null)
+            zoneIcons.Add(zoneType, icon);
+
+        return icon;
+    }
 
     public static GameObject GetZonePrefab(ZoneType zoneType)
     {
