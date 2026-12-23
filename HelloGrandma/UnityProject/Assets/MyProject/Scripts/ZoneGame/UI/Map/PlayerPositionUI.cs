@@ -46,8 +46,6 @@ public class PlayerPositionUI : MonoBehaviour
         playerCoordinates.SetText("{0}, {1}", current.x + 1, current.y + 1);
 
         zoneIcon.sprite = ZoneVault.GetZoneIcon(map[current.y, current.x]);
-
-        Debug.Log($"Position panel sprite -> {zoneIcon.sprite.name}");
     }
 
     private void OnDestroy()
