@@ -262,10 +262,11 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = MapDebugTools.GoTo(map, ZoneType.WolfDen, startPos);
+                //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.Ruins, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
-                player2.NetworkMapPos.Value = MapDebugTools.GoTo(map, ZoneType.Camp, startPos);
+                player2.NetworkMapPos.Value = MapDebugTools.GoTo(map, zone => 
+                    ZoneVault.GetZoneType(zone) == ZoneType.Camp, startPos);
 
                 MapDebugTools.PrintMap(map, player1, grandmaPos);
                 CreateInitialZones();

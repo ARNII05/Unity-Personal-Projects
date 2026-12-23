@@ -1,3 +1,4 @@
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
@@ -7,19 +8,22 @@ public static class MapDebugTools
 {
     public static Vector2Int GoTo(
         ZoneData[,] map,
-        ZoneType zoneType,
+        Predicate<ZoneData> condition,
         Vector2Int initialPos)
     {
         Vector2Int nearestPosition = initialPos;
         int nearestDistance = int.MaxValue;
 
         ZoneData[] zonesDesired = map.Cast<ZoneData>()
-            .Where(z => ZoneVault.GetZoneType(z) == zoneType)
+            .Where(zone => condition(zone))
             .ToArray();
 
         foreach (ZoneData zone in zonesDesired)
         {
-            int distance = GridUtils.ManhattanDistance(zone.position, initialPos);
+            int distance = GridUtils.ManhattanDistance(
+                zone.position,
+                initialPos
+            );
 
             if (distance < nearestDistance)
             {
