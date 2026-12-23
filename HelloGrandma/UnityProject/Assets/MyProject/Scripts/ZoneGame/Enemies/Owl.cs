@@ -451,7 +451,7 @@ public class Owl : NetworkBehaviour
             );
             */
 
-            int distance = GridUtils.ManhattanDistance(pos, p1Pos);
+            int distance = GridUtils.ManhattanDistance(pos, p2Pos);
 
             int weight = distance switch
             {
