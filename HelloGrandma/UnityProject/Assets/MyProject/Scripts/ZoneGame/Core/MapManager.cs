@@ -264,8 +264,7 @@ public class MapManager : MonoBehaviour
 
                 //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.Ruins, startPos);
 
-                player1.NetworkMapPos.Value = MapDebugTools.GoTo(map, zone =>
-                    ZoneVault.GetZoneType(zone) == ZoneType.Camp, startPos);
+                player1.NetworkMapPos.Value = startPos;
                 player2.NetworkMapPos.Value = startPos;
 
                 MapDebugTools.PrintMap(map, player1, grandmaPos);
@@ -301,17 +300,15 @@ public class MapManager : MonoBehaviour
         switch (enemyType)
         {
             case EnemyType.Wolf:
-                Debug.Log("Wolf is the main enemy");
                 wolf.Init();
                 break;
 
             case EnemyType.Owl:
-                Debug.Log("Owl is the main enemy");
                 owl.Init();
                 break;
             
             default:
-                Debug.Log("Main enemy is None");
+                Debug.LogError("Main enemy is None");
                 break;
         }
     }

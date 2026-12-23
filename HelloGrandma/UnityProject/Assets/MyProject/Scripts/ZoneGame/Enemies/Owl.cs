@@ -258,6 +258,7 @@ public class Owl : NetworkBehaviour
                 continue;
             }
 
+            ResetExpansionTimer();
             isCurseActive = true;
             State.Value = OwlState.WaitingForPurification;
             cursedZonesCount.Value += generatedZones.Count;
@@ -444,14 +445,12 @@ public class Owl : NetworkBehaviour
             if (ZoneVault.GetZoneType(zone) == ZoneType.Camp)
                 continue;
 
-            /*
             int distance = Mathf.Min(
                 GridUtils.ManhattanDistance(pos, p1Pos),
                 GridUtils.ManhattanDistance(pos, p2Pos)
             );
-            */
 
-            int distance = GridUtils.ManhattanDistance(pos, p2Pos);
+            //int distance = GridUtils.ManhattanDistance(pos, p2Pos);
 
             int weight = distance switch
             {
@@ -693,7 +692,7 @@ public class Owl : NetworkBehaviour
 
                 int remaining = totalFragments - actualFragments;
 
-                int amount = Random.Range(1, Mathf.Min(remaining, 2) + 1);
+                int amount = Random.Range(Mathf.Min(2, remaining), Mathf.Min(remaining, 2) + 1);
 
                 if (!zone.chestInventory.Add(ItemType.PurificationFragment, amount))
                     continue;
