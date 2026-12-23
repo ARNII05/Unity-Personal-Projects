@@ -129,6 +129,8 @@ public class BestiaryUI : MonoBehaviour
 
     private void OnOpen()
     {
+        AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.BestiaryOpen));
+
         playerWithBestiary.SetState(PlayerState.UsingBestiary);
 
         bestiaryUI.SetActive(true);

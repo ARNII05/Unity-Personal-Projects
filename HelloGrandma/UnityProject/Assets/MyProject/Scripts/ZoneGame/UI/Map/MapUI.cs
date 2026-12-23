@@ -160,7 +160,7 @@ public class MapUI : MonoBehaviour
 
     private void OnOpen()
     {
-        AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.MapOpen));
+        AudioManager.Instance.PlaySFXSound(GameSounds.GetSFXSound(SFXType.MapOpen), 0.25f);
 
         mapPlayer.SetState(PlayerState.UsingMap);
 
