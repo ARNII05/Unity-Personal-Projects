@@ -3,7 +3,10 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
+using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.UIElements;
+using UnityEngine.WSA;
 using Random = UnityEngine.Random;
 
 public class Owl : NetworkBehaviour
@@ -168,6 +171,12 @@ public class Owl : NetworkBehaviour
                     !CampsHaveAvailableExit(expandedZones))
                     continue;
 
+                if ((expandedZones.Contains(player1.NetworkMapPos.Value) &&
+                     !CanPlayerReachAllCursedZones(player1.NetworkMapPos.Value, expandedZones)) ||
+                    (expandedZones.Contains(player2.NetworkMapPos.Value) &&
+                     !CanPlayerReachAllCursedZones(player2.NetworkMapPos.Value, expandedZones)))
+                     continue;
+
                 candidates.Add(next);
             }
         }
@@ -252,6 +261,12 @@ public class Owl : NetworkBehaviour
                 !CampsHaveAvailableExit(cursed))
                 continue;
 
+            if ((cursed.Contains(player1.NetworkMapPos.Value) &&
+                 !CanPlayerReachAllCursedZones(player1.NetworkMapPos.Value, cursed)) ||
+                (cursed.Contains(player2.NetworkMapPos.Value) &&
+                 !CanPlayerReachAllCursedZones(player2.NetworkMapPos.Value, cursed)))
+                continue;
+
             if (!DistributePurificationFragments(generatedZones))
             {
                 RemoveFragments();
@@ -298,8 +313,7 @@ public class Owl : NetworkBehaviour
             {
                 Vector2Int next = pos + DirectionUtils.GetDirectionOffset(dir);
 
-                if (next.x < 0 || next.x >= mapWidth ||
-                    next.y < 0 || next.y >= mapHeight)
+                if (BoundsUtils.IsOutOfBounds(next, mapWidth, mapHeight))
                     continue;
 
                 if (cursedZones.Contains(next))
@@ -318,6 +332,45 @@ public class Owl : NetworkBehaviour
         OnCurseStateChanged?.Invoke();
 
         UpdatePlayerCurrentZone();
+    }
+
+    private bool CanPlayerReachAllCursedZones(Vector2Int playerPos, HashSet<Vector2Int> cursedZones)
+    {
+        if (!cursedZones.Contains(playerPos))
+            return false;
+
+        Queue<Vector2Int> positionsToVisit = new();
+        positionsToVisit.Enqueue(playerPos);
+
+        HashSet<Vector2Int> visitedPositions = new() { playerPos };
+
+        while (positionsToVisit.Count > 0)
+        {
+            Vector2Int actualPos = positionsToVisit.Dequeue();
+
+            foreach (Direction direction in DirectionUtils.CardinalDirections)
+            {
+                if(map[actualPos.y, actualPos.x].blockedDirections.Contains(direction))
+                   continue;
+
+                Vector2Int? nextPos = GridUtils.GetNeighborPosition(
+                    map,
+                    actualPos,
+                    direction,
+                    zone => cursedZones.Contains(zone.position)
+                );
+
+                if (!nextPos.HasValue)
+                    continue;
+
+                if (!visitedPositions.Add(nextPos.Value))
+                    continue;
+
+                positionsToVisit.Enqueue(nextPos.Value);
+            }
+        }
+
+        return visitedPositions.Count == cursedZones.Count;
     }
 
     private bool CampsHaveAvailableExit(HashSet<Vector2Int> cursed)
@@ -732,8 +785,7 @@ public class Owl : NetworkBehaviour
                 {
                     Vector2Int next = zone + dir;
 
-                    if (next.x < 0 || next.x >= MapManager.mapWidth ||
-                        next.y < 0 || next.y >= MapManager.mapHeight ||
+                    if (BoundsUtils.IsOutOfBounds(next, mapWidth, mapHeight) ||
                         zones.Contains(next) ||
                         candidates.Contains(next))
                         continue;

@@ -14,9 +14,6 @@ public class Wolf : NetworkBehaviour
     private const int maxCountToSteal = 4;
     private const int maxItemsToSteal = 2;
 
-    private int mapWidth;
-    private int mapHeight;
-
     private float time = moveInterval;
 
     private Player player1, player2;
@@ -45,8 +42,6 @@ public class Wolf : NetworkBehaviour
     {
         wolfUI = GetComponent<WolfUI>();
         map = MapManager.Instance.map;
-        mapHeight = MapManager.mapHeight;
-        mapWidth = MapManager.mapWidth;
 
         if (IsServer)
         {
@@ -341,12 +336,17 @@ public class Wolf : NetworkBehaviour
 
         foreach (Direction direction in directions)
         {
-            Vector2Int? newPos = CanSwapZone(NetworkPosition.Value, direction);
+            Vector2Int? nextPos = GridUtils.GetNeighborPosition(
+                map,
+                NetworkPosition.Value,
+                direction,
+                zone => ZoneVault.GetZoneType(zone) != ZoneType.Camp
+            );
 
-            if (newPos == null)
+            if (nextPos.Value == null)
                 continue;
 
-            return newPos.Value;
+            return nextPos.Value;
         }
 
         Debug.LogError("Wolf has no valid movements");
@@ -387,7 +387,12 @@ public class Wolf : NetworkBehaviour
 
             foreach (Direction direction in DirectionUtils.CardinalDirections)
             {
-                Vector2Int? nextPos = CanSwapZone(position, direction);
+                Vector2Int? nextPos = GridUtils.GetNeighborPosition(
+                    map,
+                    position,
+                    direction,
+                    zone => ZoneVault.GetZoneType(zone) != ZoneType.Camp
+                );
 
                 if (nextPos == null)
                     continue;
@@ -409,40 +414,6 @@ public class Wolf : NetworkBehaviour
         Debug.LogError($"Wolf cannot find a valid path to {targetPos}.");
 
         return Direction.None;
-    }
-
-    private Vector2Int? CanSwapZone(
-        Vector2Int position,
-        Direction direction)
-    {
-        Vector2Int newPos = position;
-
-        switch (direction)
-        {
-            case Direction.North:
-                newPos.y++;
-                break;
-
-            case Direction.South:
-                newPos.y--;
-                break;
-
-            case Direction.East:
-                newPos.x++;
-                break;
-
-            case Direction.West:
-                newPos.x--;
-                break;
-        }
-
-        bool canMove = newPos.x >= 0 &&
-            newPos.x < mapWidth &&
-            newPos.y >= 0 &&
-            newPos.y < mapHeight &&
-            ZoneVault.GetZoneType(map[newPos.y, newPos.x]) != ZoneType.Camp;
-
-        return canMove ? newPos : null;
     }
    
     private Player CanMoveToPlayer()

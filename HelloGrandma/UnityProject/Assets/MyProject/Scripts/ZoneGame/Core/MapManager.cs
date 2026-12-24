@@ -1062,34 +1062,20 @@ public class MapManager : MonoBehaviour
         Vector2Int position,
         Direction direction)
     {
-        if (map[position.y, position.x].blockedDirections.Contains(direction))
+        if (map[position.y, position.x]
+            .blockedDirections.Contains(direction))
             return (false, position);
 
-        Vector2Int newPos = position;
-
-        switch (direction)
-        {
-            case Direction.North:
-                newPos.y++;
-                break;
-
-            case Direction.South:
-                newPos.y--;
-                break;
-
-            case Direction.East:
-                newPos.x++;
-                break;
-
-            case Direction.West:
-                newPos.x--;
-                break;
-        }
-
-        return (
-            !BoundsUtils.IsOutOfBounds(newPos, mapWidth, mapHeight),
-            newPos
+        Vector2Int? nextPos = GridUtils.GetNeighborPosition(
+            map,
+            position,
+            direction,
+            zone => true
         );
+
+        return nextPos.HasValue
+            ? (true, nextPos.Value)
+            : (false, position);
     }
 
     public void TeleportPlayer(Player player)
