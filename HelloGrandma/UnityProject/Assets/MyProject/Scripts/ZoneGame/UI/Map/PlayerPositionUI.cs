@@ -31,8 +31,6 @@ public class PlayerPositionUI : MonoBehaviour
         player = MapManager.Instance.GetLocalPlayer();
         map = MapManager.Instance.map;
 
-        UnsubscribeEvents();
-
         player.NetworkMapPos.OnValueChanged += UpdatePanel;
 
         UpdatePanel(
@@ -55,6 +53,9 @@ public class PlayerPositionUI : MonoBehaviour
 
     private void UnsubscribeEvents()
     {
+        if (player == null)
+            return;
+
         player.NetworkMapPos.OnValueChanged -= UpdatePanel;
     }
 }
