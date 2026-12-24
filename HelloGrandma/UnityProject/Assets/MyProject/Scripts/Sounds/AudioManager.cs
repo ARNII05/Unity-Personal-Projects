@@ -20,8 +20,8 @@ public class AudioManager : MonoBehaviour
     private const string SFX_PREF = "SFXVolume";
 
     private const float DEFAULT_MASTER_VOLUME = 100f;
-    private const float DEFAULT_SFX_VOLUME = 60f;
-    private const float DEFAULT_AMBIENCE_VOLUME = 35f;
+    private const float DEFAULT_SFX_VOLUME = 15f;
+    private const float DEFAULT_AMBIENCE_VOLUME = 20f;
 
     private void Awake()
     {
