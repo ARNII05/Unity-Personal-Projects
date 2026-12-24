@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1065004564192017018}
   - component: {fileID: 4276838961190471755}
-  - component: {fileID: 1223628454130113943}
+  - component: {fileID: 7130385324098961278}
   m_Layer: 0
   m_Name: Tree_2 (4)
   m_TagString: Untagged
@@ -92,8 +92,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &1223628454130113943
-BoxCollider2D:
+--- !u!70 &7130385324098961278
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -126,18 +126,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.00000047683716, y: 0}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &63403145306463301
 GameObject:
   m_ObjectHideFlags: 0
@@ -274,7 +265,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3705833854558816394}
   - component: {fileID: 6451633731021049069}
-  - component: {fileID: 7737898490341965904}
+  - component: {fileID: 5559694196456019814}
   m_Layer: 0
   m_Name: Tree_3 (12)
   m_TagString: Untagged
@@ -356,8 +347,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &7737898490341965904
-BoxCollider2D:
+--- !u!70 &5559694196456019814
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -390,18 +381,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.00000047683716, y: 0.00000047683716}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &299238793579570617
 GameObject:
   m_ObjectHideFlags: 0
@@ -503,7 +485,7 @@ GameObject:
   m_Component:
   - component: {fileID: 710573675729488818}
   - component: {fileID: 2469787845367755799}
-  - component: {fileID: 5996840153555524502}
+  - component: {fileID: 7580964494781546881}
   m_Layer: 0
   m_Name: Tree_2 (13)
   m_TagString: Untagged
@@ -585,8 +567,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &5996840153555524502
-BoxCollider2D:
+--- !u!70 &7580964494781546881
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -620,17 +602,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &371180443800566031
 GameObject:
   m_ObjectHideFlags: 0
@@ -673,8 +646,8 @@ GameObject:
   m_Component:
   - component: {fileID: 2567297978387322943}
   - component: {fileID: 7387217520016239791}
-  - component: {fileID: 6514161349238018920}
   - component: {fileID: 1006471671421376738}
+  - component: {fileID: 462378486913332131}
   m_Layer: 0
   m_Name: Tree_3 (9)
   m_TagString: Untagged
@@ -756,52 +729,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &6514161349238018920
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 392993856310983252}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
 --- !u!61 &1006471671421376738
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -848,6 +775,43 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.75, y: 2}
   m_EdgeRadius: 0
+--- !u!70 &462378486913332131
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 392993856310983252}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: -0.0000009536743, y: 0}
+  m_Size: {x: 1.75, y: 2}
+  m_Direction: 0
 --- !u!1 &511641429057657071
 GameObject:
   m_ObjectHideFlags: 0
@@ -1012,7 +976,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4775224019357789871}
   - component: {fileID: 1033574505007821022}
-  - component: {fileID: 3012040365232994240}
+  - component: {fileID: 7951969006332704074}
   m_Layer: 0
   m_Name: Tree_2 (21)
   m_TagString: Untagged
@@ -1094,8 +1058,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3012040365232994240
-BoxCollider2D:
+--- !u!70 &7951969006332704074
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1128,18 +1092,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.00000047683716, y: 0.00000047683716}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &680376268293501788
 GameObject:
   m_ObjectHideFlags: 0
@@ -1214,7 +1169,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6221982740385337674}
   - component: {fileID: 2031218621378686703}
-  - component: {fileID: 1532359016360576587}
+  - component: {fileID: 5360418393523425531}
   m_Layer: 0
   m_Name: Tree_2 (20)
   m_TagString: Untagged
@@ -1296,8 +1251,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &1532359016360576587
-BoxCollider2D:
+--- !u!70 &5360418393523425531
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1330,18 +1285,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.00000047683716, y: 0}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &813755678170568983
 GameObject:
   m_ObjectHideFlags: 0
@@ -5987,8 +5933,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5826491916167309033}
   - component: {fileID: 830138268154146469}
-  - component: {fileID: 5026232383004148935}
-  - component: {fileID: 4706975237737823107}
+  - component: {fileID: 5345775088964769364}
   m_Layer: 0
   m_Name: Tree_2 (1)
   m_TagString: Untagged
@@ -6070,8 +6015,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &5026232383004148935
-BoxCollider2D:
+--- !u!70 &5345775088964769364
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6104,64 +6049,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.000000059604645, y: -0.00000023841858}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
---- !u!61 &4706975237737823107
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1563153278192358659}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &1645414336100117210
 GameObject:
   m_ObjectHideFlags: 0
@@ -6172,7 +6062,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3356040141280302017}
   - component: {fileID: 244357793538972498}
-  - component: {fileID: 8051655529360757990}
+  - component: {fileID: 4253014949364718294}
   m_Layer: 0
   m_Name: Tree_2 (8)
   m_TagString: Untagged
@@ -6254,8 +6144,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8051655529360757990
-BoxCollider2D:
+--- !u!70 &4253014949364718294
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6288,18 +6178,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.31592846}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.5625, y: 1.2236118}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1.5625, y: 1.8554688}
+  m_Direction: 0
 --- !u!1 &1711335590867141593
 GameObject:
   m_ObjectHideFlags: 0
@@ -6310,7 +6191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6795458694381520372}
   - component: {fileID: 6102696383547208451}
-  - component: {fileID: 3281868189921785115}
+  - component: {fileID: 1209284952814990757}
   m_Layer: 0
   m_Name: Tree_2 (2)
   m_TagString: Untagged
@@ -6392,8 +6273,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3281868189921785115
-BoxCollider2D:
+--- !u!70 &1209284952814990757
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -6426,18 +6307,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0, y: -0.00000011920929}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &1810322613486063663
 GameObject:
   m_ObjectHideFlags: 0
@@ -7237,7 +7109,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5721606710566403741}
   - component: {fileID: 6228606446343367862}
-  - component: {fileID: 1028880758526230298}
+  - component: {fileID: 413931624078427585}
   m_Layer: 0
   m_Name: Tree_2 (3)
   m_TagString: Untagged
@@ -7319,8 +7191,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &1028880758526230298
-BoxCollider2D:
+--- !u!70 &413931624078427585
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -7354,17 +7226,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &3306171876226585878
 GameObject:
   m_ObjectHideFlags: 0
@@ -7375,7 +7238,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1173409736463174480}
   - component: {fileID: 1698468042606357422}
-  - component: {fileID: 4879359560331862342}
+  - component: {fileID: 5003251290597765398}
   m_Layer: 0
   m_Name: Tree_2 (11)
   m_TagString: Untagged
@@ -7457,8 +7320,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &4879359560331862342
-BoxCollider2D:
+--- !u!70 &5003251290597765398
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -7491,18 +7354,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.18666822}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.5625, y: 1.4821323}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0, y: -0.00000011920929}
+  m_Size: {x: 1.5625, y: 1.8554688}
+  m_Direction: 0
 --- !u!1 &3314919033333637185
 GameObject:
   m_ObjectHideFlags: 0
@@ -7513,8 +7367,7 @@ GameObject:
   m_Component:
   - component: {fileID: 364529561340048490}
   - component: {fileID: 5498410304384937130}
-  - component: {fileID: 4884462111413590622}
-  - component: {fileID: 8350011220496814940}
+  - component: {fileID: 6276563854101179519}
   m_Layer: 0
   m_Name: Tree_3 (16)
   m_TagString: Untagged
@@ -7596,8 +7449,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &4884462111413590622
-BoxCollider2D:
+--- !u!70 &6276563854101179519
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -7630,64 +7483,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: -0.0000009536743, y: 0}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
---- !u!61 &8350011220496814940
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3314919033333637185}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &3331274544275543020
 GameObject:
   m_ObjectHideFlags: 0
@@ -7698,7 +7496,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6605481974284575587}
   - component: {fileID: 4698303830098626185}
-  - component: {fileID: 6295991686042147815}
+  - component: {fileID: 8953070908911061858}
   m_Layer: 0
   m_Name: Tree_3 (8)
   m_TagString: Untagged
@@ -7780,8 +7578,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &6295991686042147815
-BoxCollider2D:
+--- !u!70 &8953070908911061858
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -7814,18 +7612,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0, y: 0.00000023841858}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &3343789272520341242
 GameObject:
   m_ObjectHideFlags: 0
@@ -8096,8 +7885,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2183677469946929959}
   - component: {fileID: 7982177152652876294}
-  - component: {fileID: 5150361609988091275}
-  - component: {fileID: 7575934288692038160}
+  - component: {fileID: 4876543874365134628}
   m_Layer: 0
   m_Name: Tree_3 (19)
   m_TagString: Untagged
@@ -8179,8 +7967,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &5150361609988091275
-BoxCollider2D:
+--- !u!70 &4876543874365134628
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8213,64 +8001,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0, y: -0.0000009536743}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
---- !u!61 &7575934288692038160
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3733521676759469933}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &3756608678704184150
 GameObject:
   m_ObjectHideFlags: 0
@@ -8281,8 +8014,8 @@ GameObject:
   m_Component:
   - component: {fileID: 3582217120817227253}
   - component: {fileID: 6311939696388491096}
-  - component: {fileID: 3703141449861834131}
   - component: {fileID: 4871937221359222971}
+  - component: {fileID: 4303016544692067683}
   m_Layer: 0
   m_Name: Tree_3 (13)
   m_TagString: Untagged
@@ -8364,52 +8097,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3703141449861834131
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3756608678704184150}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
 --- !u!61 &4871937221359222971
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -8456,6 +8143,43 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.75, y: 2}
   m_EdgeRadius: 0
+--- !u!70 &4303016544692067683
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3756608678704184150}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: -0.00000023841858}
+  m_Size: {x: 1.75, y: 2}
+  m_Direction: 0
 --- !u!1 &3838463263006969563
 GameObject:
   m_ObjectHideFlags: 0
@@ -8592,7 +8316,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5920913842818038527}
   - component: {fileID: 5490581960572214709}
-  - component: {fileID: 7119683403941312433}
+  - component: {fileID: 7605822711958513943}
   m_Layer: 0
   m_Name: Tree_2 (14)
   m_TagString: Untagged
@@ -8674,8 +8398,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &7119683403941312433
-BoxCollider2D:
+--- !u!70 &7605822711958513943
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -8708,18 +8432,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: -0.0000009536743, y: 0}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &4299571333759697545
 GameObject:
   m_ObjectHideFlags: 0
@@ -9023,8 +8738,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5460719910086343920}
   - component: {fileID: 7011382363199076662}
-  - component: {fileID: 1140704827657620233}
-  - component: {fileID: 3757328486425647906}
+  - component: {fileID: 8340269054349153073}
   m_Layer: 0
   m_Name: Tree_3 (17)
   m_TagString: Untagged
@@ -9106,8 +8820,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &1140704827657620233
-BoxCollider2D:
+--- !u!70 &8340269054349153073
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9140,64 +8854,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.00000047683716, y: -0.0000009536743}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
---- !u!61 &3757328486425647906
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4491412005833120600}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &4621258127231344822
 GameObject:
   m_ObjectHideFlags: 0
@@ -9412,8 +9071,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3873589630958866158}
   - component: {fileID: 6729720019637983266}
-  - component: {fileID: 8334104828266272586}
-  - component: {fileID: 727265990158518200}
+  - component: {fileID: 1086619766912370970}
   m_Layer: 0
   m_Name: Tree_3 (18)
   m_TagString: Untagged
@@ -9495,8 +9153,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8334104828266272586
-BoxCollider2D:
+--- !u!70 &1086619766912370970
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9529,64 +9187,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0, y: -0.00000047683716}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
---- !u!61 &727265990158518200
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4819754876467031440}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &4831586153324583609
 GameObject:
   m_ObjectHideFlags: 0
@@ -9597,7 +9200,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8426388298803563871}
   - component: {fileID: 7162429155072942041}
-  - component: {fileID: 4456920316392161464}
+  - component: {fileID: 6960599785314941839}
   m_Layer: 0
   m_Name: Tree_2 (19)
   m_TagString: Untagged
@@ -9679,8 +9282,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &4456920316392161464
-BoxCollider2D:
+--- !u!70 &6960599785314941839
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9713,18 +9316,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0, y: 0.00000047683716}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &4849176839061178067
 GameObject:
   m_ObjectHideFlags: 0
@@ -9735,7 +9329,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8043256108502462292}
   - component: {fileID: 5690165589569662439}
-  - component: {fileID: 2589024682694850077}
+  - component: {fileID: 2572586418174453193}
   m_Layer: 0
   m_Name: Tree_2 (18)
   m_TagString: Untagged
@@ -9817,8 +9411,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &2589024682694850077
-BoxCollider2D:
+--- !u!70 &2572586418174453193
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9852,17 +9446,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &4866190239697226074
 GameObject:
   m_ObjectHideFlags: 0
@@ -10055,7 +9640,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2526260280857714379}
   - component: {fileID: 3625477627076014455}
-  - component: {fileID: 3245967591200143551}
+  - component: {fileID: 6527198113096128420}
   m_Layer: 0
   m_Name: Tree_2 (16)
   m_TagString: Untagged
@@ -10137,8 +9722,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3245967591200143551
-BoxCollider2D:
+--- !u!70 &6527198113096128420
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -10172,17 +9757,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &5199698230363356976
 GameObject:
   m_ObjectHideFlags: 0
@@ -10193,8 +9769,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1887644524906660300}
   - component: {fileID: 4153253410027460739}
-  - component: {fileID: 4499697613774179968}
   - component: {fileID: 766006510246473419}
+  - component: {fileID: 7804857715498981940}
   m_Layer: 0
   m_Name: Tree_3 (14)
   m_TagString: Untagged
@@ -10276,52 +9852,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &4499697613774179968
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5199698230363356976}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
 --- !u!61 &766006510246473419
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -10368,6 +9898,43 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.75, y: 2}
   m_EdgeRadius: 0
+--- !u!70 &7804857715498981940
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5199698230363356976}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0}
+  m_Size: {x: 1.75, y: 2}
+  m_Direction: 0
 --- !u!1 &5365014923795213479
 GameObject:
   m_ObjectHideFlags: 0
@@ -10592,7 +10159,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7718763500606439329}
   - component: {fileID: 5384569823689672238}
-  - component: {fileID: 5060472699831312074}
+  - component: {fileID: 5496416968125455253}
   m_Layer: 0
   m_Name: Tree_2 (9)
   m_TagString: Untagged
@@ -10674,8 +10241,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &5060472699831312074
-BoxCollider2D:
+--- !u!70 &5496416968125455253
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -10708,18 +10275,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0, y: -0.00000047683716}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &5700478393017943968
 GameObject:
   m_ObjectHideFlags: 0
@@ -11019,7 +10577,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8944484877239764051}
   - component: {fileID: 5314818286444920597}
-  - component: {fileID: 8941028783989989827}
+  - component: {fileID: 6332032797617622362}
   m_Layer: 0
   m_Name: Tree_3 (20)
   m_TagString: Untagged
@@ -11101,8 +10659,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8941028783989989827
-BoxCollider2D:
+--- !u!70 &6332032797617622362
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -11135,18 +10693,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: -0.0000019073486, y: 0}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &6173410365787154597
 GameObject:
   m_ObjectHideFlags: 0
@@ -11796,7 +11345,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5885523048961009526}
   - component: {fileID: 6165714131249058348}
-  - component: {fileID: 9116530231945701632}
+  - component: {fileID: 8586798779706352282}
   m_Layer: 0
   m_Name: Tree_2 (6)
   m_TagString: Untagged
@@ -11878,8 +11427,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &9116530231945701632
-BoxCollider2D:
+--- !u!70 &8586798779706352282
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -11912,18 +11461,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.31592846}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.5625, y: 1.2236118}
-  m_EdgeRadius: 0
+  m_Offset: {x: -0.0000009536743, y: -0.00000023841858}
+  m_Size: {x: 1.5625, y: 1.8554688}
+  m_Direction: 0
 --- !u!1 &7017618468705687172
 GameObject:
   m_ObjectHideFlags: 0
@@ -12179,7 +11719,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6312508540424115964}
   - component: {fileID: 8797607492197340084}
-  - component: {fileID: 463052760485494927}
+  - component: {fileID: 8795208303887530868}
   m_Layer: 0
   m_Name: Tree_2 (15)
   m_TagString: Untagged
@@ -12261,8 +11801,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &463052760485494927
-BoxCollider2D:
+--- !u!70 &8795208303887530868
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -12296,17 +11836,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &7383811505605652675
 GameObject:
   m_ObjectHideFlags: 0
@@ -12774,7 +12305,7 @@ GameObject:
   m_Component:
   - component: {fileID: 6530844617133080637}
   - component: {fileID: 1773224419351181745}
-  - component: {fileID: 3266344814396678770}
+  - component: {fileID: 2266021056245869900}
   m_Layer: 0
   m_Name: Tree_3 (21)
   m_TagString: Untagged
@@ -12856,8 +12387,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3266344814396678770
-BoxCollider2D:
+--- !u!70 &2266021056245869900
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -12890,18 +12421,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.00000047683716, y: 0}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &8024561599889809503
 GameObject:
   m_ObjectHideFlags: 0
@@ -12944,7 +12466,7 @@ GameObject:
   m_Component:
   - component: {fileID: 567360699651579251}
   - component: {fileID: 4447373719160775525}
-  - component: {fileID: 7135170886135297355}
+  - component: {fileID: 7581098679784158026}
   m_Layer: 0
   m_Name: Tree_3 (10)
   m_TagString: Untagged
@@ -13026,8 +12548,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &7135170886135297355
-BoxCollider2D:
+--- !u!70 &7581098679784158026
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -13061,17 +12583,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &8055999650187557648
 GameObject:
   m_ObjectHideFlags: 0
@@ -13496,7 +13009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 290738025103609327}
   - component: {fileID: 3740420504784056431}
-  - component: {fileID: 7580553203303428229}
+  - component: {fileID: 6416733265956360988}
   m_Layer: 0
   m_Name: Tree_2 (12)
   m_TagString: Untagged
@@ -13578,8 +13091,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &7580553203303428229
-BoxCollider2D:
+--- !u!70 &6416733265956360988
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -13612,18 +13125,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.000000059604645, y: 0}
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &8380944849006109055
 GameObject:
   m_ObjectHideFlags: 0
@@ -13757,8 +13261,8 @@ GameObject:
   m_Component:
   - component: {fileID: 742095090704397931}
   - component: {fileID: 820191764707698588}
-  - component: {fileID: 1595298918185866024}
   - component: {fileID: 8479649666662099935}
+  - component: {fileID: 5111270006449524456}
   m_Layer: 0
   m_Name: Tree_3 (15)
   m_TagString: Untagged
@@ -13840,52 +13344,6 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &1595298918185866024
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8591837721809426929}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
 --- !u!61 &8479649666662099935
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -13932,6 +13390,43 @@ BoxCollider2D:
   m_AutoTiling: 0
   m_Size: {x: 1.75, y: 2}
   m_EdgeRadius: 0
+--- !u!70 &5111270006449524456
+CapsuleCollider2D:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8591837721809426929}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Density: 1
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_ForceSendLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ForceReceiveLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_ContactCaptureLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_CallbackLayers:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  m_IsTrigger: 0
+  m_UsedByEffector: 0
+  m_CompositeOperation: 0
+  m_CompositeOrder: 0
+  m_Offset: {x: 0, y: 0.00000023841858}
+  m_Size: {x: 1.75, y: 2}
+  m_Direction: 0
 --- !u!1 &8724669269326534556
 GameObject:
   m_ObjectHideFlags: 0
@@ -14020,7 +13515,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7756789139747823270}
   - component: {fileID: 732980222305523993}
-  - component: {fileID: 3980743514062535309}
+  - component: {fileID: 5222343508763152557}
   m_Layer: 0
   m_Name: Tree_2 (7)
   m_TagString: Untagged
@@ -14102,8 +13597,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3980743514062535309
-BoxCollider2D:
+--- !u!70 &5222343508763152557
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -14136,18 +13631,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.18666822}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.5625, y: 1.4821323}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0, y: 0.00000023841858}
+  m_Size: {x: 1.5625, y: 1.8554688}
+  m_Direction: 0
 --- !u!1 &8767164760098427760
 GameObject:
   m_ObjectHideFlags: 0
@@ -14344,8 +13830,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5329733626467699885}
   - component: {fileID: 942818099753387464}
-  - component: {fileID: 8230650689834771839}
-  - component: {fileID: 7843143870166174685}
+  - component: {fileID: 8715328659179765653}
   m_Layer: 0
   m_Name: Tree_3 (7)
   m_TagString: Untagged
@@ -14427,8 +13912,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8230650689834771839
-BoxCollider2D:
+--- !u!70 &8715328659179765653
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -14461,64 +13946,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0, y: -0.00000023841858}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
---- !u!61 &7843143870166174685
-BoxCollider2D:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8901059067651052392}
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Density: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_ForceSendLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ForceReceiveLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_ContactCaptureLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_CallbackLayers:
-    serializedVersion: 2
-    m_Bits: 4294967295
-  m_IsTrigger: 0
-  m_UsedByEffector: 0
-  m_CompositeOperation: 0
-  m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &8945574141090566536
 GameObject:
   m_ObjectHideFlags: 0
@@ -14620,7 +14050,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2537772325335899680}
   - component: {fileID: 3327065822850647242}
-  - component: {fileID: 2243851413524629666}
+  - component: {fileID: 7291144791586141464}
   m_Layer: 0
   m_Name: Tree_2 (17)
   m_TagString: Untagged
@@ -14702,8 +14132,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &2243851413524629666
-BoxCollider2D:
+--- !u!70 &7291144791586141464
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -14737,17 +14167,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &9043303014449886258
 GameObject:
   m_ObjectHideFlags: 0

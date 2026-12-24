@@ -684,7 +684,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7449463367214467993}
   - component: {fileID: 9124011801037747199}
-  - component: {fileID: 4476820043498839554}
+  - component: {fileID: 1739872596898873187}
   m_Layer: 0
   m_Name: Tree_2 (2)
   m_TagString: Untagged
@@ -766,8 +766,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &4476820043498839554
-BoxCollider2D:
+--- !u!70 &1739872596898873187
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -801,17 +801,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.5625, y: 1.8554688}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &472037663406164354
 GameObject:
   m_ObjectHideFlags: 0
