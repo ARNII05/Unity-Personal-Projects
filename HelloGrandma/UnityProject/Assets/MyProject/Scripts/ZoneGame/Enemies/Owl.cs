@@ -3,10 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
-using UnityEditor.Experimental.GraphView;
 using UnityEngine;
-using UnityEngine.UIElements;
-using UnityEngine.WSA;
 using Random = UnityEngine.Random;
 
 public class Owl : NetworkBehaviour
@@ -102,12 +99,14 @@ public class Owl : NetworkBehaviour
         if (isCurseActive)
         {
             expansionTime -= Time.deltaTime;
-            
-            if (expansionTime <= 0)
+
+            if (expansionTime <= 0 &&
+                player1.State.Value != PlayerState.Transitioning &&
+                player2.State.Value != PlayerState.Transitioning)
             {
                 AddNewCursedZone();
             }
-            
+
             return;
         }
 
@@ -172,9 +171,9 @@ public class Owl : NetworkBehaviour
                     continue;
 
                 if ((expandedZones.Contains(player1.NetworkMapPos.Value) &&
-                     !CanPlayerReachAllCursedZones(player1.NetworkMapPos.Value, expandedZones)) ||
+                     !CanPlayerReachAllCursedZones(player1.NetworkMapPos.Value, expandedZones, next)) ||
                     (expandedZones.Contains(player2.NetworkMapPos.Value) &&
-                     !CanPlayerReachAllCursedZones(player2.NetworkMapPos.Value, expandedZones)))
+                     !CanPlayerReachAllCursedZones(player2.NetworkMapPos.Value, expandedZones, next)))
                      continue;
 
                 candidates.Add(next);
@@ -334,7 +333,10 @@ public class Owl : NetworkBehaviour
         UpdatePlayerCurrentZone();
     }
 
-    private bool CanPlayerReachAllCursedZones(Vector2Int playerPos, HashSet<Vector2Int> cursedZones)
+    private bool CanPlayerReachAllCursedZones(
+        Vector2Int playerPos,
+        HashSet<Vector2Int> cursedZones,
+        Vector2Int? pendingCursedZone = null)
     {
         if (!cursedZones.Contains(playerPos))
             return false;
@@ -350,9 +352,6 @@ public class Owl : NetworkBehaviour
 
             foreach (Direction direction in DirectionUtils.CardinalDirections)
             {
-                if(map[actualPos.y, actualPos.x].blockedDirections.Contains(direction))
-                   continue;
-
                 Vector2Int? nextPos = GridUtils.GetNeighborPosition(
                     map,
                     actualPos,
@@ -361,6 +360,20 @@ public class Owl : NetworkBehaviour
                 );
 
                 if (!nextPos.HasValue)
+                    continue;
+
+                bool connectionWillBeOpened =
+                    pendingCursedZone.HasValue &&
+                    (
+                        (actualPos == pendingCursedZone.Value &&
+                         cursedZones.Contains(nextPos.Value)) ||
+
+                        (nextPos.Value == pendingCursedZone.Value &&
+                         cursedZones.Contains(actualPos))
+                    );
+
+                if (!connectionWillBeOpened &&
+                    map[actualPos.y, actualPos.x].blockedDirections.Contains(direction))
                     continue;
 
                 if (!visitedPositions.Add(nextPos.Value))
