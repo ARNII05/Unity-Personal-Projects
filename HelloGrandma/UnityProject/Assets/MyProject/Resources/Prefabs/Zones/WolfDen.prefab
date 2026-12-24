@@ -909,7 +909,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1824240761833781182}
   - component: {fileID: 5245063558633209023}
-  - component: {fileID: 5613628176533540112}
+  - component: {fileID: 2063296604759694943}
   m_Layer: 0
   m_Name: Tree_3 (3)
   m_TagString: Untagged
@@ -991,8 +991,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &5613628176533540112
-BoxCollider2D:
+--- !u!70 &2063296604759694943
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -1026,17 +1026,8 @@ BoxCollider2D:
   m_CompositeOperation: 0
   m_CompositeOrder: 0
   m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &1564251887716179412
 GameObject:
   m_ObjectHideFlags: 0
@@ -2062,7 +2053,7 @@ GameObject:
   m_Component:
   - component: {fileID: 270967900410962586}
   - component: {fileID: 1419012655314499793}
-  - component: {fileID: 8450761903697173677}
+  - component: {fileID: 6157615689011966210}
   m_Layer: 0
   m_Name: Tree_3 (2)
   m_TagString: Untagged
@@ -2144,8 +2135,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8450761903697173677
-BoxCollider2D:
+--- !u!70 &6157615689011966210
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -2178,18 +2169,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: 0}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
+  m_Offset: {x: 0.00000017881393, y: -0.00000023841858}
   m_Size: {x: 1.75, y: 2}
-  m_EdgeRadius: 0
+  m_Direction: 0
 --- !u!1 &2867772842441729260
 GameObject:
   m_ObjectHideFlags: 0

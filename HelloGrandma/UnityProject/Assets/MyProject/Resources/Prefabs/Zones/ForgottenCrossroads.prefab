@@ -9449,7 +9449,7 @@ GameObject:
   m_Component:
   - component: {fileID: 804931273874765679}
   - component: {fileID: 4393129274476290665}
-  - component: {fileID: 8610803885939423756}
+  - component: {fileID: 2431474002766971864}
   m_Layer: 0
   m_Name: Tree_3 (11)
   m_TagString: Untagged
@@ -9531,8 +9531,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &8610803885939423756
-BoxCollider2D:
+--- !u!70 &2431474002766971864
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -9565,18 +9565,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.2829749}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.75, y: 2}
-    newSize: {x: 0.875, y: 1}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.75, y: 1.4340502}
-  m_EdgeRadius: 0
+  m_Offset: {x: 0.00000023841858, y: 0}
+  m_Size: {x: 1.75, y: 2}
+  m_Direction: 0
 --- !u!1 &3444970351125433349
 GameObject:
   m_ObjectHideFlags: 0
@@ -12417,7 +12408,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5930453896228670237}
   - component: {fileID: 31952042262407725}
-  - component: {fileID: 3113054178807934544}
+  - component: {fileID: 5797421114185473462}
   m_Layer: 0
   m_Name: Tree_2 (5)
   m_TagString: Untagged
@@ -12499,8 +12490,8 @@ SpriteRenderer:
   m_SpriteTileMode: 0
   m_WasSpriteAssigned: 1
   m_SpriteSortPoint: 0
---- !u!61 &3113054178807934544
-BoxCollider2D:
+--- !u!70 &5797421114185473462
+CapsuleCollider2D:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
@@ -12533,18 +12524,9 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.31592846}
-  m_SpriteTilingProperty:
-    border: {x: 0, y: 0, z: 0, w: 0}
-    pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.5625, y: 1.8554688}
-    newSize: {x: 0.78125, y: 0.9277344}
-    adaptiveTilingThreshold: 0.5
-    drawMode: 0
-    adaptiveTiling: 0
-  m_AutoTiling: 0
-  m_Size: {x: 1.5625, y: 1.2236118}
-  m_EdgeRadius: 0
+  m_Offset: {x: -0.0000009536743, y: -0.00000023841858}
+  m_Size: {x: 1.5625, y: 1.8554688}
+  m_Direction: 0
 --- !u!1 &5352222415623714504
 GameObject:
   m_ObjectHideFlags: 0
