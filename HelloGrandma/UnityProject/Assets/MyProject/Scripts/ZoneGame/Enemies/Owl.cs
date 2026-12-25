@@ -66,8 +66,6 @@ public class Owl : NetworkBehaviour
         {
             players.Add(MapManager.instance.Player1);
             players.Add(MapManager.instance.Player2);
-            //player1 = MapManager.Instance.Player1;
-            //player2 = MapManager.Instance.Player2;
 
             readyToMove = true;
             ResetCurseTimer();
@@ -428,7 +426,7 @@ public class Owl : NetworkBehaviour
 
     private IEnumerator ClearCurseByAmulet()
     {
-        if (!players.All(player => CanPurify(player)))
+        if (!players.Any(player => CanPurify(player)))
             yield break;
 
         yield return new WaitForSeconds(5f);
@@ -674,7 +672,7 @@ public class Owl : NetworkBehaviour
         List<ItemType> items,
         List<int> amounts)
     {
-        players[1].SyncChestItemsRpc(
+        players[0].SyncChestItemsRpc(
             positions.ToArray(),
             items.ToArray(),
             amounts.ToArray()
