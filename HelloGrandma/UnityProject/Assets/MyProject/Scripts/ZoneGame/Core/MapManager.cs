@@ -210,11 +210,8 @@ public class MapManager : MonoBehaviour
         Random.State previousState = Random.state;
 
         Random.InitState(MapSeed);
-
+        
         Debug.Log($"Map Seed: {MapSeed}");
-        Debug.Log(
-            $"Configured Enemy: {enemyType}"
-        );
 
         try
         {
@@ -617,8 +614,6 @@ public class MapManager : MonoBehaviour
 
         foreach (var pos in forgottenCrossroadsPositions)
             SetZoneAt(pos, new ForgottenCrossroads());
-
-        Debug.Log($"Se han colocado {forgottenCrossroadsPositions.Count} zonas del Cruce Olvidado de {maxZones} máximas disponibles");
     }
 
     private void PutWolfDenPos(Vector2Int startPos, Vector2Int grandmaPos)
@@ -855,7 +850,6 @@ public class MapManager : MonoBehaviour
                 foreach (var pos in campsPos)
                     SetZoneAt(pos, new Camp());
 
-                Debug.Log($"Se han colocado {maxCamps} campamentos al intento {attempt}");
                 return;
             }
         }
