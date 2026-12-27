@@ -36,12 +36,13 @@ public class River : MonoBehaviour
         {
             originalColors[i] = bridgeRenderers[i].color;
         }
+
+        map = MapManager.Instance.map;
     }
 
     public void Init(Vector2Int mapPosition)
     {
         this.mapPosition = mapPosition;
-        map = MapManager.Instance.map;
 
         isBridged = map[mapPosition.y, mapPosition.x].riverBridged;
 
