@@ -264,7 +264,7 @@ public class MapManager : MonoBehaviour
                 player1.NetworkMapPos.Value = startPos;
                 player2.NetworkMapPos.Value = startPos;
 
-                MapDebugTools.PrintMap(map, player1, grandmaPos);
+                //MapDebugTools.PrintMap(map, player1, grandmaPos);
                 CreateInitialZones();
                 IsMapReady = true;
                 SendMapToClient();
@@ -414,7 +414,7 @@ public class MapManager : MonoBehaviour
 
         IsMapReady = true;
 
-        MapDebugTools.PrintMap(map, player1, grandmaPos);
+        //MapDebugTools.PrintMap(map, player1, grandmaPos);
     }
 
     private void InitPlayersInfo()
