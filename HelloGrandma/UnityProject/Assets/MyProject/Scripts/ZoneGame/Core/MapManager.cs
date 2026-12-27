@@ -259,12 +259,12 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.Ruins, startPos);
+                startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.Swamp, startPos);
 
                 player1.NetworkMapPos.Value = startPos;
                 player2.NetworkMapPos.Value = startPos;
 
-                //MapDebugTools.PrintMap(map, player1, grandmaPos);
+                MapDebugTools.PrintMap(map, player1, grandmaPos);
                 CreateInitialZones();
                 IsMapReady = true;
                 SendMapToClient();

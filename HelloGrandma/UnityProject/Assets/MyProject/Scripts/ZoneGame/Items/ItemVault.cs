@@ -36,7 +36,6 @@ public static class ItemVault
             ItemType.Bouquet => "Ramo de Flores",
             ItemType.Log => "Tronco",
             ItemType.PurificationFragment => "Fragmento de Purificación",
-            ItemType.PurificationAmulet => "Amuleto de Purificación",
             ItemType.RunicKey => "Llave rúnica",
             ItemType.AncestralTalisman => "Talismán Ancestral",
             ItemType.Bestiary => "Libro de las Bestias",
@@ -59,7 +58,6 @@ public static class ItemVault
             ItemType.Meat => "Sirve para distraer al lobo y evitar que te robe otros objetos",
             ItemType.Bouquet => "Un ramo de flores para entregárselo a la abuela.",
             ItemType.PurificationFragment => "Un fragmento extraño para poder fabricar el Amuleto de Purificación",
-            ItemType.PurificationAmulet => "Un amuleto para poder purificar la maldición del búho",
             ItemType.RunicKey => "Una antigua llave mágica capaz de romper una barrera de rocas malditas.",
             ItemType.AncestralTalisman => $"{GetBuffValue(itemType, BuffApplierType.Owl)}% de probabilidad de purificar la maldición del búho automáticamente.",
             ItemType.Log => "Permite cruzar los ríos.",
@@ -85,7 +83,6 @@ public static class ItemVault
             ItemType.Bouquet => "Objeto de misión",
             ItemType.Log => "Recurso de fabricación",
             ItemType.PurificationFragment => "Recurso de fabricación",
-            ItemType.PurificationAmulet => "Objeto de purificación",
             ItemType.RunicKey => "Objeto de purificación",
             ItemType.Bestiary => "Objeto de ayuda",
             ItemType.Map => "Objeto de ayuda",
@@ -209,7 +206,6 @@ public enum ItemType
     AgilityPotion,
     LuckPotion,
     PurificationFragment,
-    PurificationAmulet,
     RunicKey,
     AncestralTalisman
 }
