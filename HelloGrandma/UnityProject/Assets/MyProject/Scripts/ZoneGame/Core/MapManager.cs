@@ -1092,7 +1092,10 @@ public class MapManager : MonoBehaviour
         if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
         {
             networkTransform.Teleport(target, player.transform.rotation, player.transform.localScale);
-        }
+            Debug.Log($"[ENTRY] Target: {target} | " +
+              $"Actual: {player.transform.position} | " +
+              $"IsServer: {player.IsServer}");
+            }
         else
         {
             player.transform.position = target;
