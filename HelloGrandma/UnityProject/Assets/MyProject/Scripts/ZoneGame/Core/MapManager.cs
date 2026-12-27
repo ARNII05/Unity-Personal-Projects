@@ -827,7 +827,10 @@ public class MapManager : MonoBehaviour
 
                 foreach (var position in campsPos)
                 {
-                    int distance = GridUtils.ManhattanDistance(position, actualPos);
+                    int distance = GridUtils.ManhattanDistance(
+                        position,
+                        actualPos
+                    );
 
                     if (distance < minDistance)
                     {
@@ -854,7 +857,7 @@ public class MapManager : MonoBehaviour
             }
         }
 
-        Debug.LogWarning("No se ha encontrado una distribución válida de campamentos.");
+        Debug.LogWarning("Could not find a valid camp distribution");
     }
 
     private bool WolfCanLeaveDen(List<Vector2Int> campsPos)
@@ -863,12 +866,13 @@ public class MapManager : MonoBehaviour
 
         foreach (Direction direction in directions)
         {
-            var (canMove, newPos) = CanSwapZone(wolfDenPos, direction);
+            Vector2Int nextPos =
+                wolfDenPos + DirectionUtils.GetDirectionOffset(direction);
 
-            if (!canMove)
+            if (BoundsUtils.IsOutOfBounds(nextPos, mapWidth, mapHeight))
                 continue;
 
-            if (campsPos.Contains(newPos))
+            if (campsPos.Contains(nextPos))
                 continue;
 
             return true;
