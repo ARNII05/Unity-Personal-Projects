@@ -32,7 +32,7 @@ public class UserName : MonoBehaviour
 
     public void SetPlayerName()
     {
-        string savedName = PlayerPrefs.GetString("PlayerName", "Jugador");
+        string savedName = PlayerPrefs.GetString("PlayerName", "");
 
         UpdatePlayerName(savedName);
 

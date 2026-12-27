@@ -6,7 +6,6 @@ public class MainMenuUI : MonoBehaviour
 {
     [SerializeField] private GameObject infoPanel, joinGamePanel;
     [SerializeField] private OptionsUI optionsUI;
-
     [SerializeField] private AudioClip menuMusic;
 
     private ZoneGameControls controls;
