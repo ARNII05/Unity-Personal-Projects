@@ -103,6 +103,11 @@ public class River : MonoBehaviour
         riverInteractors[1].SetActive(direction != Direction.South);
     }
 
+    public void UpdateHorizontalRiver()
+    {
+        InitHorizontalRiver();
+    }
+
     public InteractResult Interact(Player player)
     {
         if (isBridged)

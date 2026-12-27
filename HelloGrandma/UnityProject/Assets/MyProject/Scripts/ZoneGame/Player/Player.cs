@@ -913,10 +913,26 @@ public class Player : NetworkBehaviour
         Vector2Int position,
         Direction direction)
     {
-        MapManager.Instance.map[
-            position.y,
-            position.x
-        ].firstRiverDirection = direction;
+        MapManager mapManager = MapManager.Instance;
+
+        mapManager.map[position.y, position.x].firstRiverDirection = direction;
+
+        Player[] players =
+        {
+            mapManager.Player1,
+            mapManager.Player2
+        };
+
+        foreach (Player player in players)
+        {
+            if (player == null ||
+                player.NetworkMapPos.Value != position ||
+                player.currentZone == null)
+                continue;
+
+            if (player.currentZone.TryGetComponent<River>(out var river))
+                river.UpdateHorizontalRiver();
+        }
     }
 
     public override void OnNetworkSpawn()
