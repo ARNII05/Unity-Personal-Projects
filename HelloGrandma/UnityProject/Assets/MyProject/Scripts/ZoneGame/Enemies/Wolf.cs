@@ -343,7 +343,7 @@ public class Wolf : NetworkBehaviour
                 zone => ZoneVault.GetZoneType(zone) != ZoneType.Camp
             );
 
-            if (nextPos.Value == null)
+            if (!nextPos.HasValue)
                 continue;
 
             return nextPos.Value;
