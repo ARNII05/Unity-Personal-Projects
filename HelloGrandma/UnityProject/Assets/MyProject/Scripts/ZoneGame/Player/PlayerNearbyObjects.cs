@@ -16,14 +16,19 @@ public class PlayerNearbyObjects : MonoBehaviour
     public GameObject cursedArea { get; private set; }
 
     private Player player;
+    private Player1Controller traceController;
 
     private void Awake()
     {
         player = GetComponent<Player>();
+        traceController = GetComponent<Player1Controller>();
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
+        if (traceController != null)
+            traceController.TraceRecord("trigger.enter.before", other: other);
+
         switch (other.tag)
         {
             case "Border":
@@ -62,11 +67,17 @@ public class PlayerNearbyObjects : MonoBehaviour
                 break;
         }
 
+        if (traceController != null)
+            traceController.TraceRecord("trigger.enter.after", other: other);
+
         UpdateInteractionTooltip();
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
+        if (traceController != null)
+            traceController.TraceRecord("trigger.exit.before", other: other);
+
         switch (other.tag)
         {
             case "Border":
@@ -105,6 +116,9 @@ public class PlayerNearbyObjects : MonoBehaviour
                 break;
         }
 
+        if (traceController != null)
+            traceController.TraceRecord("trigger.exit.after", other: other);
+
         UpdateInteractionTooltip();
     }
 
@@ -115,6 +129,8 @@ public class PlayerNearbyObjects : MonoBehaviour
             return;
 
         string message = GetInteractionMessage();
+        if (traceController != null)
+            traceController.TraceRecord("tooltip.select", message ?? "(none)");
 
         if (string.IsNullOrEmpty(message))
             InteractionTooltipUI.Instance.Clear();
@@ -147,6 +163,9 @@ public class PlayerNearbyObjects : MonoBehaviour
 
     public void ClearNearbyObjects()
     {
+        if (traceController != null)
+            traceController.TraceRecord("nearby.clear.before");
+
         CurrentBorderZone = null;
         NearbyChest = null;
         ForgottenCrossroads = null;
@@ -154,6 +173,9 @@ public class PlayerNearbyObjects : MonoBehaviour
         CurrentRiverInteraction = null;
         tradeCollider = null;
         cursedArea = null;
+
+        if (traceController != null)
+            traceController.TraceRecord("nearby.clear.after");
 
         UpdateInteractionTooltip();
     }

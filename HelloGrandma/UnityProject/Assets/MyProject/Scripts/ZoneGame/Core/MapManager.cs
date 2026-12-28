@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
@@ -475,15 +476,21 @@ public class MapManager : MonoBehaviour
 
         Chest[] chests = zone.GetComponentsInChildren<Chest>(true);
 
-        foreach (Chest chest in chests)
+        if (chests != null)
         {
-            chest.Init(GameObject.Find("ChestPanel").GetComponent<ChestUI>(), zoneData.chestOpened);
-            chest.inventory = zoneData.chestInventory;
+            foreach (Chest chest in chests)
+            {
+                if (chest == null)
+                    continue;
+                
+                chest.Init(GameObject.Find("ChestPanel").GetComponent<ChestUI>(), zoneData.chestOpened);
+                chest.inventory = zoneData.chestInventory;
+            }
         }
 
         if (player.IsOwner)
         {
-            if (chests.Length > 0)
+            if (chests[0] != null && chests.Length > 0)
                 chests[0].chestUI.SetInventory(
                     zoneData.chestInventory);
 
@@ -1091,11 +1098,23 @@ public class MapManager : MonoBehaviour
         Vector3 target = GetPlayerEntryPoint(player, direction, position, side);
         if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
         {
-            networkTransform.Teleport(target, player.transform.rotation, player.transform.localScale);
-            Debug.Log($"[ENTRY] Target: {target} | " +
-              $"Actual: {player.transform.position} | " +
-              $"IsServer: {player.IsServer}");
-            }
+            if (player.TryGetComponent<Player1Controller>(out var trace))
+                trace.TraceBegin("zone target=" + target.ToString("F4"));
+
+            Rigidbody2D rb = player.GetComponent<Rigidbody2D>();
+
+            networkTransform.Teleport(
+                target,
+                player.transform.rotation,
+                player.transform.localScale
+            );
+
+            Debug.Log($"[Teleport] Inmediato | T={player.transform.position:F3} | RB={rb.position:F3}");
+
+            if (trace != null)
+                trace.TraceRecord("teleport.after");
+            Debug.Log($"[Después de Teleport] T={player.transform.position:F3} | RB={rb.position:F3}");
+        }
         else
         {
             player.transform.position = target;
@@ -1114,7 +1133,12 @@ public class MapManager : MonoBehaviour
 
         if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
         {
+            if (player.TryGetComponent<Player1Controller>(out var trace))
+                trace.TraceBegin("forgottenCrossroads target=" + target.ToString("F4"));
+
             networkTransform.Teleport(target, player.transform.rotation, player.transform.localScale);
+            if (trace != null)
+                trace.TraceRecord("teleport.after");
         }
         else
         {
