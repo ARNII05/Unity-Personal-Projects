@@ -192,7 +192,11 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         zoneName.text = $"{ZoneVault.GetZoneName(zone)} ({zonePos.x + 1}, {zonePos.y + 1})";
 
         zoneDesc.text = ZoneVault.GetZoneDescription(ZoneVault.GetZoneType(zone));
-        chestState.text = $"Cofre {(zone.chestOpened ? "abierto" : "sin abrir")}";
+        chestState.text = zone.chestExists switch
+        {
+            false => "No hay cofre en esta zona",
+            _ => $"Cofre {(zone.chestOpened ? "abierto" : "sin abrir")}"
+        };
     }
 
     private void SwapBackGroundColor(Vector2Int zonePos)

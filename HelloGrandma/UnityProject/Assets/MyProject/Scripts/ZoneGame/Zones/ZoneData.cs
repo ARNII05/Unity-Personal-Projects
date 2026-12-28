@@ -9,6 +9,7 @@ public abstract class ZoneData
     public bool chestOpened = false;
     public bool riverBridged = false;
     public bool canHaveChest = true;
+    public bool chestExists = true;
     public Direction firstRiverDirection = Direction.None;
     public HashSet<Direction> blockedDirections = new();
     protected readonly Vector3[] player1EntryPoints = new Vector3[6];
@@ -214,6 +215,7 @@ public class Swamp : ZoneData
     public Swamp()
     {
         canHaveChest = false;
+        chestExists = false;
 
         player1EntryPoints[0] = new Vector3(-103.2f, 45.8f, -6.2f);
         player1EntryPoints[1] = new Vector3(-102.4f, -43.3f, -6.2f);

@@ -41,8 +41,6 @@ public class InteractionTooltipUI : MonoBehaviour
             return;
 
         tooltipUI.SetActive(state == PlayerState.Normal && hasInteraction);
-        Player1Controller.TraceFor(player, "tooltip.visibility",
-            $"active={tooltipUI.activeSelf} state={state} hasInteraction={hasInteraction}");
     }
 
     public void Clear()
@@ -54,16 +52,12 @@ public class InteractionTooltipUI : MonoBehaviour
 
         if (tooltipUI != null)
             tooltipUI.SetActive(false);
-
-        Player1Controller.TraceFor(player, "tooltip.clear");
     }
 
     public void Hide()
     {
         if (tooltipUI != null)
             tooltipUI.SetActive(false);
-
-        Player1Controller.TraceFor(player, "tooltip.hide");
     }
 
     public void Show(string message)
@@ -71,7 +65,6 @@ public class InteractionTooltipUI : MonoBehaviour
         if (interactionText == null || tooltipUI == null || player == null)
             return;
 
-        Player1Controller.TraceFor(player, "tooltip.show", message);
         interactionText.text = message;
         hasInteraction = true;
 
