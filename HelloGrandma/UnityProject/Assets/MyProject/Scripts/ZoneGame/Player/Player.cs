@@ -519,9 +519,7 @@ public class Player : NetworkBehaviour
     {
         Player player = this;
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager?.Players.FirstOrDefault(
-            candidate => candidate != null &&
-                         candidate.OwnerClientId == NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.ServerPlayer;
 
         if (player.currentZone != null)
         {
@@ -549,19 +547,8 @@ public class Player : NetworkBehaviour
 
         Zone currentZone = zone.GetComponent<Zone>();
 
-        Chest[] chests = zone.GetComponentsInChildren<Chest>(true);
-
-        if (chests != null)
-        {
-            foreach (Chest chest in chests)
-            {
-                if (chest == null)
-                    continue;
-                
-                chest.Init(GameObject.Find("ChestPanel").GetComponent<ChestUI>(), zoneData.chestOpened);
-                chest.inventory = zoneData.chestInventory;
-            }
-        }
+        ChestUI chestUI = GameObject.Find("ChestPanel").GetComponent<ChestUI>();
+        Chest[] chests = currentZone.InitializeChests(chestUI, zoneData);
 
         if (player.IsOwner)
         {
@@ -1058,7 +1045,7 @@ public class Player : NetworkBehaviour
             zoneData.firstRiverDirection != Direction.None)
             return;
 
-        zoneData.firstRiverDirection = direction;
+        MapManager.Instance.ApplyFirstRiverDirection(position, direction);
 
         SendFirstRiverDirectionClientRpc(
             position,
@@ -1071,20 +1058,10 @@ public class Player : NetworkBehaviour
         Vector2Int position,
         Direction direction)
     {
-        MapManager mapManager = MapManager.Instance;
+        if (IsServer)
+            return;
 
-        mapManager.map[position.y, position.x].firstRiverDirection = direction;
-
-        foreach (Player player in PlayerManager.Instance.Players)
-        {
-            if (player == null ||
-                player.NetworkMapPos.Value != position ||
-                player.currentZone == null)
-                continue;
-
-            if (player.currentZone.TryGetComponent<River>(out var river))
-                river.UpdateHorizontalRiver();
-        }
+        MapManager.Instance.ApplyFirstRiverDirection(position, direction);
     }
 
     public override void OnNetworkSpawn()
@@ -1111,8 +1088,15 @@ public class Player : NetworkBehaviour
         IsWalking.OnValueChanged -= OnWalkingChanged;
         NetworkDirection.OnValueChanged -= OnDirectionChanged;
 
-        if (PlayerManager.Instance != null && PlayerManager.Instance.UnregisterPlayer(this))
-            MapManager.Instance?.InvalidateMap();
+        GameObject zoneToDestroy = currentZone;
+        currentZone = null;
+
+        if (zoneToDestroy != null)
+            Destroy(zoneToDestroy);
+        
+        if (PlayerManager.Instance != null
+            && MapManager.Instance != null && PlayerManager.Instance.UnregisterPlayer(this))
+            MapManager.Instance.InvalidateMap();
 
         if (gameplayInitializationCoroutine != null)
         {
@@ -1181,9 +1165,6 @@ public class Player : NetworkBehaviour
         if (!PlayerManager.Instance.RegisterPlayer(this))
             return;
 
-        if (IsServer && PlayerManager.Instance.ArePlayersRegistered && !MapManager.Instance.IsMapReady)
-            MapManager.Instance.MakeRandomMap();
-
         if (IsOwner)
             StartCoroutine(InitRoleSelectorWhenReady());
     }
@@ -1229,11 +1210,6 @@ public class Player : NetworkBehaviour
             otherPlayerVisualController.Initialize(this);
     }
 
-    public void InitRoleSelector()
-    {
-        StartCoroutine(InitRoleSelectorWhenReady());
-    }
-
     private IEnumerator InitRoleSelectorWhenReady()
     {
         while (RoleSelectorUI.Instance == null ||
@@ -1273,7 +1249,7 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void SelectRoleServerRpc(PlayerRole playerRole)
     {
-        if (playerRole == PlayerRole.None)
+        if (playerRole != PlayerRole.Gardener && playerRole != PlayerRole.Builder)
             return;
 
         if (Role.Value != PlayerRole.None)
@@ -1374,50 +1350,20 @@ public class Player : NetworkBehaviour
         }
     }
 
-    public bool StartGame()
+    public void PrepareStartingItemsOnServer()
     {
-        if (Role.Value == PlayerRole.None)
-            return false;
+        if (!IsServer)
+            return;
 
-        Player otherPlayer =
-            PlayerManager.Instance.GetOtherPlayer(this);
-
-        if (otherPlayer == null)
-            return false;
-
-        if (otherPlayer.Role.Value == PlayerRole.None)
-            return false;
-
-        GameManager.Instance.MarkGameStarted();
-
-        GiveStartingItemsOnServer();
-        otherPlayer.GiveStartingItemsOnServer();
-
-        otherPlayer.GiveStartingItemClientRpc(otherPlayer.inventory.Items.Select(item => item.Item).ToArray(),
-            otherPlayer.inventory.Items.Select(item => item.Amount).ToArray());
-
-        StartGameClientRpc();
-        otherPlayer.StartGameClientRpc();
-
-        State.Value = PlayerState.Normal;
-        otherPlayer.State.Value = PlayerState.Normal;
-
-        return true;
-    }
-
-    private void GiveStartingItemsOnServer()
-    {
         inventory.ClearItems();
 
         if (Role.Value == PlayerRole.Gardener)
         {
             inventory.Add(ItemType.Bestiary, 1);
-            BestiaryUI.Instance.Init(this);
         }
         else if (Role.Value == PlayerRole.Builder)
         {
             inventory.Add(ItemType.Map, 1);
-            MapUI.Instance.Init(this);
         }
         
         switch (MapManager.Instance.enemyType)
@@ -1433,23 +1379,23 @@ public class Player : NetworkBehaviour
     }
 
     [Rpc(SendTo.Owner)]
-    private void GiveStartingItemClientRpc(ItemType[] itemTypes, int[] amounts)
+    public void GiveStartingItemClientRpc(ItemType[] itemTypes, int[] amounts)
     {
         inventory.SetContents(itemTypes, amounts);
+    }
 
+    private void InitializeRoleUI()
+    {
         if (Role.Value == PlayerRole.Gardener)
-        {
             BestiaryUI.Instance.Init(this);
-        }
         else if (Role.Value == PlayerRole.Builder)
-        {
             MapUI.Instance.Init(this);
-        }
     }
 
     [Rpc(SendTo.Owner)]
-    private void StartGameClientRpc()
+    public void StartGameClientRpc()
     {
+        InitializeRoleUI();
         LocalState = PlayerState.Normal;
 
         if (CursorManager.Instance != null)
@@ -1489,6 +1435,17 @@ public class Player : NetworkBehaviour
         RpcParams rpcParams = default)
     {
         inventory.SetContents(items, amounts);
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void ConfirmMapReadyServerRpc(RpcParams rpcParams = default)
+    {
+        ulong senderClientId = rpcParams.Receive.SenderClientId;
+        if (!IsServer || !IsSpawned || senderClientId != OwnerClientId ||
+            MapManager.Instance == null || !MapManager.Instance.IsMapReady)
+            return;
+
+        PlayerManager.Instance?.RegisterPlayerMapReady(this, senderClientId);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]

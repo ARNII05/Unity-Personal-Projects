@@ -9,7 +9,7 @@ public class PlayerManager : MonoBehaviour
 
     private readonly List<Player> players = new();
     private readonly HashSet<ulong> readyPlayers = new();
-    private bool roleSelectorInitializationRequested;
+    private readonly HashSet<ulong> mapReadyPlayers = new();
     private bool playerNamesRequested;
     private MapManager subscribedMapManager;
 
@@ -18,8 +18,16 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private Vector3 clientPlayerScenePosition;
 
     public IReadOnlyList<Player> Players => players;
+    public Player ServerPlayer { get; private set; }
+    public Player ClientPlayer { get; private set; }
     public int PlayerCount => players.Count;
-    public bool ArePlayersRegistered => players.Count == 2 && GetPlayerById(NetworkManager.ServerClientId) != null;
+    public bool ArePlayersRegistered => players.Count == 2 && ServerPlayer != null && ClientPlayer != null;
+    public bool ArePlayersMapReady =>
+        ArePlayersRegistered &&
+        MapManager.Instance != null &&
+        MapManager.Instance.IsMapReady &&
+        mapReadyPlayers.Contains(ServerPlayer.OwnerClientId) &&
+        mapReadyPlayers.Contains(ClientPlayer.OwnerClientId);
 
     private void Awake()
     {
@@ -71,11 +79,17 @@ public class PlayerManager : MonoBehaviour
 
     public bool RegisterPlayer(Player player)
     {
-        if (player == null || !player.IsSpawned || players.Count >= 2 ||
-            GetPlayerById(player.OwnerClientId) != null)
+        if (player == null || !player.IsSpawned || NetworkManager.Singleton == null ||
+            players.Count >= 2 || GetPlayerById(player.OwnerClientId) != null)
             return false;
 
         players.Add(player);
+
+        if (player.OwnerClientId == NetworkManager.ServerClientId)
+            ServerPlayer = player;
+        else
+            ClientPlayer = player;
+
         player.name = player.IsOwner
             ? PlayerPrefs.GetString("PlayerName", player.OwnerClientId == NetworkManager.ServerClientId ? "Player 1" : "Player 2")
             : "Esperando jugador...";
@@ -83,14 +97,24 @@ public class PlayerManager : MonoBehaviour
         if (RoleSelectorUI.Instance != null)
             RoleSelectorUI.Instance.RefreshPlayers();
 
-        if (player.IsServer && !roleSelectorInitializationRequested)
-        {
-            roleSelectorInitializationRequested = true;
-            player.InitRoleSelector();
-        }
-
         RequestPlayerNamesIfReady();
+        TryGenerateMapWhenPlayersAreRegistered();
         return true;
+    }
+
+    private void TryGenerateMapWhenPlayersAreRegistered()
+    {
+        if (NetworkManager.Singleton == null ||
+            !NetworkManager.Singleton.IsServer ||
+            !ArePlayersRegistered)
+            return;
+
+        MapManager mapManager = MapManager.Instance;
+
+        if (mapManager == null || mapManager.IsMapReady)
+            return;
+
+        mapManager.MakeRandomMap();
     }
 
     public bool UnregisterPlayer(Player player)
@@ -99,14 +123,43 @@ public class PlayerManager : MonoBehaviour
             return false;
 
         readyPlayers.Remove(player.OwnerClientId);
+
         if (!players.Remove(player))
             return false;
 
+        mapReadyPlayers.Clear();
+
+        if (ServerPlayer == player)
+            ServerPlayer = null;
+
+        if (ClientPlayer == player)
+            ClientPlayer = null;
+
         playerNamesRequested = false;
+
         if (RoleSelectorUI.Instance != null)
             RoleSelectorUI.Instance.RefreshPlayers();
 
         return true;
+    }
+
+    public bool RegisterPlayerMapReady(Player player, ulong senderClientId)
+    {
+        if (player == null || !player.IsServer || !player.IsSpawned ||
+            !players.Contains(player) || senderClientId != player.OwnerClientId ||
+            MapManager.Instance == null || !MapManager.Instance.IsMapReady)
+            return false;
+
+        bool wasAdded = mapReadyPlayers.Add(senderClientId);
+        if (wasAdded && RoleSelectorUI.Instance != null)
+            RoleSelectorUI.Instance.RefreshPlayers();
+
+        return wasAdded;
+    }
+
+    public void ResetMapReadyPlayers()
+    {
+        mapReadyPlayers.Clear();
     }
 
     public void RegisterPlayerReady(Player player)
@@ -173,25 +226,9 @@ public class PlayerManager : MonoBehaviour
         if (!ArePlayersRegistered || NetworkManager.Singleton == null)
             return false;
 
-        ulong serverClientId = NetworkManager.ServerClientId;
-        bool serverPlayerFound = false;
-        bool clientPlayerFound = false;
-
-        foreach (Player player in Players)
-        {
-            if (player == null)
-                return false;
-
-            bool isServerPlayer = player.OwnerClientId == serverClientId;
-            player.transform.position = isServerPlayer
-                ? serverPlayerScenePosition
-                : clientPlayerScenePosition;
-
-            serverPlayerFound = serverPlayerFound || isServerPlayer;
-            clientPlayerFound = clientPlayerFound || !isServerPlayer;
-        }
-
-        return serverPlayerFound && clientPlayerFound;
+        ServerPlayer.transform.position = serverPlayerScenePosition;
+        ClientPlayer.transform.position = clientPlayerScenePosition;
+        return true;
     }
 
     public bool SetPlayersMapPosition(Vector2Int position)

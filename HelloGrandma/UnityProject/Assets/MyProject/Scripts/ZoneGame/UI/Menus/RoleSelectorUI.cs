@@ -196,7 +196,7 @@ public class RoleSelectorUI : MonoBehaviour
         if (localRole != PlayerRole.Builder)
             SetRoleTextBox(builderRoleObject, false);
 
-        Player hostPlayer = PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId);
+        Player hostPlayer = PlayerManager.Instance.ServerPlayer;
         GameObject disconnectedPlayerBox = hostPlayer == null
             ? player1Box
             : player2Box;
@@ -219,7 +219,8 @@ public class RoleSelectorUI : MonoBehaviour
     {
         bool bothReady = otherPlayer != null &&
                          player.Role.Value != PlayerRole.None &&
-                         otherPlayer.Role.Value != PlayerRole.None;
+                         otherPlayer.Role.Value != PlayerRole.None &&
+                         PlayerManager.Instance.ArePlayersMapReady;
 
         canvasGroup.alpha = bothReady ? 1 : 0.4f;
         canvasGroup.interactable = bothReady;
@@ -278,8 +279,8 @@ public class RoleSelectorUI : MonoBehaviour
             .Find("PlayerName").GetComponent<TextMeshProUGUI>();
 
         PlayerManager playerManager = PlayerManager.Instance;
-        Player player1 = playerManager?.GetPlayerById(NetworkManager.ServerClientId);
-        Player player2 = player1 != null ? playerManager.GetOtherPlayer(player1) : null;
+        Player player1 = playerManager?.ServerPlayer;
+        Player player2 = player1 != null ? playerManager.ClientPlayer : null;
 
         player1NameText.text = player1 != null ? player1.name : "Esperando jugador...";
         player2NameText.text = player2 != null ? player2.name : "Esperando jugador...";
@@ -288,7 +289,7 @@ public class RoleSelectorUI : MonoBehaviour
     public void StartGame()
     {
         if (!gameStarted && NetworkManager.Singleton.IsServer)
-            gameStarted = player.StartGame();
+            gameStarted = GameManager.Instance.TryStartGame();
     }
     
     public void CloseLobby()
