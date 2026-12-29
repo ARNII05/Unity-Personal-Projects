@@ -1179,9 +1179,6 @@ public class Player : NetworkBehaviour
         if (!PlayerManager.Instance.RegisterPlayer(this))
             return;
 
-        if (IsServer && PlayerManager.Instance.ArePlayersRegistered && !MapManager.Instance.IsMapReady)
-            MapManager.Instance.MakeRandomMap();
-
         if (IsOwner)
             StartCoroutine(InitRoleSelectorWhenReady());
     }

@@ -105,9 +105,25 @@ public class PlayerManager : MonoBehaviour
         }
 
         RequestPlayerNamesIfReady();
+        TryGenerateMapWhenPlayersAreRegistered();
         return true;
     }
 
+    private void TryGenerateMapWhenPlayersAreRegistered()
+    {
+        if (NetworkManager.Singleton == null ||
+            !NetworkManager.Singleton.IsServer ||
+            !ArePlayersRegistered)
+            return;
+
+        MapManager mapManager = MapManager.Instance;
+        
+        if (mapManager == null || mapManager.IsMapReady)
+            return;
+
+        mapManager.MakeRandomMap();
+    }
+    
     public bool UnregisterPlayer(Player player)
     {
         if (player == null)
