@@ -26,8 +26,6 @@ public class Owl : NetworkBehaviour
 
     private float time = 0;
 
-    List<Player> players = new();
-
     private ZoneData[,] map;
 
     private readonly HashSet<Vector2Int> cursedZones = new();
@@ -41,6 +39,8 @@ public class Owl : NetworkBehaviour
     private readonly NetworkVariable<int> cursedZonesCount = new();
 
     public int CursedZonesCount => cursedZonesCount.Value;
+
+    private IReadOnlyList<Player> Players => PlayerManager.Instance.Players;
 
     public event NetworkVariable<int>.OnValueChangedDelegate OnCursedZonesCountChanged
     {
@@ -58,15 +58,27 @@ public class Owl : NetworkBehaviour
 
     public void Init()
     {
+        if (IsServer)
+        {
+            readyToMove = false;
+
+            PlayerManager playerManager = PlayerManager.Instance;
+            if (playerManager == null || Players.Count != 2)
+                return;
+
+            Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+            Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
+
+            if (hostPlayer == null || clientPlayer == null)
+                return;
+        }
+
         map = MapManager.Instance.map;
         mapHeight = MapManager.mapHeight;
         mapWidth = MapManager.mapWidth;
 
         if (IsServer)
         {
-            players.Add(MapManager.instance.Player1);
-            players.Add(MapManager.instance.Player2);
-
             readyToMove = true;
             ResetCurseTimer();
             ResetExpansionTimer();
@@ -101,7 +113,7 @@ public class Owl : NetworkBehaviour
             expansionTime -= Time.deltaTime;
 
             if (expansionTime <= 0 &&
-                players.All(player => player.State.Value != PlayerState.Transitioning))
+                Players.All(player => player.State.Value != PlayerState.Transitioning))
             {
                 AddNewCursedZone();
             }
@@ -175,11 +187,11 @@ public class Owl : NetworkBehaviour
                  })
                  .ToList();
 
-                if (!players.All(player => HasAvailableExit(player, expandedZones, rivers)) ||
+                if (!Players.All(player => HasAvailableExit(player, expandedZones, rivers)) ||
                     !CampsHaveAvailableExit(expandedZones))
                     continue;
 
-                if (!players.All(player =>
+                if (!Players.All(player =>
                 {
                     Vector2Int pos = player.NetworkMapPos.Value;
 
@@ -250,7 +262,7 @@ public class Owl : NetworkBehaviour
     private IEnumerator OrganizeCursedZonesCoroutine()
     {
         yield return new WaitUntil(() =>
-            players.All(player => player.State.Value != PlayerState.Transitioning)
+            Players.All(player => player.State.Value != PlayerState.Transitioning)
         );
 
         const int maxAttempts = 20;
@@ -277,11 +289,11 @@ public class Owl : NetworkBehaviour
              })
              .ToList();
 
-            if (!players.All(player => HasAvailableExit(player, cursed, rivers)) ||
+            if (!Players.All(player => HasAvailableExit(player, cursed, rivers)) ||
                 !CampsHaveAvailableExit(cursed))
                 continue;
 
-            if (!players.All(player =>
+            if (!Players.All(player =>
             {
                 Vector2Int pos = player.NetworkMapPos.Value;
 
@@ -426,7 +438,7 @@ public class Owl : NetworkBehaviour
 
     private IEnumerator ClearCurseByAmulet()
     {
-        if (!players.Any(player => CanPurify(player)))
+        if (!Players.Any(player => CanPurify(player)))
             yield break;
 
         yield return new WaitForSeconds(5f);
@@ -517,7 +529,7 @@ public class Owl : NetworkBehaviour
             if (ZoneVault.GetZoneType(zone) == ZoneType.Camp)
                 continue;
 
-            int distance = players.Min(player =>
+            int distance = Players.Min(player =>
                 GridUtils.ManhattanDistance(pos, player.NetworkMapPos.Value));
 
             //int distance = GridUtils.ManhattanDistance(pos, p2Pos);
@@ -545,7 +557,7 @@ public class Owl : NetworkBehaviour
                 return pos;
         }
 
-        return players[0].NetworkMapPos.Value;
+        return PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId).NetworkMapPos.Value;
     }
 
     private void RemoveFragments()
@@ -561,7 +573,7 @@ public class Owl : NetworkBehaviour
         if (!IsServer)
             return;
 
-        foreach (Player player in players)
+        foreach (Player player in Players)
         {
             int amount = player.inventory.GetAmount(ItemType.PurificationFragment);
 
@@ -572,7 +584,8 @@ public class Owl : NetworkBehaviour
                 player.SetInventory();
         }
 
-        players[0].SendPurificationFragmentsToClients();
+        PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId)
+            .SendPurificationFragmentsToClients();
     }
 
     private bool DistributePurificationFragments(List<Vector2Int> generatedZones)
@@ -615,10 +628,10 @@ public class Owl : NetworkBehaviour
     private (int inside, int outside) GetFragmentsDistribution(
         List<Vector2Int> generatedZones)
     {
-        int playersInside = players.Count(player =>
+        int playersInside = Players.Count(player =>
             generatedZones.Contains(player.NetworkMapPos.Value));
 
-        int totalPlayers = players.Count;
+        int totalPlayers = Players.Count;
 
         int totalFragments =
             CraftingSystem.purificationFragmentsForPurificationAmulet;
@@ -637,7 +650,7 @@ public class Owl : NetworkBehaviour
         List<Vector2Int> generatedZones)
     {
 
-        bool builderIsInside = players.Any(player =>
+        bool builderIsInside = Players.Any(player =>
             player.Role.Value == PlayerRole.Builder &&
             generatedZones.Contains(player.NetworkMapPos.Value));
 
@@ -672,7 +685,7 @@ public class Owl : NetworkBehaviour
         List<ItemType> items,
         List<int> amounts)
     {
-        players[0].SyncChestItemsRpc(
+        PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId).SyncChestItemsRpc(
             positions.ToArray(),
             items.ToArray(),
             amounts.ToArray()
@@ -832,14 +845,14 @@ public class Owl : NetworkBehaviour
 
         ulong senderId = rpcParams.Receive.SenderClientId;
 
-        Player senderPlayer = players.FirstOrDefault(player =>
+        Player senderPlayer = Players.FirstOrDefault(player =>
             player.OwnerClientId == senderId);
 
         if (senderPlayer == null ||
             senderPlayer.Role.Value != PlayerRole.Builder)
             return;
 
-        int totalFragments = players.Sum(player =>
+        int totalFragments = Players.Sum(player =>
             player.inventory.GetAmount(ItemType.PurificationFragment));
 
         if (totalFragments <
