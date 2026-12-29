@@ -46,7 +46,7 @@ public class SwampNetwork : NetworkBehaviour
         if (!IsServer)
             return;
         
-        Player player = MapManager.Instance.GetPlayerById(id);
+        Player player = PlayerManager.Instance.GetPlayerById(id);
 
         if (player == null)
             return;
@@ -122,7 +122,7 @@ public class SwampNetwork : NetworkBehaviour
         int[] amount,
         RpcParams rpcParams = default)
     {
-        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+        Player localPlayer = PlayerManager.Instance.GetLocalPlayer();
 
         localPlayer.SetLocalState(PlayerState.InSwamp);
 

@@ -51,12 +51,12 @@ public class CraftingUI : MonoBehaviour
     private IEnumerator WaitForStartingGame()
     {
         yield return new WaitUntil(() => GameManager.Instance.IsGameStarted 
-            && MapManager.instance.GetOtherPlayer(player) != null);
+            && PlayerManager.Instance.GetOtherPlayer(player) != null);
 
         if (MapManager.Instance.enemyType != EnemyType.Owl)
             yield break;
 
-        otherPlayer = MapManager.instance.GetOtherPlayer(player);
+        otherPlayer = PlayerManager.Instance.GetOtherPlayer(player);
 
         player.inventory.OnInventoryChanged -= UpdateOwlIcon;
         player.inventory.OnInventoryChanged += UpdateOwlIcon;

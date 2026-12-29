@@ -58,7 +58,7 @@ public class ProgressNotificationUI : NetworkBehaviour
             if (MapManager.Instance == null)
                 return false;
 
-            otherPlayer = MapManager.Instance.GetOtherPlayer(player);
+            otherPlayer = PlayerManager.Instance.GetOtherPlayer(player);
 
             return otherPlayer != null;
         });

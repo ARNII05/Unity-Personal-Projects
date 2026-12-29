@@ -69,7 +69,7 @@ public class MapUI : MonoBehaviour
     {
         UnsubscribeEvents();
         mapPlayer = player;
-        otherPlayer = MapManager.Instance.GetOtherPlayer(player);
+        otherPlayer = PlayerManager.Instance.GetOtherPlayer(player);
         zoneTooltipUI.Init(mapPlayer);
 
         mapPlayer.NetworkMapPos.OnValueChanged += OnPlayerPositionChanged;

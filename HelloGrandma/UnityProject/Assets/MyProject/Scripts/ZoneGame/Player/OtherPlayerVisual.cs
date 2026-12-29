@@ -55,7 +55,7 @@ public class OtherPlayerVisual : MonoBehaviour
             return;
 
         Player otherPlayer =
-            MapManager.Instance.GetOtherPlayer(ownerPlayer);
+            PlayerManager.Instance.GetOtherPlayer(ownerPlayer);
 
         if (otherPlayer == null ||
             ownerPlayer.currentZone == null ||

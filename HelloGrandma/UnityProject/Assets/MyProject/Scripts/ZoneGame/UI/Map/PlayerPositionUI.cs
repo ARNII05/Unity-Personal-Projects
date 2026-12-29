@@ -24,11 +24,11 @@ public class PlayerPositionUI : MonoBehaviour
     {
         yield return new WaitUntil(() =>
             MapManager.Instance != null &&
-            MapManager.Instance.GetLocalPlayer() != null &&
+            PlayerManager.Instance.GetLocalPlayer() != null &&
             MapManager.Instance.HasCompleteMap(MapManager.Instance.map)
         );
 
-        player = MapManager.Instance.GetLocalPlayer();
+        player = PlayerManager.Instance.GetLocalPlayer();
         map = MapManager.Instance.map;
 
         player.NetworkMapPos.OnValueChanged += UpdatePanel;

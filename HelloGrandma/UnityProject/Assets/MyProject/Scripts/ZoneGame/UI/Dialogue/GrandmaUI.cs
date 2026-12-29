@@ -61,7 +61,7 @@ public class GrandmaUI : NetworkBehaviour
             return;
 
         this.player = player;
-        otherPlayer = MapManager.Instance.GetOtherPlayer(player);
+        otherPlayer = PlayerManager.Instance.GetOtherPlayer(player);
 
         initialized = true;
 
@@ -217,7 +217,7 @@ public class GrandmaUI : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void ShowEngamePanelRpc(int[] gardenerData, int[] builderData, float gameTime)
     {
-        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+        Player localPlayer = PlayerManager.Instance.GetLocalPlayer();
 
         if (localPlayer != null)
             localPlayer.SetLocalState(PlayerState.Endgame);

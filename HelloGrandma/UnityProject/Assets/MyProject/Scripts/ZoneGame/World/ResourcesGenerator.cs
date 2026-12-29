@@ -75,7 +75,7 @@ public class ResourcesGenerator : MonoBehaviour
         recoveryTimer = 0f;
         canActivateRecoveryTimer = true;
 
-        localPlayer = MapManager.Instance.GetLocalPlayer();
+        localPlayer = PlayerManager.Instance.GetLocalPlayer();
 
         const int extraFlowers = 5;
         const int extraBranches = 12;

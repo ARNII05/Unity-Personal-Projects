@@ -40,7 +40,7 @@ public class InventoryButton : MonoBehaviour, IPointerClickHandler, IPointerEnte
     IEnumerator SetPlayer()
     {
         while (MapManager.Instance == null ||
-               (player = MapManager.Instance.GetLocalPlayer()) == null)
+               (player = PlayerManager.Instance.GetLocalPlayer()) == null)
         {
             yield return null;
         }

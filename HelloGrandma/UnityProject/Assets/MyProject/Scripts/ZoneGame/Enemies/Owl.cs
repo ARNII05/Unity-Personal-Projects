@@ -63,7 +63,7 @@ public class Owl : NetworkBehaviour
             readyToMove = false;
 
             PlayerManager playerManager = PlayerManager.Instance;
-            if (playerManager == null || Players.Count != 2)
+            if (Players.Count != 2)
                 return;
 
             Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
@@ -896,7 +896,7 @@ public class Owl : NetworkBehaviour
     {
         ulong senderId = rpcParams.Receive.SenderClientId;
 
-        Player player = MapManager.Instance.GetPlayerById(senderId);
+        Player player = PlayerManager.Instance.GetPlayerById(senderId);
 
         if (player == null || player.State.Value != PlayerState.Normal)
             return;
@@ -946,7 +946,7 @@ public class Owl : NetworkBehaviour
 
         UpdatePlayerCurrentZone();
 
-        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+        Player localPlayer = PlayerManager.Instance.GetLocalPlayer();
 
         if (localPlayer == null)
             return;
@@ -963,7 +963,7 @@ public class Owl : NetworkBehaviour
 
     private void UpdatePlayerCurrentZone()
     {
-        Player player = MapManager.Instance.GetLocalPlayer();
+        Player player = PlayerManager.Instance.GetLocalPlayer();
 
         if (player == null || player.currentZone == null)
             return;

@@ -52,7 +52,7 @@ public class BestiaryUI : MonoBehaviour
 
         playerWithBestiary = player;
         SetupEnemyUI();
-        otherPlayer = MapManager.instance.GetOtherPlayer(playerWithBestiary);
+        otherPlayer = PlayerManager.Instance.GetOtherPlayer(playerWithBestiary);
         UpdateBestiary();
         UpdatePurificationFragments();
 

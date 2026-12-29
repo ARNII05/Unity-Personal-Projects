@@ -180,7 +180,7 @@ public class ChestTransferSystem : MonoBehaviour
         if (ruinsZone.ancientRelicsRemoved)
             return AncientRelicsResult.Success;
 
-        Player otherPlayer = MapManager.Instance.GetOtherPlayer(player);
+        Player otherPlayer = PlayerManager.Instance.GetOtherPlayer(player);
 
         if (otherPlayer == null)
             return AncientRelicsResult.InvalidInteraction;

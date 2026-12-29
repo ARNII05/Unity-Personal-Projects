@@ -202,7 +202,7 @@ public class Wolf : NetworkBehaviour
         StealResult stealResult,
         RpcParams rpcParams = default)
     {
-        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+        Player localPlayer = PlayerManager.Instance.GetLocalPlayer();
 
         if (localPlayer == null)
             return;

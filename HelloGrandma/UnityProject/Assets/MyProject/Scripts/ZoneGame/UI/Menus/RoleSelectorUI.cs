@@ -136,9 +136,6 @@ public class RoleSelectorUI : MonoBehaviour
 
     private void RefreshRoleSelections()
     {
-        if (PlayerManager.Instance == null)
-            return;
-
         foreach (Player targetPlayer in PlayerManager.Instance.Players)
             RefreshPlayerRole(targetPlayer);
     }
@@ -199,7 +196,7 @@ public class RoleSelectorUI : MonoBehaviour
         if (localRole != PlayerRole.Builder)
             SetRoleTextBox(builderRoleObject, false);
 
-        Player hostPlayer = PlayerManager.Instance?.GetPlayerById(NetworkManager.ServerClientId);
+        Player hostPlayer = PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId);
         GameObject disconnectedPlayerBox = hostPlayer == null
             ? player1Box
             : player2Box;
@@ -250,7 +247,7 @@ public class RoleSelectorUI : MonoBehaviour
         PlayerRole playerRole,
         SelectionRolType selectionRolType)
     {
-        Player playerWhoCalled = PlayerManager.Instance?.GetPlayerById(playerId);
+        Player playerWhoCalled = PlayerManager.Instance.GetPlayerById(playerId);
         if (playerWhoCalled == null)
             return;
 

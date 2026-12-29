@@ -20,9 +20,6 @@ public class MapManager : MonoBehaviour
     
     public bool IsMapReady { get; private set; } = false;
 
-    public bool ArePlayersRegistered => PlayerManager.Instance != null &&
-                                        PlayerManager.Instance.ArePlayersRegistered;
-
     public Vector2Int grandmaPos;
 
     public Vector2Int startPos;
@@ -94,20 +91,11 @@ public class MapManager : MonoBehaviour
         }
     }
     
-    // Forwarders retained until the remaining two-player systems are migrated.
-    public Player GetOtherPlayer(Player player) => PlayerManager.Instance != null
-        ? PlayerManager.Instance.GetOtherPlayer(player) : null;
-
-    public Player GetPlayerById(ulong playerId) => PlayerManager.Instance != null
-        ? PlayerManager.Instance.GetPlayerById(playerId) : null;
-
-    public Player GetLocalPlayer() => PlayerManager.Instance != null
-        ? PlayerManager.Instance.GetLocalPlayer() : null;
-
     public void MakeRandomMap()
     {
+        PlayerManager playerManager = PlayerManager.Instance;
         if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer ||
-            !ArePlayersRegistered || IsMapReady || isGeneratingMap)
+            !playerManager.ArePlayersRegistered || IsMapReady || isGeneratingMap)
             return;
 
         if (NetworkManager.Singleton.IsServer)
@@ -145,9 +133,6 @@ public class MapManager : MonoBehaviour
     private void GenerateMap()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        if (playerManager == null)
-            return;
-
         Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
         if (hostPlayer == null)
             return;
@@ -265,9 +250,6 @@ public class MapManager : MonoBehaviour
     private void SendMapToClient()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        if (playerManager == null)
-            return;
-
         Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
         if (hostPlayer == null)
             return;
@@ -360,9 +342,6 @@ public class MapManager : MonoBehaviour
     private void InitPlayersInfo()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        if (playerManager == null)
-            return;
-
         Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
         if (hostPlayer == null)
             return;
@@ -381,9 +360,6 @@ public class MapManager : MonoBehaviour
     private void CreateInitialZones()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        if (playerManager == null)
-            return;
-
         Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
         if (hostPlayer == null)
             return;
@@ -400,9 +376,7 @@ public class MapManager : MonoBehaviour
     public void CreatePlayerZone(Player player, Direction direction = Direction.South)
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager != null
-            ? playerManager.GetPlayerById(NetworkManager.ServerClientId)
-            : null;
+        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
 
         if (player.currentZone != null)
         {
@@ -1006,9 +980,7 @@ public class MapManager : MonoBehaviour
         Side side)
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager != null
-            ? playerManager.GetPlayerById(NetworkManager.ServerClientId)
-            : null;
+        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
 
         ZoneData currentZoneData =
             map[newPos.y, newPos.x];
@@ -1075,9 +1047,7 @@ public class MapManager : MonoBehaviour
     public void ApplyForgottenCrossroadsTeleportVisual(Player player, Vector2Int position)
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager != null
-            ? playerManager.GetPlayerById(NetworkManager.ServerClientId)
-            : null;
+        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
 
         if (player == null ||
             BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight) ||
@@ -1101,9 +1071,10 @@ public class MapManager : MonoBehaviour
     {
         map[position.y, position.x].chestOpened = true;
 
-        Player actualPlayer = GetLocalPlayer();
+        PlayerManager playerManager = PlayerManager.Instance;
+        Player actualPlayer = playerManager?.GetLocalPlayer();
 
-        Player otherPlayer = GetOtherPlayer(actualPlayer);
+        Player otherPlayer = playerManager?.GetOtherPlayer(actualPlayer);
 
         UpdateChestSprite(actualPlayer, position);
         UpdateChestSprite(otherPlayer, position);
