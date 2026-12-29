@@ -8,9 +8,10 @@ public class Chest : MonoBehaviour
     public Inventory inventory = new();
     public ChestUI chestUI;
 
-    public void Init(ChestUI chestUI, bool isOpen)
+    public void Init(ChestUI chestUI, bool isOpen, Inventory inventory)
     {
         this.chestUI = chestUI;
+        this.inventory = inventory;
 
         GetComponent<SpriteRenderer>().sprite = GetSprite(isOpen);
     }

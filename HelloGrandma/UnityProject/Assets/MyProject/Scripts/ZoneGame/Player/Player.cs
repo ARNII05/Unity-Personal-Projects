@@ -547,19 +547,8 @@ public class Player : NetworkBehaviour
 
         Zone currentZone = zone.GetComponent<Zone>();
 
-        Chest[] chests = zone.GetComponentsInChildren<Chest>(true);
-
-        if (chests != null)
-        {
-            foreach (Chest chest in chests)
-            {
-                if (chest == null)
-                    continue;
-                
-                chest.Init(GameObject.Find("ChestPanel").GetComponent<ChestUI>(), zoneData.chestOpened);
-                chest.inventory = zoneData.chestInventory;
-            }
-        }
+        ChestUI chestUI = GameObject.Find("ChestPanel").GetComponent<ChestUI>();
+        Chest[] chests = currentZone.InitializeChests(chestUI, zoneData);
 
         if (player.IsOwner)
         {

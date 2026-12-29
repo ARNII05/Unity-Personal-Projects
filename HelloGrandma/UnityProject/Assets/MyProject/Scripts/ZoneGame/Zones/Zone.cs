@@ -37,6 +37,25 @@ public class Zone : MonoBehaviour
         }
     }
 
+    public Chest[] InitializeChests(ChestUI chestUI, ZoneData zoneData)
+    {
+        Chest[] chests = GetComponentsInChildren<Chest>(true);
+
+        foreach (Chest chest in chests)
+        {
+            if (chest == null)
+                continue;
+
+            chest.Init(
+                chestUI,
+                zoneData.chestOpened,
+                zoneData.chestInventory
+            );
+        }
+
+        return chests;
+    }
+
     private void SetProtectorColor(Direction direction, bool isCursed)
     {
         foreach (var protector in protectors)
