@@ -7038,6 +7038,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 340b680909b45165b7f9fe37a26d4a2c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerManager
+  serverPlayerScenePosition: {x: -49.4, y: 1.1, z: -6.2}
+  clientPlayerScenePosition: {x: 421.3, y: -3.14, z: -6.2}
 --- !u!4 &313328180
 Transform:
   m_ObjectHideFlags: 0
@@ -28892,8 +28894,6 @@ MonoBehaviour:
   grandmaPos: {x: 0, y: 0}
   startPos: {x: 0, y: 0}
   wolfDenPos: {x: 0, y: 0}
-  player1RealPos: {x: -49.4, y: 1.1, z: -6.2}
-  player2RealPos: {x: 421.3, y: -3.14, z: -6.2}
   wolf: {fileID: 310874355}
   owl: {fileID: 1619393891}
   enemyType: 2

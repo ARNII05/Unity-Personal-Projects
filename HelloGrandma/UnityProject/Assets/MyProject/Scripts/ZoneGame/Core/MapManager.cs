@@ -32,9 +32,6 @@ public class MapManager : MonoBehaviour
 
     public ZoneData[,] map = new ZoneData[mapHeight, mapWidth];
 
-    [SerializeField] private Vector3 player1RealPos;
-    [SerializeField] private Vector3 player2RealPos;
-
     public Wolf wolf;
 
     public Owl owl;
@@ -133,12 +130,7 @@ public class MapManager : MonoBehaviour
     private void GenerateMap()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
-        if (hostPlayer == null)
-            return;
-
-        Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
-        if (clientPlayer == null)
+        if (playerManager == null || !playerManager.ArePlayersRegistered)
             return;
 
         const int maxAttempts = 100;
@@ -151,7 +143,7 @@ public class MapManager : MonoBehaviour
 
             GenerateStartPositions();
 
-            InitPlayersInfo();
+            playerManager.InitializePlayerScenePositions();
 
             ImplementRiver();
 
@@ -177,9 +169,12 @@ public class MapManager : MonoBehaviour
 
                 //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.GrandmaHouse, startPos);
 
-                hostPlayer.NetworkMapPos.Value = startPos;
-                clientPlayer.NetworkMapPos.Value = startPos;
+                if (!playerManager.SetPlayersMapPosition(startPos))
+                    return;
 
+                Player hostPlayer = playerManager.Players.FirstOrDefault(
+                    player => player != null &&
+                              player.OwnerClientId == NetworkManager.ServerClientId);
                 MapDebugTools.PrintMap(map, hostPlayer, grandmaPos);
                 CreateInitialZones();
                 IsMapReady = true;
@@ -250,7 +245,9 @@ public class MapManager : MonoBehaviour
     private void SendMapToClient()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.Players.FirstOrDefault(
+            player => player != null &&
+                      player.OwnerClientId == NetworkManager.ServerClientId);
         if (hostPlayer == null)
             return;
 
@@ -332,51 +329,32 @@ public class MapManager : MonoBehaviour
             }
         }
 
-        InitPlayersInfo();
+        PlayerManager.Instance.InitializePlayerScenePositions();
 
         CreateInitialZones();
 
         IsMapReady = true;
     }
 
-    private void InitPlayersInfo()
-    {
-        PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
-        if (hostPlayer == null)
-            return;
-
-        Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
-        if (clientPlayer == null)
-            return;
-
-        hostPlayer.transform.position =
-            player1RealPos;
-
-        clientPlayer.transform.position =
-            player2RealPos;
-    }
-
     private void CreateInitialZones()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
-        if (hostPlayer == null)
+        if (playerManager == null || !playerManager.ArePlayersRegistered)
             return;
 
-        Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
-        if (clientPlayer == null)
-            return;
-
-        CreatePlayerZone(hostPlayer);
-
-        CreatePlayerZone(clientPlayer);
+        foreach (Player player in playerManager.Players)
+        {
+            if (player != null)
+                CreatePlayerZone(player);
+        }
     }
 
     public void CreatePlayerZone(Player player, Direction direction = Direction.South)
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.Players.FirstOrDefault(
+            candidate => candidate != null &&
+                         candidate.OwnerClientId == NetworkManager.ServerClientId);
 
         if (player.currentZone != null)
         {
@@ -980,7 +958,9 @@ public class MapManager : MonoBehaviour
         Side side)
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.Players.FirstOrDefault(
+            candidate => candidate != null &&
+                         candidate.OwnerClientId == NetworkManager.ServerClientId);
 
         ZoneData currentZoneData =
             map[newPos.y, newPos.x];
@@ -1047,7 +1027,9 @@ public class MapManager : MonoBehaviour
     public void ApplyForgottenCrossroadsTeleportVisual(Player player, Vector2Int position)
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.Players.FirstOrDefault(
+            candidate => candidate != null &&
+                         candidate.OwnerClientId == NetworkManager.ServerClientId);
 
         if (player == null ||
             BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight) ||
@@ -1072,12 +1054,11 @@ public class MapManager : MonoBehaviour
         map[position.y, position.x].chestOpened = true;
 
         PlayerManager playerManager = PlayerManager.Instance;
-        Player actualPlayer = playerManager?.GetLocalPlayer();
-
-        Player otherPlayer = playerManager?.GetOtherPlayer(actualPlayer);
-
-        UpdateChestSprite(actualPlayer, position);
-        UpdateChestSprite(otherPlayer, position);
+        if (playerManager != null)
+        {
+            foreach (Player player in playerManager.Players)
+                UpdateChestSprite(player, position);
+        }
 
         OnChestOpened?.Invoke(position);
     }
@@ -1088,6 +1069,9 @@ public class MapManager : MonoBehaviour
             return;
 
         if (player.NetworkMapPos.Value != position)
+            return;
+
+        if (player.currentZone == null)
             return;
 
         Chest[] chests = player.currentZone.GetComponentsInChildren<Chest>();

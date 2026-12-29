@@ -12,6 +12,10 @@ public class PlayerManager : MonoBehaviour
     private bool roleSelectorInitializationRequested;
     private bool playerNamesRequested;
 
+    [SerializeField] private Vector3 serverPlayerScenePosition;
+
+    [SerializeField] private Vector3 clientPlayerScenePosition;
+
     public IReadOnlyList<Player> Players => players;
     public int PlayerCount => players.Count;
     public bool ArePlayersRegistered => players.Count == 2 && GetPlayerById(NetworkManager.ServerClientId) != null;
@@ -124,5 +128,48 @@ public class PlayerManager : MonoBehaviour
                 return other;
 
         return null;
+    }
+
+    public bool InitializePlayerScenePositions()
+    {
+        if (!ArePlayersRegistered || NetworkManager.Singleton == null)
+            return false;
+
+        ulong serverClientId = NetworkManager.ServerClientId;
+        bool serverPlayerFound = false;
+        bool clientPlayerFound = false;
+
+        foreach (Player player in Players)
+        {
+            if (player == null)
+                return false;
+
+            bool isServerPlayer = player.OwnerClientId == serverClientId;
+            player.transform.position = isServerPlayer
+                ? serverPlayerScenePosition
+                : clientPlayerScenePosition;
+
+            serverPlayerFound = serverPlayerFound || isServerPlayer;
+            clientPlayerFound = clientPlayerFound || !isServerPlayer;
+        }
+
+        return serverPlayerFound && clientPlayerFound;
+    }
+
+    public bool SetPlayersMapPosition(Vector2Int position)
+    {
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer ||
+            !ArePlayersRegistered)
+            return false;
+
+        foreach (Player player in Players)
+        {
+            if (player == null)
+                return false;
+
+            player.NetworkMapPos.Value = position;
+        }
+
+        return true;
     }
 }

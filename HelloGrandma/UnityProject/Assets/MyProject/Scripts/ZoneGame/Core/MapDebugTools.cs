@@ -51,7 +51,7 @@ public static class MapDebugTools
     }
 
     public static void PrintMap(ZoneData[,] map,
-        Player player1,
+        Player player,
         Vector2Int grandmaPos,
         bool showPIconOnMap = true
         )
@@ -77,9 +77,9 @@ public static class MapDebugTools
                     new(x, y);
 
                 if (
-                    player1 != null &&
+                    player != null &&
                     currentPos ==
-                    player1.NetworkMapPos.Value &&
+                    player.NetworkMapPos.Value &&
                     showPIconOnMap)
                 {
                     mapLayout.Append("[P]");
