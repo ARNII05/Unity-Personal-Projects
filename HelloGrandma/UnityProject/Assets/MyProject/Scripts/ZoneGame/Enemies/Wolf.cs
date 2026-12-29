@@ -46,9 +46,18 @@ public class Wolf : NetworkBehaviour
         if (IsServer)
         {
             UnsubscribeFromPlayers();
+            readyToMove = false;
 
-            player1 = MapManager.Instance.Player1;
-            player2 = MapManager.Instance.Player2;
+            PlayerManager playerManager = PlayerManager.Instance;
+            player1 = playerManager?.GetPlayerById(NetworkManager.ServerClientId);
+            player2 = player1 != null ? playerManager.GetOtherPlayer(player1) : null;
+
+            if (player1 == null || player2 == null)
+            {
+                player1 = null;
+                player2 = null;
+                return;
+            }
 
             player1.NetworkMapPos.OnValueChanged += UpdateWolfState;
             player2.NetworkMapPos.OnValueChanged += UpdateWolfState;
