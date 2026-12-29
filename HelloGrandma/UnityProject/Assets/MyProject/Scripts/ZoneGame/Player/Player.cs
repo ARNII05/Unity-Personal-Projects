@@ -1088,8 +1088,15 @@ public class Player : NetworkBehaviour
         IsWalking.OnValueChanged -= OnWalkingChanged;
         NetworkDirection.OnValueChanged -= OnDirectionChanged;
 
-        if (PlayerManager.Instance != null && PlayerManager.Instance.UnregisterPlayer(this))
-            MapManager.Instance?.InvalidateMap();
+        GameObject zoneToDestroy = currentZone;
+        currentZone = null;
+        
+        if (zoneToDestroy != null)
+            Destroy(zoneToDestroy);
+
+        if (PlayerManager.Instance != null 
+            && MapManager.Instance != null && PlayerManager.Instance.UnregisterPlayer(this))
+            MapManager.Instance.InvalidateMap();
 
         if (gameplayInitializationCoroutine != null)
         {
