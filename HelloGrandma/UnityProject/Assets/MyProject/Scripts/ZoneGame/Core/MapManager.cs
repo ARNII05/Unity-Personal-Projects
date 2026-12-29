@@ -823,6 +823,38 @@ public class MapManager : MonoBehaviour
             : (false, position);
     }
 
+    public void ApplyFirstRiverDirection(
+        Vector2Int position,
+        Direction direction)
+    {
+        if (direction is not (Direction.North or Direction.South) ||
+            BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight))
+            return;
+
+        ZoneData zoneData = map[position.y, position.x];
+        if (zoneData == null ||
+            ZoneVault.GetZoneType(zoneData) != ZoneType.HorizontalRiver ||
+            zoneData.firstRiverDirection != Direction.None)
+            return;
+
+        zoneData.firstRiverDirection = direction;
+
+        PlayerManager playerManager = PlayerManager.Instance;
+        if (playerManager == null)
+            return;
+
+        foreach (Player player in playerManager.Players)
+        {
+            if (player == null ||
+                player.NetworkMapPos.Value != position ||
+                player.currentZone == null)
+                continue;
+
+            if (player.currentZone.TryGetComponent<River>(out var river))
+                river.UpdateHorizontalRiver();
+        }
+    }
+
     public Vector3 GetPlayerTeleportPoint(Player player, Vector2Int position)
     {
         Player serverPlayer = PlayerManager.Instance?.ServerPlayer;

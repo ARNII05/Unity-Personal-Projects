@@ -1056,7 +1056,7 @@ public class Player : NetworkBehaviour
             zoneData.firstRiverDirection != Direction.None)
             return;
 
-        zoneData.firstRiverDirection = direction;
+        MapManager.Instance.ApplyFirstRiverDirection(position, direction);
 
         SendFirstRiverDirectionClientRpc(
             position,
@@ -1069,20 +1069,10 @@ public class Player : NetworkBehaviour
         Vector2Int position,
         Direction direction)
     {
-        MapManager mapManager = MapManager.Instance;
+        if (IsServer)
+            return;
 
-        mapManager.map[position.y, position.x].firstRiverDirection = direction;
-
-        foreach (Player player in PlayerManager.Instance.Players)
-        {
-            if (player == null ||
-                player.NetworkMapPos.Value != position ||
-                player.currentZone == null)
-                continue;
-
-            if (player.currentZone.TryGetComponent<River>(out var river))
-                river.UpdateHorizontalRiver();
-        }
+        MapManager.Instance.ApplyFirstRiverDirection(position, direction);
     }
 
     public override void OnNetworkSpawn()
