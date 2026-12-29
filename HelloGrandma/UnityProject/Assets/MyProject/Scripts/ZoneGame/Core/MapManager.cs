@@ -151,6 +151,18 @@ public class MapManager : MonoBehaviour
 
     private void GenerateMap()
     {
+        PlayerManager playerManager = PlayerManager.Instance;
+        if (playerManager == null)
+            return;
+
+        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        if (hostPlayer == null)
+            return;
+
+        Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
+        if (clientPlayer == null)
+            return;
+
         const int maxAttempts = 100;
 
         for (int attempt = 0; attempt < maxAttempts; attempt++)
@@ -187,10 +199,10 @@ public class MapManager : MonoBehaviour
 
                 //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.GrandmaHouse, startPos);
 
-                Player1.NetworkMapPos.Value = startPos;
-                Player2.NetworkMapPos.Value = startPos;
+                hostPlayer.NetworkMapPos.Value = startPos;
+                clientPlayer.NetworkMapPos.Value = startPos;
 
-                MapDebugTools.PrintMap(map, Player1, grandmaPos);
+                MapDebugTools.PrintMap(map, hostPlayer, grandmaPos);
                 CreateInitialZones();
                 IsMapReady = true;
                 SendMapToClient();
@@ -259,6 +271,14 @@ public class MapManager : MonoBehaviour
 
     private void SendMapToClient()
     {
+        PlayerManager playerManager = PlayerManager.Instance;
+        if (playerManager == null)
+            return;
+
+        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        if (hostPlayer == null)
+            return;
+
         MapSerializationUtils.PrepareMapData(
             map,
             mapWidth,
@@ -268,8 +288,8 @@ public class MapManager : MonoBehaviour
             out int[] chestAmounts,
             out int[] chestItemCounts
         );
-        
-        Player1.SendMapClientRpc(
+
+        hostPlayer.SendMapClientRpc(
             zoneTypes,
             chestItemTypes,
             chestAmounts,
@@ -348,30 +368,42 @@ public class MapManager : MonoBehaviour
 
     private void InitPlayersInfo()
     {
-        if (Player1 == null ||
-            Player2 == null)
-        {
+        PlayerManager playerManager = PlayerManager.Instance;
+        if (playerManager == null)
             return;
-        }
 
-        Player1.transform.position =
+        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        if (hostPlayer == null)
+            return;
+
+        Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
+        if (clientPlayer == null)
+            return;
+
+        hostPlayer.transform.position =
             player1RealPos;
 
-        Player2.transform.position =
+        clientPlayer.transform.position =
             player2RealPos;
     }
 
     private void CreateInitialZones()
     {
-        if (Player1 == null ||
-            Player2 == null)
-        {
+        PlayerManager playerManager = PlayerManager.Instance;
+        if (playerManager == null)
             return;
-        }
 
-        CreatePlayerZone(Player1);
+        Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
+        if (hostPlayer == null)
+            return;
 
-        CreatePlayerZone(Player2);
+        Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
+        if (clientPlayer == null)
+            return;
+
+        CreatePlayerZone(hostPlayer);
+
+        CreatePlayerZone(clientPlayer);
     }
 
     public void CreatePlayerZone(Player player, Direction direction = Direction.South)
