@@ -112,7 +112,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
         subscribedMapManager = MapManager.Instance;
         subscribedMapManager.OnChestOpened += UpdateZoneInfo;
-        subscribedOwl = MapManager.instance.owl;
+        subscribedOwl = EnemyManager.Instance.Owl;
         subscribedOwl.OnCurseStateChanged += UpdateMap;
 
         InitMap();
@@ -169,7 +169,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         UIManager.Instance.PlayZoneTransition(
             () =>
             {
-                MapManager.Instance.TeleportPlayer(player);
+                player.CompleteForgottenCrossroadsTeleportServerRpc();
             },
             player
         );
@@ -306,7 +306,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     private void UpdateMap()
     {
-        bool playerIsCursed = MapManager.Instance.owl
+        bool playerIsCursed = EnemyManager.Instance.Owl
             .IsZoneCursed(player.NetworkMapPos.Value);
 
         Transform[] orderedTransforms = grid.transform
@@ -326,7 +326,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
                 ZoneType.HorizontalRiver or ZoneType.VerticalRiver;
 
             bool sameCurseSide = playerIsCursed ==
-                MapManager.Instance.owl.IsZoneCursed(zonePos);
+                EnemyManager.Instance.Owl.IsZoneCursed(zonePos);
 
             child.gameObject.SetActive(
                 player.discoveredZones.Contains(zonePos) &&

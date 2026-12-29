@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
-using Unity.Netcode.Components;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -31,10 +30,6 @@ public class MapManager : MonoBehaviour
     private const int MinAccessibleTilesBeforeRiver = 10;
 
     public ZoneData[,] map = new ZoneData[mapHeight, mapWidth];
-
-    public Wolf wolf;
-
-    public Owl owl;
 
     public event Action<Vector2Int> OnChestOpened;
 
@@ -187,38 +182,12 @@ public class MapManager : MonoBehaviour
         Debug.LogError("Can't generate a valid map in 100 attempts.");
     }
 
-    public void SetMainEnemy()
+    private void SetMainEnemy()
     {
-        if (enemyType == EnemyType.None)
-        {
-            int index = Random.Range(0, 2);
-
-            enemyType = index == 0 ? EnemyType.Wolf : EnemyType.Owl;
-        }
-
-        if (enemyType == EnemyType.Owl)
-            return;
+        enemyType = EnemyManager.Instance.SelectMainEnemy(enemyType);
 
         if (enemyType == EnemyType.Wolf)
             PutWolfDenPos(startPos, grandmaPos);
-    }
-
-    public void InitMainEnemy()
-    {
-        switch (enemyType)
-        {
-            case EnemyType.Wolf:
-                wolf.Init();
-                break;
-
-            case EnemyType.Owl:
-                owl.Init();
-                break;
-            
-            default:
-                Debug.LogError("Main enemy is None");
-                break;
-        }
     }
 
     private void SetZoneAt(Vector2Int position, ZoneData zoneData)
@@ -345,99 +314,7 @@ public class MapManager : MonoBehaviour
         foreach (Player player in playerManager.Players)
         {
             if (player != null)
-                CreatePlayerZone(player);
-        }
-    }
-
-    public void CreatePlayerZone(Player player, Direction direction = Direction.South)
-    {
-        PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager?.Players.FirstOrDefault(
-            candidate => candidate != null &&
-                         candidate.OwnerClientId == NetworkManager.ServerClientId);
-
-        if (player.currentZone != null)
-        {
-            Destroy(player.currentZone);
-        }
-
-        Vector2Int position = player.NetworkMapPos.Value;
-
-        ZoneData zoneData = map[position.y, position.x];
-
-        GameObject prefab = ZoneVault.GetZonePrefab(ZoneVault.GetZoneType(zoneData));
-
-        if (prefab == null)
-            return;
-
-        Vector3 zonePosition = zoneData.GetPlayerZonePosition(player == hostPlayer);
-
-        GameObject zone = Instantiate(
-            prefab,
-            zonePosition,
-            Quaternion.identity
-        );
-
-        player.currentZone = zone;
-
-        Zone currentZone = zone.GetComponent<Zone>();
-
-        Chest[] chests = zone.GetComponentsInChildren<Chest>(true);
-
-        if (chests != null)
-        {
-            foreach (Chest chest in chests)
-            {
-                if (chest == null)
-                    continue;
-                
-                chest.Init(GameObject.Find("ChestPanel").GetComponent<ChestUI>(), zoneData.chestOpened);
-                chest.inventory = zoneData.chestInventory;
-            }
-        }
-
-        if (player.IsOwner)
-        {
-            if (chests.Length > 0 && chests[0] != null)
-                chests[0].chestUI.SetInventory(
-                    zoneData.chestInventory);
-
-            if (player.discoveredZones.Add(position))
-                player.UpdateDiscoveredZonesStatsRpc(position);
-        }
-
-        currentZone.Setup(
-            position,
-            map
-        );
-
-        if (hostPlayer != null &&
-            NetworkManager.Singleton.IsServer &&
-            ZoneVault.GetZoneType(zoneData) == ZoneType.HorizontalRiver &&
-            zoneData.firstRiverDirection == Direction.None &&
-            (direction == Direction.North || direction == Direction.South))
-        {
-            hostPlayer.SendFirstRiverDirectionServerRpc(
-                position,
-                direction switch
-                {
-                    Direction.North => Direction.South,
-                    Direction.South => Direction.North,
-                    _ => direction
-                });
-        }
-
-        if (ZoneVault.GetZoneType(zoneData) == ZoneType.HorizontalRiver ||
-            ZoneVault.GetZoneType(zoneData) == ZoneType.VerticalRiver)
-        {
-            River actualRiver = zone.GetComponent<River>();
-            actualRiver.Init(position);
-        }
-
-        if (ZoneVault.GetZoneType(zoneData) == ZoneType.Swamp)
-        {
-            SwampZone swamp = zone.GetComponent<SwampZone>();
-            swamp.Init(position, player);
+                player.CreateCurrentZone();
         }
     }
 
@@ -912,45 +789,6 @@ public class MapManager : MonoBehaviour
         }
     }
 
-    public void OnSwapingZone(
-        Player player,
-        Direction direction,
-        Side side)
-    {
-        var moveResult =
-            CanSwapZone(
-                player.NetworkMapPos.Value,
-                direction
-            );
-
-        if (!moveResult.canMove)
-        {
-            LogManager.Log(
-                $"Cannot move {direction}. Out of bounds."
-            );
-
-            return;
-        }
-
-        Vector2Int newPos =
-            moveResult.newPos;
-
-        if (player.State.Value == PlayerState.Transitioning)
-            return;
-
-        player.RequestZoneTransitionServerRpc(direction, newPos);
-
-        UIManager.Instance.PlayZoneTransition(
-            () =>
-            {
-                player.NearbyObjects.ClearNearbyObjects();
-                
-                player.SetNetworkMapPosServerRpc(newPos, direction, side);
-            },
-            player
-        );
-    }
-
     public Vector3 GetPlayerEntryPoint(
         Player player,
         Direction direction,
@@ -977,7 +815,7 @@ public class MapManager : MonoBehaviour
         );
     }
 
-    private (bool canMove, Vector2Int newPos) CanSwapZone(
+    public (bool canMove, Vector2Int newPos) CanSwapZone(
         Vector2Int position,
         Direction direction)
     {
@@ -997,94 +835,24 @@ public class MapManager : MonoBehaviour
             : (false, position);
     }
 
-    public void TeleportPlayer(Player player)
+    public Vector3 GetPlayerTeleportPoint(Player player, Vector2Int position)
     {
-        player.CompleteForgottenCrossroadsTeleportServerRpc();
-    }
-
-    public void ApplyZoneMoveVisual(Player player, Vector2Int position, Direction direction, Side side)
-    {
-        if (player == null ||
-            BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight) ||
-            map[position.y, position.x] == null)
-            return;
-
-        Vector3 target = GetPlayerEntryPoint(player, direction, position, side);
-        if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
-        {
-            networkTransform.Teleport(
-                target,
-                player.transform.rotation,
-                player.transform.localScale
-            );
-        }
-        else
-        {
-            player.transform.position = target;
-        }
-    }
-
-    public void ApplyForgottenCrossroadsTeleportVisual(Player player, Vector2Int position)
-    {
-        PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager?.Players.FirstOrDefault(
+        Player serverPlayer = PlayerManager.Instance?.Players.FirstOrDefault(
             candidate => candidate != null &&
                          candidate.OwnerClientId == NetworkManager.ServerClientId);
 
-        if (player == null ||
-            BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight) ||
-            map[position.y, position.x] == null)
-            return;
-
-        Vector3 target = map[position.y, position.x]
-            .GetPlayerTpPosition(player == hostPlayer);
-
-        if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
-        {
-            networkTransform.Teleport(target, player.transform.rotation, player.transform.localScale);
-        }
-        else
-        {
-            player.transform.position = target;
-        }
+        return map[position.y, position.x].GetPlayerTpPosition(player == serverPlayer);
     }
 
-    public void UpdateChestUINetworking(Vector2Int position)
+    public void MarkChestOpened(Vector2Int position)
     {
         map[position.y, position.x].chestOpened = true;
 
-        PlayerManager playerManager = PlayerManager.Instance;
-        if (playerManager != null)
-        {
-            foreach (Player player in playerManager.Players)
-                UpdateChestSprite(player, position);
-        }
+        PlayerManager.Instance?.RefreshPlayerChestVisuals(position);
 
         OnChestOpened?.Invoke(position);
     }
 
-    private void UpdateChestSprite(Player player, Vector2Int position)
-    {
-        if (player == null)
-            return;
-
-        if (player.NetworkMapPos.Value != position)
-            return;
-
-        if (player.currentZone == null)
-            return;
-
-        Chest[] chests = player.currentZone.GetComponentsInChildren<Chest>();
-
-        if (chests == null)
-            return;
-
-        foreach (var chest in chests)
-        {
-            chest.GetComponent<SpriteRenderer>().sprite =
-                chest.GetSprite();
-        }
-    }
 }
 
 public enum EnemyType

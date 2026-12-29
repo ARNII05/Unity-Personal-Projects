@@ -15,6 +15,11 @@ public class Chest : MonoBehaviour
         GetComponent<SpriteRenderer>().sprite = GetSprite(isOpen);
     }
 
+    public void RefreshVisual()
+    {
+        GetComponent<SpriteRenderer>().sprite = GetSprite();
+    }
+
     public void OnOpen(Player player)
     {
         if (chestType == ChestType.Normal)

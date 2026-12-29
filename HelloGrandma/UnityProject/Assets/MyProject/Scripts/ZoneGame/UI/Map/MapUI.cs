@@ -101,12 +101,12 @@ public class MapUI : MonoBehaviour
             MapManager.instance != null &&
             MapManager.Instance.IsMapReady);
 
-        if (subscribedOwl != MapManager.instance.owl)
+        if (subscribedOwl != EnemyManager.Instance.Owl)
         {
             if (subscribedOwl != null)
                 subscribedOwl.OnCurseStateChanged -= UpdateMap;
 
-            subscribedOwl = MapManager.instance.owl;
+            subscribedOwl = EnemyManager.Instance.Owl;
         }
 
         subscribedOwl.OnCurseStateChanged -= UpdateMap;
@@ -266,7 +266,7 @@ public class MapUI : MonoBehaviour
 
         return nearestDistance == new Vector2Int(-1, -1)
             ? "Sin fragmentos"
-            : $"X: {nearestDistance.x + 1} Y: {nearestDistance.y + 1}";
+            : $"{nearestDistance.x + 1}, {nearestDistance.y + 1}";
     }
 
     private void UpdateZoneIcons()

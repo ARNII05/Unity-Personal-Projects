@@ -148,7 +148,7 @@ public class CraftingUI : MonoBehaviour
 
         if (MapManager.Instance.enemyType == EnemyType.Owl)
         {
-            Owl owl = MapManager.Instance.owl;
+            Owl owl = EnemyManager.Instance.Owl;
 
             bool isBuilder = player.Role.Value == PlayerRole.Builder;
 
@@ -165,7 +165,7 @@ public class CraftingUI : MonoBehaviour
 
     public void OnPurificationButtonClicked()
     {
-        MapManager.Instance.owl.CraftPurificationAmuletRpc();
+        EnemyManager.Instance.Owl.CraftPurificationAmuletRpc();
     }
 
     public void OpenCraftingUI()

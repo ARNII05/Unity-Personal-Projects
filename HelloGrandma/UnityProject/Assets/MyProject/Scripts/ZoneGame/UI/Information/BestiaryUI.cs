@@ -34,8 +34,8 @@ public class BestiaryUI : MonoBehaviour
 
     private void Start()
     {
-        wolf = GameObject.Find("WolfManager").GetComponent<Wolf>();
-        owl = GameObject.Find("OwlManager").GetComponent<Owl>();
+        wolf = EnemyManager.Instance.Wolf;
+        owl = EnemyManager.Instance.Owl;
 
         bestiaryUI = transform.Find("BestiaryUI").gameObject;
         owlObj = bestiaryUI.transform.Find("Owl").gameObject;

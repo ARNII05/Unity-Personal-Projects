@@ -200,7 +200,7 @@ public class GrandmaUI : NetworkBehaviour
 
         GameManager.Instance.gameEnded = true;
 
-        MapManager.Instance.wolf.SetReadyToMove(false);
+        EnemyManager.Instance.Wolf.SetReadyToMove(false);
 
         PlayerStatsData gardenerData = player.Role.Value == PlayerRole.Gardener
             ? player.Stats.GetStatsData()

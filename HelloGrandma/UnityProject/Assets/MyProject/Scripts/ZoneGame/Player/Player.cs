@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Unity.Netcode;
+using Unity.Netcode.Components;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -207,7 +208,7 @@ public class Player : NetworkBehaviour
 
     public void InteractWithCursedRocks(Direction dir)
     {
-        MapManager.Instance.owl.BreakCursedRocksRpc(dir);
+        EnemyManager.Instance.Owl.BreakCursedRocksRpc(dir);
     }
 
     public void SetState(PlayerState newState)
@@ -514,6 +515,99 @@ public class Player : NetworkBehaviour
         riverZone.SwapGameObjectStatus();
     }
 
+    public void CreateCurrentZone(Direction direction = Direction.South)
+    {
+        Player player = this;
+        PlayerManager playerManager = PlayerManager.Instance;
+        Player hostPlayer = playerManager?.Players.FirstOrDefault(
+            candidate => candidate != null &&
+                         candidate.OwnerClientId == NetworkManager.ServerClientId);
+
+        if (player.currentZone != null)
+        {
+            Destroy(player.currentZone);
+        }
+
+        Vector2Int position = player.NetworkMapPos.Value;
+
+        ZoneData zoneData = MapManager.Instance.map[position.y, position.x];
+
+        GameObject prefab = ZoneVault.GetZonePrefab(ZoneVault.GetZoneType(zoneData));
+
+        if (prefab == null)
+            return;
+
+        Vector3 zonePosition = zoneData.GetPlayerZonePosition(player == hostPlayer);
+
+        GameObject zone = Instantiate(
+            prefab,
+            zonePosition,
+            Quaternion.identity
+        );
+
+        player.currentZone = zone;
+
+        Zone currentZone = zone.GetComponent<Zone>();
+
+        Chest[] chests = zone.GetComponentsInChildren<Chest>(true);
+
+        if (chests != null)
+        {
+            foreach (Chest chest in chests)
+            {
+                if (chest == null)
+                    continue;
+                
+                chest.Init(GameObject.Find("ChestPanel").GetComponent<ChestUI>(), zoneData.chestOpened);
+                chest.inventory = zoneData.chestInventory;
+            }
+        }
+
+        if (player.IsOwner)
+        {
+            if (chests.Length > 0 && chests[0] != null)
+                chests[0].chestUI.SetInventory(
+                    zoneData.chestInventory);
+
+            if (player.discoveredZones.Add(position))
+                player.UpdateDiscoveredZonesStatsRpc(position);
+        }
+
+        currentZone.Setup(
+            position,
+            MapManager.Instance.map
+        );
+
+        if (hostPlayer != null &&
+            NetworkManager.Singleton.IsServer &&
+            ZoneVault.GetZoneType(zoneData) == ZoneType.HorizontalRiver &&
+            zoneData.firstRiverDirection == Direction.None &&
+            (direction == Direction.North || direction == Direction.South))
+        {
+            hostPlayer.SendFirstRiverDirectionServerRpc(
+                position,
+                direction switch
+                {
+                    Direction.North => Direction.South,
+                    Direction.South => Direction.North,
+                    _ => direction
+                });
+        }
+
+        if (ZoneVault.GetZoneType(zoneData) == ZoneType.HorizontalRiver ||
+            ZoneVault.GetZoneType(zoneData) == ZoneType.VerticalRiver)
+        {
+            River actualRiver = zone.GetComponent<River>();
+            actualRiver.Init(position);
+        }
+
+        if (ZoneVault.GetZoneType(zoneData) == ZoneType.Swamp)
+        {
+            SwampZone swamp = zone.GetComponent<SwampZone>();
+            swamp.Init(position, player);
+        }
+    }
+
     public void ChangeZone()
     {
         if (LocalState == PlayerState.Transitioning)
@@ -522,10 +616,25 @@ public class Player : NetworkBehaviour
         Direction direction = nearbyObjects.CurrentBorderZone.direction;
         Side side = nearbyObjects.CurrentBorderZone.side;
 
-        MapManager.Instance.OnSwapingZone(
-            this,
-            direction,
-            side
+        var moveResult = MapManager.Instance.CanSwapZone(NetworkMapPos.Value, direction);
+        if (!moveResult.canMove)
+        {
+            LogManager.Log($"Cannot move {direction}. Out of bounds.");
+            return;
+        }
+
+        Vector2Int newPos = moveResult.newPos;
+        if (State.Value == PlayerState.Transitioning)
+            return;
+
+        RequestZoneTransitionServerRpc(direction, newPos);
+        UIManager.Instance.PlayZoneTransition(
+            () =>
+            {
+                NearbyObjects.ClearNearbyObjects();
+                SetNetworkMapPosServerRpc(newPos, direction, side);
+            },
+            this
         );
     }
 
@@ -596,7 +705,7 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void UpdateOpenedChestClientRpc(Vector2Int position)
     {
-        MapManager.Instance.UpdateChestUINetworking(position);
+        MapManager.Instance.MarkChestOpened(position);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
@@ -786,6 +895,52 @@ public class Player : NetworkBehaviour
         }
     }
 
+    private void ApplyZoneMoveVisual(
+        Vector2Int position,
+        Direction direction,
+        Side side)
+    {
+        MapManager mapManager = MapManager.Instance;
+        if (mapManager == null ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight) ||
+            mapManager.map[position.y, position.x] == null)
+            return;
+
+        Vector3 target = mapManager.GetPlayerEntryPoint(this, direction, position, side);
+        ApplyVisualPosition(target);
+    }
+
+    private void ApplyForgottenCrossroadsTeleportVisual(Vector2Int position)
+    {
+        MapManager mapManager = MapManager.Instance;
+        if (mapManager == null ||
+            BoundsUtils.IsOutOfBounds(position, MapManager.mapWidth, MapManager.mapHeight) ||
+            mapManager.map[position.y, position.x] == null)
+            return;
+
+        ApplyVisualPosition(mapManager.GetPlayerTeleportPoint(this, position));
+    }
+
+    private void ApplyVisualPosition(Vector3 target)
+    {
+        if (TryGetComponent<NetworkTransform>(out var networkTransform))
+        {
+            networkTransform.Teleport(target, transform.rotation, transform.localScale);
+            return;
+        }
+
+        transform.position = target;
+    }
+
+    public void RefreshChestVisuals(Vector2Int position)
+    {
+        if (NetworkMapPos.Value != position || currentZone == null)
+            return;
+
+        foreach (Chest chest in currentZone.GetComponentsInChildren<Chest>())
+            chest.RefreshVisual();
+    }
+
     [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void ApplyZoneMoveVisualClientRpc(
         Vector2Int position,
@@ -793,7 +948,7 @@ public class Player : NetworkBehaviour
         Side side,
         RpcParams rpcParams = default)
     {
-        MapManager.Instance.ApplyZoneMoveVisual(this, position, direction, side);
+        ApplyZoneMoveVisual(position, direction, side);
     }
 
     private bool TryGetAdjacentPosition(
@@ -850,9 +1005,9 @@ public class Player : NetworkBehaviour
             ZoneVault.GetZoneType(destination) is ZoneType.HorizontalRiver or ZoneType.VerticalRiver)
             return false;
 
-        return MapManager.Instance.owl == null ||
-               MapManager.Instance.owl.IsZoneCursed(NetworkMapPos.Value) ==
-               MapManager.Instance.owl.IsZoneCursed(position);
+        return EnemyManager.Instance.Owl == null ||
+               EnemyManager.Instance.Owl.IsZoneCursed(NetworkMapPos.Value) ==
+               EnemyManager.Instance.Owl.IsZoneCursed(position);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
@@ -884,7 +1039,7 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
     private void ApplyForgottenCrossroadsTeleportClientRpc(Vector2Int position, RpcParams rpcParams = default)
     {
-        MapManager.Instance.ApplyForgottenCrossroadsTeleportVisual(this, position);
+        ApplyForgottenCrossroadsTeleportVisual(position);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Server)]
@@ -1311,7 +1466,7 @@ public class Player : NetworkBehaviour
 
         GrandmaUI.Instance.Init(this);
 
-        MapManager.Instance.InitMainEnemy();
+        EnemyManager.Instance.InitializeMainEnemy(MapManager.Instance.enemyType);
 
         AudioManager.Instance.PlayMusic(GameSounds.GetMusicSound(MusicName.ForestAmbience));
     }
@@ -1406,10 +1561,7 @@ public class Player : NetworkBehaviour
         if (!MapManager.Instance.IsMapReady)
             return;
 
-        MapManager.Instance.CreatePlayerZone(
-            this,
-            lastDirection
-        );
+        CreateCurrentZone(lastDirection);
     }
 
     [Rpc(SendTo.NotServer)]

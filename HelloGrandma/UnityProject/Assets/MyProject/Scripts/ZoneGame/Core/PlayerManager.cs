@@ -130,6 +130,12 @@ public class PlayerManager : MonoBehaviour
         return null;
     }
 
+    public void RefreshPlayerChestVisuals(Vector2Int position)
+    {
+        foreach (Player player in Players)
+            player?.RefreshChestVisuals(position);
+    }
+
     public bool InitializePlayerScenePositions()
     {
         if (!ArePlayersRegistered || NetworkManager.Singleton == null)

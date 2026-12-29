@@ -28852,6 +28852,7 @@ GameObject:
   - component: {fileID: 1347194775}
   - component: {fileID: 1347194777}
   - component: {fileID: 1347194776}
+  - component: {fileID: 1347194785}
   - component: {fileID: 1347194778}
   - component: {fileID: 1347194783}
   - component: {fileID: 1347194784}
@@ -28894,8 +28895,6 @@ MonoBehaviour:
   grandmaPos: {x: 0, y: 0}
   startPos: {x: 0, y: 0}
   wolfDenPos: {x: 0, y: 0}
-  wolf: {fileID: 310874355}
-  owl: {fileID: 1619393891}
   enemyType: 2
 --- !u!114 &1347194777
 MonoBehaviour:
@@ -28926,6 +28925,20 @@ MonoBehaviour:
   transitionCanvas: {fileID: 126938444}
   transitionVideo: {fileID: 487292322}
   zoneChangeDelay: 0.7
+--- !u!114 &1347194785
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1347194773}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 74b09ea3178841d4b568e932fd8b6a21, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyManager
+  wolf: {fileID: 310874355}
+  owl: {fileID: 1619393891}
 --- !u!114 &1347194783
 MonoBehaviour:
   m_ObjectHideFlags: 0
