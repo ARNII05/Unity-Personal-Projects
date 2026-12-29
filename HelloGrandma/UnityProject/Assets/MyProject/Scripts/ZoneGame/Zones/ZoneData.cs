@@ -118,7 +118,7 @@ public class Forest : ZoneData
         player2EntryPoints[2] = new Vector3(503.1f, 3.7f, -6.2f);
         player2EntryPoints[3] = new Vector3(330.1f, 3.7f, -6.2f);
 
-        player1TpZonePos = new Vector3(-64.9f, -4f, -6.2f);
+        player1TpZonePos = new Vector3(-44.9f, 12f, -6.2f);
         player2TpZonePos = new Vector3(421.1f, 9.8f, -6.2f);
     }
 }
