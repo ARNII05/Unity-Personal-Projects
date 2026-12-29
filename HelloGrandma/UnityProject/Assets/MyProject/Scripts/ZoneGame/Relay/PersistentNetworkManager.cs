@@ -106,25 +106,23 @@ public class PersistentNetworkManager : MonoBehaviour
             return;
         }
 
-        if (MapManager.Instance == null)
-        {
-            Debug.LogWarning(
-                "Se ha desconectado un jugador antes de inicializar MapManager."
-            );
+        if (PlayerManager.Instance == null)
             return;
-        }
 
         // CASO 3: Desconexión durante el lobby.
         // Conservamos el comportamiento que ya funcionaba.
-        Player disconnectedPlayer = MapManager.Instance.GetPlayerById(clientId);
+        Player disconnectedPlayer = PlayerManager.Instance.GetPlayerById(clientId);
 
         if (disconnectedPlayer != null)
         {
-            MapManager.Instance.UnregisterPlayer(disconnectedPlayer);
-            StartCoroutine(WaitForResourcesGenerator());
-
+            PlayerManager.Instance.UnregisterPlayer(disconnectedPlayer);
+            MapManager.Instance?.InvalidateMap();
             Debug.Log($"Jugador desconectado y desregistrado: {clientId}");
         }
+
+        // Despawn can unregister the player before the disconnect callback.
+        if (clientId != NetworkManager.Singleton.LocalClientId)
+            StartCoroutine(WaitForResourcesGenerator());
     }
 
     public void ReturnToMainMenu(string message = "", bool isErrorMsg = true)

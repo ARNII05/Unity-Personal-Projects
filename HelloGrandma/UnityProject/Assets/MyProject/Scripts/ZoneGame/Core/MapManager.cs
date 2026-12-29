@@ -14,14 +14,14 @@ public class MapManager : MonoBehaviour
     [SerializeField] private bool useFixedSeed = false;
     [SerializeField] private int fixedSeed = 12345;
 
+    private bool isGeneratingMap;
+
     public int MapSeed { get; private set; }
     
     public bool IsMapReady { get; private set; } = false;
 
-    private readonly HashSet<ulong> readyPlayers = new();
-
-    public bool ArePlayersRegistered =>
-        player1 != null && player2 != null;
+    public bool ArePlayersRegistered => PlayerManager.Instance != null &&
+                                        PlayerManager.Instance.ArePlayersRegistered;
 
     public Vector2Int grandmaPos;
 
@@ -38,13 +38,11 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Vector3 player1RealPos;
     [SerializeField] private Vector3 player2RealPos;
 
-    private Player player1;
-    private Player player2;
-
-    private bool roleSelectorInitializationRequested = false;
-
-    public Player Player1 => player1;
-    public Player Player2 => player2;
+    // Compatibility accessors. The host uses the first visual layout.
+    public Player Player1 => PlayerManager.Instance != null
+        ? PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId) : null;
+    public Player Player2 => PlayerManager.Instance != null
+        ? PlayerManager.Instance.GetOtherPlayer(Player1) : null;
 
 
     public Wolf wolf;
@@ -85,64 +83,9 @@ public class MapManager : MonoBehaviour
         CleanMap();
     }
 
-    public void RegisterPlayer(Player player, bool isServer)
+    public void InvalidateMap()
     {
-        if (player1 == null)
-        {
-            player1 = player;
-            player1.name = player.IsOwner ? PlayerPrefs.GetString("PlayerName", "Player 1") : "Esperando jugador...";
-        }
-        else if (player2 == null && player != player1)
-        {
-            player2 = player;
-            player2.name = player.IsOwner ? PlayerPrefs.GetString("PlayerName", "Player 2") : "Esperando jugador...";
-        }
-
-        if (RoleSelectorUI.Instance != null)
-            RoleSelectorUI.Instance.RefreshPlayers();
-
-        if (isServer &&
-            player1 != null &&
-            !roleSelectorInitializationRequested)
-        {
-            roleSelectorInitializationRequested = true;
-            player1.InitRoleSelector();
-        }
-
-        if (isServer && ArePlayersRegistered && !IsMapReady)
-        {
-            MakeRandomMap();
-        }
-    }
-
-    public void RegisterPlayerReady(Player player)
-    {
-        readyPlayers.Add(player.OwnerClientId);
-
-        if (readyPlayers.Count != 2)
-            return;
-
-        player1.RequestPlayerNameRpc();
-        player2.RequestPlayerNameRpc();
-    }
-
-    public void UnregisterPlayer(Player player)
-    {
-        if (player == player1)
-        {
-            player1 = null;
-        }
-        else if (player == player2)
-        {
-            player2 = null;
-        }
-
         IsMapReady = false;
-
-        readyPlayers.Remove(player.OwnerClientId);
-
-        if (RoleSelectorUI.Instance != null)
-            RoleSelectorUI.Instance.RefreshPlayers();
     }
 
     private void CleanMap()
@@ -158,41 +101,22 @@ public class MapManager : MonoBehaviour
         }
     }
     
-    public Player GetOtherPlayer(Player player)
-    {
-        if (player == player1)
-            return player2;
+    // Forwarders retained until the remaining two-player systems are migrated.
+    public Player GetOtherPlayer(Player player) => PlayerManager.Instance != null
+        ? PlayerManager.Instance.GetOtherPlayer(player) : null;
 
-        if (player == player2)
-            return player1;
+    public Player GetPlayerById(ulong playerId) => PlayerManager.Instance != null
+        ? PlayerManager.Instance.GetPlayerById(playerId) : null;
 
-        return null;
-    }
-
-    public Player GetPlayerById(ulong playerId)
-    {
-        if (player1 != null && playerId == player1.OwnerClientId)
-            return player1;
-
-        if (player2 != null && playerId == player2.OwnerClientId)
-            return player2;
-
-        return null;
-    }
-
-    public Player GetLocalPlayer()
-    {
-        if (Player1 != null && Player1.IsOwner)
-            return Player1;
-
-        if (Player2 != null && Player2.IsOwner)
-            return Player2;
-
-        return null;
-    }
+    public Player GetLocalPlayer() => PlayerManager.Instance != null
+        ? PlayerManager.Instance.GetLocalPlayer() : null;
 
     public void MakeRandomMap()
     {
+        if (NetworkManager.Singleton == null || !NetworkManager.Singleton.IsServer ||
+            !ArePlayersRegistered || IsMapReady || isGeneratingMap)
+            return;
+
         if (NetworkManager.Singleton.IsServer)
         {
             int? selectedSeed = PersistentNetworkManager.Instance.SelectedSeed;
@@ -213,6 +137,7 @@ public class MapManager : MonoBehaviour
         
         Debug.Log($"Map Seed: {MapSeed}");
 
+        isGeneratingMap = true;
         try
         {
             GenerateMap();
@@ -220,10 +145,11 @@ public class MapManager : MonoBehaviour
         finally
         {
             Random.state = previousState;
+            isGeneratingMap = false;
         }
     }
 
-    public void GenerateMap()
+    private void GenerateMap()
     {
         const int maxAttempts = 100;
 
@@ -259,12 +185,12 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.Swamp, startPos);
+                //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.WolfDen, startPos);
 
-                player1.NetworkMapPos.Value = startPos;
-                player2.NetworkMapPos.Value = startPos;
+                Player1.NetworkMapPos.Value = startPos;
+                Player2.NetworkMapPos.Value = startPos;
 
-                MapDebugTools.PrintMap(map, player1, grandmaPos);
+                MapDebugTools.PrintMap(map, Player1, grandmaPos);
                 CreateInitialZones();
                 IsMapReady = true;
                 SendMapToClient();
@@ -343,7 +269,7 @@ public class MapManager : MonoBehaviour
             out int[] chestItemCounts
         );
         
-        player1.SendMapClientRpc(
+        Player1.SendMapClientRpc(
             zoneTypes,
             chestItemTypes,
             chestAmounts,
@@ -361,6 +287,9 @@ public class MapManager : MonoBehaviour
         Vector2Int[] positions,
         EnemyType enemyType)
     {
+        if (IsMapReady)
+            return;
+
         startPos = positions[0];
         grandmaPos = positions[1];
         wolfDenPos = positions[2];
@@ -414,35 +343,35 @@ public class MapManager : MonoBehaviour
 
         IsMapReady = true;
 
-        //MapDebugTools.PrintMap(map, player1, grandmaPos);
+        //MapDebugTools.PrintMap(map, Player1, grandmaPos);
     }
 
     private void InitPlayersInfo()
     {
-        if (player1 == null ||
-            player2 == null)
+        if (Player1 == null ||
+            Player2 == null)
         {
             return;
         }
 
-        player1.transform.position =
+        Player1.transform.position =
             player1RealPos;
 
-        player2.transform.position =
+        Player2.transform.position =
             player2RealPos;
     }
 
     private void CreateInitialZones()
     {
-        if (player1 == null ||
-            player2 == null)
+        if (Player1 == null ||
+            Player2 == null)
         {
             return;
         }
 
-        CreatePlayerZone(player1);
+        CreatePlayerZone(Player1);
 
-        CreatePlayerZone(player2);
+        CreatePlayerZone(Player2);
     }
 
     public void CreatePlayerZone(Player player, Direction direction = Direction.South)
@@ -461,7 +390,7 @@ public class MapManager : MonoBehaviour
         if (prefab == null)
             return;
 
-        Vector3 zonePosition = zoneData.GetPlayerZonePosition(player == player1);
+        Vector3 zonePosition = zoneData.GetPlayerZonePosition(player == Player1);
 
         GameObject zone = Instantiate(
             prefab,
@@ -507,7 +436,7 @@ public class MapManager : MonoBehaviour
             zoneData.firstRiverDirection == Direction.None &&
             (direction == Direction.North || direction == Direction.South))
         {
-            player1.SendFirstRiverDirectionServerRpc(
+            Player1.SendFirstRiverDirectionServerRpc(
                 position,
                 direction switch
                 {
@@ -1052,7 +981,7 @@ public class MapManager : MonoBehaviour
 
         Vector3[] entryPoints =
             currentZoneData.GetPlayerEntryPoint(
-                player == player1
+                player == Player1
             );
 
         return currentZoneData.GetEntryPoint(
@@ -1117,7 +1046,7 @@ public class MapManager : MonoBehaviour
             return;
 
         Vector3 target = map[position.y, position.x]
-            .GetPlayerTpPosition(player == player1);
+            .GetPlayerTpPosition(player == Player1);
 
         if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
         {

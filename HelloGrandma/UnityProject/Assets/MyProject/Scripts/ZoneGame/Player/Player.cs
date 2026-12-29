@@ -41,6 +41,8 @@ public class Player : NetworkBehaviour
     private Chest openedChest;
 
     private bool gameplayInitialized, gameplayInitializing;
+    private Coroutine gameplayInitializationCoroutine;
+    private Coroutine mapReceiveCoroutine;
 
     public InventoryUI GetInventoryUI() => inventoryUI;
 
@@ -93,6 +95,7 @@ public class Player : NetworkBehaviour
         NetworkVariableReadPermission.Everyone,
         NetworkVariableWritePermission.Server
     );
+
 
     private void Awake()
     {
@@ -353,7 +356,7 @@ public class Player : NetworkBehaviour
         if (!IsServer)
             return;
 
-        Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
+        Player otherPlayer = PlayerManager.Instance?.GetOtherPlayer(this);
 
         if (otherPlayer == null)
             return;
@@ -493,7 +496,7 @@ public class Player : NetworkBehaviour
     {
         MapManager.Instance.map[position.y, position.x].riverBridged = true;
 
-        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+        Player localPlayer = PlayerManager.Instance?.GetLocalPlayer();
 
         if (localPlayer == null)
             return;
@@ -554,7 +557,7 @@ public class Player : NetworkBehaviour
 
         SetInventory();
 
-        Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
+        Player otherPlayer = PlayerManager.Instance?.GetOtherPlayer(this);
 
         if (otherPlayer != null)
             otherPlayer.SetInventory();
@@ -628,7 +631,7 @@ public class Player : NetworkBehaviour
         if (item == ItemType.PurificationFragment && MapManager.instance != null)
             MapUI.Instance.UpdateMap();
 
-        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+        Player localPlayer = PlayerManager.Instance?.GetLocalPlayer();
 
         if (localPlayer != null && localPlayer.NetworkMapPos.Value == pos)
         {
@@ -680,7 +683,7 @@ public class Player : NetworkBehaviour
         if (item == ItemType.PurificationFragment && MapManager.instance != null)
             MapUI.Instance.UpdateMap();
 
-        Player localPlayer = MapManager.Instance.GetLocalPlayer();
+        Player localPlayer = PlayerManager.Instance?.GetLocalPlayer();
 
         if (localPlayer != null && localPlayer.NetworkMapPos.Value == pos)
         {
@@ -917,13 +920,10 @@ public class Player : NetworkBehaviour
 
         mapManager.map[position.y, position.x].firstRiverDirection = direction;
 
-        Player[] players =
-        {
-            mapManager.Player1,
-            mapManager.Player2
-        };
+        if (PlayerManager.Instance == null)
+            return;
 
-        foreach (Player player in players)
+        foreach (Player player in PlayerManager.Instance.Players)
         {
             if (player == null ||
                 player.NetworkMapPos.Value != position ||
@@ -959,6 +959,24 @@ public class Player : NetworkBehaviour
         IsWalking.OnValueChanged -= OnWalkingChanged;
         NetworkDirection.OnValueChanged -= OnDirectionChanged;
 
+        if (PlayerManager.Instance != null && PlayerManager.Instance.UnregisterPlayer(this))
+            MapManager.Instance?.InvalidateMap();
+
+        if (gameplayInitializationCoroutine != null)
+        {
+            StopCoroutine(gameplayInitializationCoroutine);
+            gameplayInitializationCoroutine = null;
+        }
+
+        if (mapReceiveCoroutine != null)
+        {
+            StopCoroutine(mapReceiveCoroutine);
+            mapReceiveCoroutine = null;
+        }
+
+        gameplayInitialized = false;
+        gameplayInitializing = false;
+
         base.OnNetworkDespawn();
     }
 
@@ -979,12 +997,16 @@ public class Player : NetworkBehaviour
             return;
 
         gameplayInitializing = true;
-        StartCoroutine(WaitForMapManager());
+        gameplayInitializationCoroutine = StartCoroutine(WaitForMapManager());
     }
 
     private IEnumerator WaitForMapManager()
     {
-        yield return new WaitUntil(() => MapManager.Instance != null);
+        yield return null;
+        while (IsSpawned && (MapManager.Instance == null || PlayerManager.Instance == null))
+            yield return null;
+
+        gameplayInitializationCoroutine = null;
 
         if (gameplayInitialized || !IsSpawned ||
             SceneManager.GetActiveScene().name != "ZoneMap")
@@ -993,6 +1015,7 @@ public class Player : NetworkBehaviour
             yield break;
         }
 
+        gameplayInitializing = false;
         gameplayInitialized = true;
 
         InitializeGameplay();
@@ -1003,7 +1026,11 @@ public class Player : NetworkBehaviour
         if (IsOwner)
             InitializeOwnerGameplay();
 
-        MapManager.Instance.RegisterPlayer(this, IsServer);
+        if (!PlayerManager.Instance.RegisterPlayer(this))
+            return;
+
+        if (IsServer && PlayerManager.Instance.ArePlayersRegistered && !MapManager.Instance.IsMapReady)
+            MapManager.Instance.MakeRandomMap();
 
         if (IsOwner)
             StartCoroutine(InitRoleSelectorWhenReady());
@@ -1100,7 +1127,7 @@ public class Player : NetworkBehaviour
         if (Role.Value != PlayerRole.None)
             return;
 
-        Player otherPlayer = MapManager.Instance.GetOtherPlayer(this);
+        Player otherPlayer = PlayerManager.Instance?.GetOtherPlayer(this);
 
         if (otherPlayer != null && otherPlayer.Role.Value == playerRole)
             return;
@@ -1123,8 +1150,8 @@ public class Player : NetworkBehaviour
         if (RoleSelectorUI.Instance == null ||
             !RoleSelectorUI.Instance.IsPlayerInitialized ||
             MapManager.Instance == null ||
-            MapManager.Instance.Player1 == null ||
-            MapManager.Instance.GetPlayerById(playerId) == null)
+            PlayerManager.Instance == null ||
+            PlayerManager.Instance.GetPlayerById(playerId) == null)
         {
             return;
         }
@@ -1202,7 +1229,7 @@ public class Player : NetworkBehaviour
             return false;
 
         Player otherPlayer =
-            MapManager.Instance.GetOtherPlayer(this);
+            PlayerManager.Instance?.GetOtherPlayer(this);
 
         if (otherPlayer == null)
             return false;
@@ -1316,7 +1343,7 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     private void NotifyPlayerReadyRpc()
     {
-        MapManager.Instance.RegisterPlayerReady(this);
+        PlayerManager.Instance?.RegisterPlayerReady(this);
     }
 
     [Rpc(SendTo.Owner)]
@@ -1371,7 +1398,7 @@ public class Player : NetworkBehaviour
 
         if (!IsOwner)
         {
-            Player localPlayer = MapManager.Instance.GetLocalPlayer();
+            Player localPlayer = PlayerManager.Instance?.GetLocalPlayer();
 
             if (localPlayer != null &&
                 localPlayer.otherPlayerVisualController != null)
@@ -1398,7 +1425,10 @@ public class Player : NetworkBehaviour
         Vector2Int[] positions,
         EnemyType enemyType)
     {
-        StartCoroutine(ReceiveMapWhenReady(
+        if (mapReceiveCoroutine != null || (MapManager.Instance != null && MapManager.Instance.IsMapReady))
+            return;
+
+        mapReceiveCoroutine = StartCoroutine(ReceiveMapWhenReady(
             zoneTypes,
             chestItemTypes,
             chestAmounts,
@@ -1416,11 +1446,13 @@ public class Player : NetworkBehaviour
         Vector2Int[] positions,
         EnemyType enemyType)
     {
-        while (MapManager.Instance == null ||
-               !MapManager.Instance.ArePlayersRegistered)
-        {
+        yield return null;
+        while (IsSpawned && (MapManager.Instance == null || !MapManager.Instance.ArePlayersRegistered))
             yield return null;
-        }
+
+        mapReceiveCoroutine = null;
+        if (!IsSpawned || MapManager.Instance == null || MapManager.Instance.IsMapReady)
+            yield break;
 
         MapManager.Instance.ReceiveMapFromServer(
             zoneTypes,
