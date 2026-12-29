@@ -38,13 +38,6 @@ public class MapManager : MonoBehaviour
     [SerializeField] private Vector3 player1RealPos;
     [SerializeField] private Vector3 player2RealPos;
 
-    // Compatibility accessors. The host uses the first visual layout.
-    public Player Player1 => PlayerManager.Instance != null
-        ? PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId) : null;
-    public Player Player2 => PlayerManager.Instance != null
-        ? PlayerManager.Instance.GetOtherPlayer(Player1) : null;
-
-
     public Wolf wolf;
 
     public Owl owl;
@@ -362,8 +355,6 @@ public class MapManager : MonoBehaviour
         CreateInitialZones();
 
         IsMapReady = true;
-
-        //MapDebugTools.PrintMap(map, Player1, grandmaPos);
     }
 
     private void InitPlayersInfo()
@@ -408,6 +399,11 @@ public class MapManager : MonoBehaviour
 
     public void CreatePlayerZone(Player player, Direction direction = Direction.South)
     {
+        PlayerManager playerManager = PlayerManager.Instance;
+        Player hostPlayer = playerManager != null
+            ? playerManager.GetPlayerById(NetworkManager.ServerClientId)
+            : null;
+
         if (player.currentZone != null)
         {
             Destroy(player.currentZone);
@@ -422,7 +418,7 @@ public class MapManager : MonoBehaviour
         if (prefab == null)
             return;
 
-        Vector3 zonePosition = zoneData.GetPlayerZonePosition(player == Player1);
+        Vector3 zonePosition = zoneData.GetPlayerZonePosition(player == hostPlayer);
 
         GameObject zone = Instantiate(
             prefab,
@@ -450,7 +446,7 @@ public class MapManager : MonoBehaviour
 
         if (player.IsOwner)
         {
-            if (chests[0] != null && chests.Length > 0)
+            if (chests.Length > 0 && chests[0] != null)
                 chests[0].chestUI.SetInventory(
                     zoneData.chestInventory);
 
@@ -463,12 +459,13 @@ public class MapManager : MonoBehaviour
             map
         );
 
-        if (NetworkManager.Singleton.IsServer &&
+        if (hostPlayer != null &&
+            NetworkManager.Singleton.IsServer &&
             ZoneVault.GetZoneType(zoneData) == ZoneType.HorizontalRiver &&
             zoneData.firstRiverDirection == Direction.None &&
             (direction == Direction.North || direction == Direction.South))
         {
-            Player1.SendFirstRiverDirectionServerRpc(
+            hostPlayer.SendFirstRiverDirectionServerRpc(
                 position,
                 direction switch
                 {
@@ -1008,12 +1005,17 @@ public class MapManager : MonoBehaviour
         Vector2Int newPos,
         Side side)
     {
+        PlayerManager playerManager = PlayerManager.Instance;
+        Player hostPlayer = playerManager != null
+            ? playerManager.GetPlayerById(NetworkManager.ServerClientId)
+            : null;
+
         ZoneData currentZoneData =
             map[newPos.y, newPos.x];
 
         Vector3[] entryPoints =
             currentZoneData.GetPlayerEntryPoint(
-                player == Player1
+                player == hostPlayer
             );
 
         return currentZoneData.GetEntryPoint(
@@ -1072,13 +1074,18 @@ public class MapManager : MonoBehaviour
 
     public void ApplyForgottenCrossroadsTeleportVisual(Player player, Vector2Int position)
     {
+        PlayerManager playerManager = PlayerManager.Instance;
+        Player hostPlayer = playerManager != null
+            ? playerManager.GetPlayerById(NetworkManager.ServerClientId)
+            : null;
+
         if (player == null ||
             BoundsUtils.IsOutOfBounds(position, mapWidth, mapHeight) ||
             map[position.y, position.x] == null)
             return;
 
         Vector3 target = map[position.y, position.x]
-            .GetPlayerTpPosition(player == Player1);
+            .GetPlayerTpPosition(player == hostPlayer);
 
         if (player.TryGetComponent<NetworkTransform>(out var networkTransform))
         {
