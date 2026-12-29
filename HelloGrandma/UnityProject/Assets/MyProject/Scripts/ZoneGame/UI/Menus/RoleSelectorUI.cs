@@ -74,7 +74,7 @@ public class RoleSelectorUI : MonoBehaviour
         if (player == null)
             return;
 
-        otherPlayer = MapManager.Instance.GetOtherPlayer(player);
+        UpdateOtherPlayer();
 
         if (!roleSelectorInitialized)
         {
@@ -136,13 +136,16 @@ public class RoleSelectorUI : MonoBehaviour
 
     private void RefreshRoleSelections()
     {
-        RefreshPlayerRole(MapManager.Instance.Player1);
-        RefreshPlayerRole(MapManager.Instance.Player2);
+        if (PlayerManager.Instance == null)
+            return;
+
+        foreach (Player targetPlayer in PlayerManager.Instance.Players)
+            RefreshPlayerRole(targetPlayer);
     }
 
     private void RefreshPlayerRole(Player targetPlayer)
     {
-        if (targetPlayer == null || targetPlayer == player)
+        if (player == null || targetPlayer == null || targetPlayer == player)
             return;
 
         PlayerRole currentRole = targetPlayer.Role.Value;
@@ -164,9 +167,11 @@ public class RoleSelectorUI : MonoBehaviour
 
     private void UpdateOtherPlayer()
     {
-        Player newOtherPlayer = MapManager.Instance.GetOtherPlayer(player);
+        PlayerManager playerManager = PlayerManager.Instance;
+        Player newOtherPlayer = playerManager?.GetOtherPlayer(player);
 
-        if (newOtherPlayer == null)
+        if (newOtherPlayer == null && player != null &&
+            playerManager?.GetPlayerById(player.OwnerClientId) == player)
             ClearDisconnectedPlayerRole();
 
         if (otherPlayer == newOtherPlayer)
@@ -183,6 +188,9 @@ public class RoleSelectorUI : MonoBehaviour
 
     private void ClearDisconnectedPlayerRole()
     {
+        if (player == null)
+            return;
+
         PlayerRole localRole = player.Role.Value;
 
         if (localRole != PlayerRole.Gardener)
@@ -191,7 +199,8 @@ public class RoleSelectorUI : MonoBehaviour
         if (localRole != PlayerRole.Builder)
             SetRoleTextBox(builderRoleObject, false);
 
-        GameObject disconnectedPlayerBox = MapManager.Instance.Player1 == null
+        Player hostPlayer = PlayerManager.Instance?.GetPlayerById(NetworkManager.ServerClientId);
+        GameObject disconnectedPlayerBox = hostPlayer == null
             ? player1Box
             : player2Box;
 
@@ -241,12 +250,13 @@ public class RoleSelectorUI : MonoBehaviour
         PlayerRole playerRole,
         SelectionRolType selectionRolType)
     {
-        Player playerWhoCalled = MapManager.Instance.GetPlayerById(playerId);
+        Player playerWhoCalled = PlayerManager.Instance?.GetPlayerById(playerId);
+        if (playerWhoCalled == null)
+            return;
 
         bool isSelectionType = selectionRolType == SelectionRolType.Select;
 
-        bool isPlayer1 = playerWhoCalled.OwnerClientId ==
-                         MapManager.Instance.Player1.OwnerClientId;
+        bool isPlayer1 = playerWhoCalled.OwnerClientId == NetworkManager.ServerClientId;
 
         GameObject box = isPlayer1 ? player1Box : player2Box;
 
@@ -270,8 +280,9 @@ public class RoleSelectorUI : MonoBehaviour
         TextMeshProUGUI player2NameText = player2Box.transform.GetChild(0)
             .Find("PlayerName").GetComponent<TextMeshProUGUI>();
 
-        Player player1 = MapManager.Instance.Player1;
-        Player player2 = MapManager.Instance.Player2;
+        PlayerManager playerManager = PlayerManager.Instance;
+        Player player1 = playerManager?.GetPlayerById(NetworkManager.ServerClientId);
+        Player player2 = player1 != null ? playerManager.GetOtherPlayer(player1) : null;
 
         player1NameText.text = player1 != null ? player1.name : "Esperando jugador...";
         player2NameText.text = player2 != null ? player2.name : "Esperando jugador...";

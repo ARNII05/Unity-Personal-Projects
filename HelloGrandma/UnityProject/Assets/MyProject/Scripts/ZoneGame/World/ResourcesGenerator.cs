@@ -228,9 +228,7 @@ public class ResourcesGenerator : MonoBehaviour
             }
         }
 
-        Player[] players = new[] { MapManager.Instance.Player1, MapManager.Instance.Player2 };
-
-        foreach (Player player in players)
+        foreach (Player player in PlayerManager.Instance.Players)
         {
             foreach (var item in player.inventory.Items)
             {
