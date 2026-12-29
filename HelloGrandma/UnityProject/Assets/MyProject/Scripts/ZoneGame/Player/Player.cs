@@ -1249,7 +1249,7 @@ public class Player : NetworkBehaviour
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
     public void SelectRoleServerRpc(PlayerRole playerRole)
     {
-        if (playerRole == PlayerRole.None)
+        if (playerRole != PlayerRole.Gardener && playerRole != PlayerRole.Builder)
             return;
 
         if (Role.Value != PlayerRole.None)
