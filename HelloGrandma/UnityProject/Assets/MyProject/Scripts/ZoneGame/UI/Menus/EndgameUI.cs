@@ -37,8 +37,8 @@ public class EndgameUI : NetworkBehaviour
     {
         endgameUI.SetActive(true);
 
-        Player player = PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId);
-        Player player2 = PlayerManager.Instance.GetOtherPlayer(player);
+        Player player = PlayerManager.Instance.ServerPlayer;
+        Player player2 = PlayerManager.Instance.ClientPlayer;
 
         gardenerName.text = player.Role.Value == PlayerRole.Gardener
             ? player.name

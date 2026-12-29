@@ -153,9 +153,7 @@ public class MapManager : MonoBehaviour
                 if (!playerManager.SetPlayersMapPosition(startPos))
                     return;
 
-                Player hostPlayer = playerManager.Players.FirstOrDefault(
-                    player => player != null &&
-                              player.OwnerClientId == NetworkManager.ServerClientId);
+                Player hostPlayer = playerManager.ServerPlayer;
                 MapDebugTools.PrintMap(map, hostPlayer, grandmaPos);
                 CreateInitialZones();
                 IsMapReady = true;
@@ -200,9 +198,7 @@ public class MapManager : MonoBehaviour
     private void SendMapToClient()
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager?.Players.FirstOrDefault(
-            player => player != null &&
-                      player.OwnerClientId == NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.ServerPlayer;
         if (hostPlayer == null)
             return;
 
@@ -782,9 +778,7 @@ public class MapManager : MonoBehaviour
         Side side)
     {
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager?.Players.FirstOrDefault(
-            candidate => candidate != null &&
-                         candidate.OwnerClientId == NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.ServerPlayer;
 
         ZoneData currentZoneData =
             map[newPos.y, newPos.x];
@@ -823,9 +817,7 @@ public class MapManager : MonoBehaviour
 
     public Vector3 GetPlayerTeleportPoint(Player player, Vector2Int position)
     {
-        Player serverPlayer = PlayerManager.Instance?.Players.FirstOrDefault(
-            candidate => candidate != null &&
-                         candidate.OwnerClientId == NetworkManager.ServerClientId);
+        Player serverPlayer = PlayerManager.Instance?.ServerPlayer;
 
         return map[position.y, position.x].GetPlayerTpPosition(player == serverPlayer);
     }

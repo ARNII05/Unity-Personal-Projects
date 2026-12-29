@@ -519,9 +519,7 @@ public class Player : NetworkBehaviour
     {
         Player player = this;
         PlayerManager playerManager = PlayerManager.Instance;
-        Player hostPlayer = playerManager?.Players.FirstOrDefault(
-            candidate => candidate != null &&
-                         candidate.OwnerClientId == NetworkManager.ServerClientId);
+        Player hostPlayer = playerManager?.ServerPlayer;
 
         if (player.currentZone != null)
         {

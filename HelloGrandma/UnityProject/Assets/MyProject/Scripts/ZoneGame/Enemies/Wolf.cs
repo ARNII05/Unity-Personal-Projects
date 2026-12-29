@@ -49,8 +49,8 @@ public class Wolf : NetworkBehaviour
             readyToMove = false;
 
             PlayerManager playerManager = PlayerManager.Instance;
-            player1 = playerManager?.GetPlayerById(NetworkManager.ServerClientId);
-            player2 = player1 != null ? playerManager.GetOtherPlayer(player1) : null;
+            player1 = playerManager?.ServerPlayer;
+            player2 = playerManager?.ClientPlayer;
 
             if (player1 == null || player2 == null)
             {

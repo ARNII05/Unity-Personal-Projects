@@ -18,8 +18,10 @@ public class PlayerManager : MonoBehaviour
     [SerializeField] private Vector3 clientPlayerScenePosition;
 
     public IReadOnlyList<Player> Players => players;
+    public Player ServerPlayer { get; private set; }
+    public Player ClientPlayer { get; private set; }
     public int PlayerCount => players.Count;
-    public bool ArePlayersRegistered => players.Count == 2 && GetPlayerById(NetworkManager.ServerClientId) != null;
+    public bool ArePlayersRegistered => players.Count == 2 && ServerPlayer != null && ClientPlayer != null;
 
     private void Awake()
     {
@@ -71,11 +73,17 @@ public class PlayerManager : MonoBehaviour
 
     public bool RegisterPlayer(Player player)
     {
-        if (player == null || !player.IsSpawned || players.Count >= 2 ||
-            GetPlayerById(player.OwnerClientId) != null)
+        if (player == null || !player.IsSpawned || NetworkManager.Singleton == null ||
+            players.Count >= 2 || GetPlayerById(player.OwnerClientId) != null)
             return false;
 
         players.Add(player);
+        
+        if (player.OwnerClientId == NetworkManager.ServerClientId)
+            ServerPlayer = player;
+        else
+            ClientPlayer = player;
+
         player.name = player.IsOwner
             ? PlayerPrefs.GetString("PlayerName", player.OwnerClientId == NetworkManager.ServerClientId ? "Player 1" : "Player 2")
             : "Esperando jugador...";
@@ -99,10 +107,18 @@ public class PlayerManager : MonoBehaviour
             return false;
 
         readyPlayers.Remove(player.OwnerClientId);
+        
         if (!players.Remove(player))
             return false;
 
+        if (ServerPlayer == player)
+            ServerPlayer = null;
+        
+        if (ClientPlayer == player)
+            ClientPlayer = null;
+
         playerNamesRequested = false;
+        
         if (RoleSelectorUI.Instance != null)
             RoleSelectorUI.Instance.RefreshPlayers();
 
@@ -173,25 +189,9 @@ public class PlayerManager : MonoBehaviour
         if (!ArePlayersRegistered || NetworkManager.Singleton == null)
             return false;
 
-        ulong serverClientId = NetworkManager.ServerClientId;
-        bool serverPlayerFound = false;
-        bool clientPlayerFound = false;
-
-        foreach (Player player in Players)
-        {
-            if (player == null)
-                return false;
-
-            bool isServerPlayer = player.OwnerClientId == serverClientId;
-            player.transform.position = isServerPlayer
-                ? serverPlayerScenePosition
-                : clientPlayerScenePosition;
-
-            serverPlayerFound = serverPlayerFound || isServerPlayer;
-            clientPlayerFound = clientPlayerFound || !isServerPlayer;
-        }
-
-        return serverPlayerFound && clientPlayerFound;
+        ServerPlayer.transform.position = serverPlayerScenePosition;
+        ClientPlayer.transform.position = clientPlayerScenePosition;
+        return true;
     }
 
     public bool SetPlayersMapPosition(Vector2Int position)

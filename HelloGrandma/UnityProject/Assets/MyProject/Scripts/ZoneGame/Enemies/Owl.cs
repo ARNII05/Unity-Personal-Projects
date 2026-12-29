@@ -66,8 +66,8 @@ public class Owl : NetworkBehaviour
             if (Players.Count != 2)
                 return;
 
-            Player hostPlayer = playerManager.GetPlayerById(NetworkManager.ServerClientId);
-            Player clientPlayer = playerManager.GetOtherPlayer(hostPlayer);
+            Player hostPlayer = playerManager.ServerPlayer;
+            Player clientPlayer = playerManager.ClientPlayer;
 
             if (hostPlayer == null || clientPlayer == null)
                 return;
@@ -557,7 +557,7 @@ public class Owl : NetworkBehaviour
                 return pos;
         }
 
-        return PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId).NetworkMapPos.Value;
+        return PlayerManager.Instance.ServerPlayer.NetworkMapPos.Value;
     }
 
     private void RemoveFragments()
@@ -584,7 +584,7 @@ public class Owl : NetworkBehaviour
                 player.SetInventory();
         }
 
-        PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId)
+        PlayerManager.Instance.ServerPlayer
             .SendPurificationFragmentsToClients();
     }
 
@@ -685,7 +685,7 @@ public class Owl : NetworkBehaviour
         List<ItemType> items,
         List<int> amounts)
     {
-        PlayerManager.Instance.GetPlayerById(NetworkManager.ServerClientId).SyncChestItemsRpc(
+        PlayerManager.Instance.ServerPlayer.SyncChestItemsRpc(
             positions.ToArray(),
             items.ToArray(),
             amounts.ToArray()
