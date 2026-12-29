@@ -219,7 +219,8 @@ public class RoleSelectorUI : MonoBehaviour
     {
         bool bothReady = otherPlayer != null &&
                          player.Role.Value != PlayerRole.None &&
-                         otherPlayer.Role.Value != PlayerRole.None;
+                         otherPlayer.Role.Value != PlayerRole.None &&
+                         PlayerManager.Instance.ArePlayersMapReady;
 
         canvasGroup.alpha = bothReady ? 1 : 0.4f;
         canvasGroup.interactable = bothReady;
@@ -288,7 +289,7 @@ public class RoleSelectorUI : MonoBehaviour
     public void StartGame()
     {
         if (!gameStarted && NetworkManager.Singleton.IsServer)
-            gameStarted = player.StartGame();
+            gameStarted = GameManager.Instance.TryStartGame();
     }
     
     public void CloseLobby()

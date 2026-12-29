@@ -9,6 +9,7 @@ public class PlayerManager : MonoBehaviour
 
     private readonly List<Player> players = new();
     private readonly HashSet<ulong> readyPlayers = new();
+    private readonly HashSet<ulong> mapReadyPlayers = new();
     private bool roleSelectorInitializationRequested;
     private bool playerNamesRequested;
     private MapManager subscribedMapManager;
@@ -22,6 +23,12 @@ public class PlayerManager : MonoBehaviour
     public Player ClientPlayer { get; private set; }
     public int PlayerCount => players.Count;
     public bool ArePlayersRegistered => players.Count == 2 && ServerPlayer != null && ClientPlayer != null;
+    public bool ArePlayersMapReady =>
+        ArePlayersRegistered &&
+        MapManager.Instance != null &&
+        MapManager.Instance.IsMapReady &&
+        mapReadyPlayers.Contains(ServerPlayer.OwnerClientId) &&
+        mapReadyPlayers.Contains(ClientPlayer.OwnerClientId);
 
     private void Awake()
     {
@@ -111,6 +118,8 @@ public class PlayerManager : MonoBehaviour
         if (!players.Remove(player))
             return false;
 
+        mapReadyPlayers.Clear();
+
         if (ServerPlayer == player)
             ServerPlayer = null;
         
@@ -123,6 +132,25 @@ public class PlayerManager : MonoBehaviour
             RoleSelectorUI.Instance.RefreshPlayers();
 
         return true;
+    }
+
+    public bool RegisterPlayerMapReady(Player player, ulong senderClientId)
+    {
+        if (player == null || !player.IsServer || !player.IsSpawned ||
+            !players.Contains(player) || senderClientId != player.OwnerClientId ||
+            MapManager.Instance == null || !MapManager.Instance.IsMapReady)
+            return false;
+
+        bool wasAdded = mapReadyPlayers.Add(senderClientId);
+        if (wasAdded && RoleSelectorUI.Instance != null)
+            RoleSelectorUI.Instance.RefreshPlayers();
+
+        return wasAdded;
+    }
+
+    public void ResetMapReadyPlayers()
+    {
+        mapReadyPlayers.Clear();
     }
 
     public void RegisterPlayerReady(Player player)

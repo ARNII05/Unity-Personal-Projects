@@ -1372,50 +1372,20 @@ public class Player : NetworkBehaviour
         }
     }
 
-    public bool StartGame()
+    public void PrepareStartingItemsOnServer()
     {
-        if (Role.Value == PlayerRole.None)
-            return false;
+        if (!IsServer)
+            return;
 
-        Player otherPlayer =
-            PlayerManager.Instance.GetOtherPlayer(this);
-
-        if (otherPlayer == null)
-            return false;
-
-        if (otherPlayer.Role.Value == PlayerRole.None)
-            return false;
-
-        GameManager.Instance.MarkGameStarted();
-
-        GiveStartingItemsOnServer();
-        otherPlayer.GiveStartingItemsOnServer();
-
-        otherPlayer.GiveStartingItemClientRpc(otherPlayer.inventory.Items.Select(item => item.Item).ToArray(),
-            otherPlayer.inventory.Items.Select(item => item.Amount).ToArray());
-
-        StartGameClientRpc();
-        otherPlayer.StartGameClientRpc();
-
-        State.Value = PlayerState.Normal;
-        otherPlayer.State.Value = PlayerState.Normal;
-
-        return true;
-    }
-
-    private void GiveStartingItemsOnServer()
-    {
         inventory.ClearItems();
 
         if (Role.Value == PlayerRole.Gardener)
         {
             inventory.Add(ItemType.Bestiary, 1);
-            BestiaryUI.Instance.Init(this);
         }
         else if (Role.Value == PlayerRole.Builder)
         {
             inventory.Add(ItemType.Map, 1);
-            MapUI.Instance.Init(this);
         }
         
         switch (MapManager.Instance.enemyType)
@@ -1431,23 +1401,23 @@ public class Player : NetworkBehaviour
     }
 
     [Rpc(SendTo.Owner)]
-    private void GiveStartingItemClientRpc(ItemType[] itemTypes, int[] amounts)
+    public void GiveStartingItemClientRpc(ItemType[] itemTypes, int[] amounts)
     {
         inventory.SetContents(itemTypes, amounts);
+    }
 
+    private void InitializeRoleUI()
+    {
         if (Role.Value == PlayerRole.Gardener)
-        {
             BestiaryUI.Instance.Init(this);
-        }
         else if (Role.Value == PlayerRole.Builder)
-        {
             MapUI.Instance.Init(this);
-        }
     }
 
     [Rpc(SendTo.Owner)]
-    private void StartGameClientRpc()
+    public void StartGameClientRpc()
     {
+        InitializeRoleUI();
         LocalState = PlayerState.Normal;
 
         if (CursorManager.Instance != null)
@@ -1487,6 +1457,17 @@ public class Player : NetworkBehaviour
         RpcParams rpcParams = default)
     {
         inventory.SetContents(items, amounts);
+    }
+
+    [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+    public void ConfirmMapReadyServerRpc(RpcParams rpcParams = default)
+    {
+        ulong senderClientId = rpcParams.Receive.SenderClientId;
+        if (!IsServer || !IsSpawned || senderClientId != OwnerClientId ||
+            MapManager.Instance == null || !MapManager.Instance.IsMapReady)
+            return;
+
+        PlayerManager.Instance?.RegisterPlayerMapReady(this, senderClientId);
     }
 
     [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]

@@ -54,6 +54,7 @@ public class MapManager : MonoBehaviour
     public void InvalidateMap()
     {
         IsMapReady = false;
+        PlayerManager.Instance?.ResetMapReadyPlayers();
     }
 
     private void CleanMap()
@@ -158,6 +159,7 @@ public class MapManager : MonoBehaviour
                 CreateInitialZones();
                 IsMapReady = true;
                 SendMapToClient();
+                NotifyLocalPlayerMapReady();
 
                 return;
             }
@@ -285,6 +287,12 @@ public class MapManager : MonoBehaviour
         CreateInitialZones();
 
         IsMapReady = true;
+        NotifyLocalPlayerMapReady();
+    }
+
+    private void NotifyLocalPlayerMapReady()
+    {
+        PlayerManager.Instance?.GetLocalPlayer()?.ConfirmMapReadyServerRpc();
     }
 
     private void CreateInitialZones()
