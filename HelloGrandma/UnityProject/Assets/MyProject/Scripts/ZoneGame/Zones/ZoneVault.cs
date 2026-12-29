@@ -181,7 +181,7 @@ public static class ZoneVault
 
     private static string GetCampDesc()
     {
-        return MapManager.instance.enemyType switch
+        return MapManager.Instance.enemyType switch
         {
             EnemyType.Wolf => "Un lugar seguro donde el lobo no puede entrar.",
             EnemyType.Owl => "Un lugar seguro que el búho no puede maldecir.",

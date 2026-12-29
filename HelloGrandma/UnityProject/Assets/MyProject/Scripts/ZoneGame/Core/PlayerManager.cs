@@ -11,6 +11,7 @@ public class PlayerManager : MonoBehaviour
     private readonly HashSet<ulong> readyPlayers = new();
     private bool roleSelectorInitializationRequested;
     private bool playerNamesRequested;
+    private MapManager subscribedMapManager;
 
     [SerializeField] private Vector3 serverPlayerScenePosition;
 
@@ -29,6 +30,37 @@ public class PlayerManager : MonoBehaviour
         }
 
         instance = this;
+    }
+
+    private void OnEnable()
+    {
+        SubscribeToMapManager();
+    }
+
+    private void Start()
+    {
+        SubscribeToMapManager();
+    }
+
+    private void OnDisable()
+    {
+        if (subscribedMapManager != null)
+            subscribedMapManager.OnChestOpened -= RefreshPlayerChestVisuals;
+
+        subscribedMapManager = null;
+    }
+
+    private void SubscribeToMapManager()
+    {
+        MapManager mapManager = MapManager.Instance;
+        if (!isActiveAndEnabled || mapManager == null || subscribedMapManager == mapManager)
+            return;
+
+        if (subscribedMapManager != null)
+            subscribedMapManager.OnChestOpened -= RefreshPlayerChestVisuals;
+
+        subscribedMapManager = mapManager;
+        subscribedMapManager.OnChestOpened += RefreshPlayerChestVisuals;
     }
 
     private void OnDestroy()

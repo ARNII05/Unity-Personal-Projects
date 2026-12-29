@@ -59,7 +59,7 @@ public class BestiaryUI : MonoBehaviour
         playerWithBestiary.NetworkMapPos.OnValueChanged += OnNetworkVariableChanged;
         otherPlayer.NetworkMapPos.OnValueChanged += OnNetworkVariableChanged;
 
-        if (MapManager.instance.enemyType == EnemyType.Wolf)
+        if (MapManager.Instance.enemyType == EnemyType.Wolf)
         {
             InitWolfDenInventory();
 
@@ -145,7 +145,7 @@ public class BestiaryUI : MonoBehaviour
 
     private void UpdateBestiary()
     {
-        switch (MapManager.instance.enemyType)
+        switch (MapManager.Instance.enemyType)
         {
             case EnemyType.Wolf:
                 UpdateWolfInfo();

@@ -87,7 +87,7 @@ public class MapUI : MonoBehaviour
     {
         yield return new WaitUntil(() => MapManager.Instance.enemyType != EnemyType.None);
 
-        EnemyType enemyType = MapManager.instance.enemyType;
+        EnemyType enemyType = MapManager.Instance.enemyType;
 
         enemyName.text = enemyType == EnemyType.Wolf ? "Lobo" : "Fragmento cercano";
         enemyImg.sprite = enemyType == EnemyType.Wolf
@@ -98,7 +98,7 @@ public class MapUI : MonoBehaviour
     private IEnumerator WaitForMapReady()
     {
         yield return new WaitUntil(() =>
-            MapManager.instance != null &&
+            MapManager.Instance != null &&
             MapManager.Instance.IsMapReady);
 
         if (subscribedOwl != EnemyManager.Instance.Owl)
@@ -197,7 +197,7 @@ public class MapUI : MonoBehaviour
         if (mapPlayer == null ||
             MapManager.Instance == null ||
             !MapManager.Instance.IsMapReady ||
-            MapManager.instance.enemyType == EnemyType.None)
+            MapManager.Instance.enemyType == EnemyType.None)
             return;
 
         SetZoneChestIcon();
@@ -230,7 +230,7 @@ public class MapUI : MonoBehaviour
         Vector2Int wolfDenPos = MapManager.Instance.wolfDenPos;
 
         Vector2Int startPos = MapManager.Instance.startPos;
-        EnemyType enemyType = MapManager.instance.enemyType;
+        EnemyType enemyType = MapManager.Instance.enemyType;
 
         p1Coordinates.SetText("{0}, {1}", playerPos.x + 1, playerPos.y + 1);
         p2Coordinates.SetText("{0}, {1}", otherPlayerPos.x + 1, otherPlayerPos.y + 1);

@@ -7,7 +7,8 @@ using Random = UnityEngine.Random;
 
 public class MapManager : MonoBehaviour
 {
-    public static MapManager instance { get; private set; }
+    private static MapManager instance;
+    public static MapManager Instance => instance;
 
     [Header("Map Seed")]
     [SerializeField] private bool useFixedSeed = false;
@@ -38,30 +39,15 @@ public class MapManager : MonoBehaviour
     public Predicate<ZoneData[,]> HasCompleteMap =
         map => map != null && map.Cast<ZoneData>().All(zone => zone != null);
 
-    public static MapManager Instance
-    {
-        get
-        {
-            if (instance == null)
-            {
-                instance = FindFirstObjectByType<MapManager>();
-            }
-
-            return instance;
-        }
-    }
-
     private void Awake()
     {
-        if (instance == null)
-        {
-            instance = this;
-        }
-        else if (instance != this)
+        if (instance != null && instance != this)
         {
             Destroy(gameObject);
+            return;
         }
 
+        instance = this;
         CleanMap();
     }
 
@@ -848,11 +834,8 @@ public class MapManager : MonoBehaviour
     {
         map[position.y, position.x].chestOpened = true;
 
-        PlayerManager.Instance?.RefreshPlayerChestVisuals(position);
-
         OnChestOpened?.Invoke(position);
     }
-
 }
 
 public enum EnemyType

@@ -737,7 +737,7 @@ public class Player : NetworkBehaviour
 
         OnChestInventoryChanged?.Invoke();
 
-        if (item == ItemType.PurificationFragment && MapManager.instance != null)
+        if (item == ItemType.PurificationFragment && MapManager.Instance != null)
             MapUI.Instance.UpdateMap();
 
         Player localPlayer = PlayerManager.Instance.GetLocalPlayer();
@@ -789,7 +789,7 @@ public class Player : NetworkBehaviour
 
         OnChestInventoryChanged?.Invoke();
 
-        if (item == ItemType.PurificationFragment && MapManager.instance != null)
+        if (item == ItemType.PurificationFragment && MapManager.Instance != null)
             MapUI.Instance.UpdateMap();
 
         Player localPlayer = PlayerManager.Instance.GetLocalPlayer();
