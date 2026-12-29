@@ -1224,11 +1224,6 @@ public class Player : NetworkBehaviour
             otherPlayerVisualController.Initialize(this);
     }
 
-    public void InitRoleSelector()
-    {
-        StartCoroutine(InitRoleSelectorWhenReady());
-    }
-
     private IEnumerator InitRoleSelectorWhenReady()
     {
         while (RoleSelectorUI.Instance == null ||

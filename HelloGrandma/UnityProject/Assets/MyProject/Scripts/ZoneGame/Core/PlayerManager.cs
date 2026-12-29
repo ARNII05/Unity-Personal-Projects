@@ -10,7 +10,6 @@ public class PlayerManager : MonoBehaviour
     private readonly List<Player> players = new();
     private readonly HashSet<ulong> readyPlayers = new();
     private readonly HashSet<ulong> mapReadyPlayers = new();
-    private bool roleSelectorInitializationRequested;
     private bool playerNamesRequested;
     private MapManager subscribedMapManager;
 
@@ -97,12 +96,6 @@ public class PlayerManager : MonoBehaviour
 
         if (RoleSelectorUI.Instance != null)
             RoleSelectorUI.Instance.RefreshPlayers();
-
-        if (player.IsServer && !roleSelectorInitializationRequested)
-        {
-            roleSelectorInitializationRequested = true;
-            player.InitRoleSelector();
-        }
 
         RequestPlayerNamesIfReady();
         TryGenerateMapWhenPlayersAreRegistered();
