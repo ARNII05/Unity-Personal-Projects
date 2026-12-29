@@ -185,7 +185,7 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.WolfDen, startPos);
+                //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.GrandmaHouse, startPos);
 
                 Player1.NetworkMapPos.Value = startPos;
                 Player2.NetworkMapPos.Value = startPos;

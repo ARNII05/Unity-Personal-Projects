@@ -1268,7 +1268,7 @@ public class Player : NetworkBehaviour
             inventory.Add(ItemType.Map, 1);
             MapUI.Instance.Init(this);
         }
-
+        
         switch (MapManager.Instance.enemyType)
         {
             case EnemyType.Wolf:
