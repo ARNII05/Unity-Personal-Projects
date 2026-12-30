@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: AnimatedWaterIsland
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
+  m_AnimatedSprites:
+  - {fileID: 21300000, guid: 856b64fc79a18944a9357459e8726dc1, type: 3}
+  - {fileID: 21300000, guid: 297ab90b3c201104eb181779782047b7, type: 3}
+  - {fileID: 21300000, guid: 2d5e1623658b4234cbf6368838f90665, type: 3}
+  - {fileID: 21300000, guid: e66de1cca02c8af419642c4cea929511, type: 3}
+  - {fileID: 21300000, guid: 4418b8f422c5f424bac77320c1c794e9, type: 3}
+  - {fileID: 21300000, guid: fe4654fdd001b5f4d92f1ddc6dcaf4af, type: 3}
+  - {fileID: 21300000, guid: 56bfeb5091de9ee4980845abf9bd6a0d, type: 3}
+  - {fileID: 21300000, guid: 75b69e166ff57df4ea566f1da0b7ae9a, type: 3}
+  m_MinSpeed: 3
+  m_MaxSpeed: 3
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0

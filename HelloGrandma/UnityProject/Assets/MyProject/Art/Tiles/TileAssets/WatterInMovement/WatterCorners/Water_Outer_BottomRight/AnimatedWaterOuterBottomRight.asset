@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 13b75c95f34a00d4e8c04f76b73312e6, type: 3}
+  m_Name: AnimatedWaterOuterBottomRight
+  m_EditorClassIdentifier: Unity.2D.Tilemap.Extras::UnityEngine.Tilemaps.AnimatedTile
+  m_AnimatedSprites:
+  - {fileID: 21300000, guid: 9bc7c55ec0c2a8846b120532a97e5d01, type: 3}
+  - {fileID: 21300000, guid: cd3e61fb47a55ec41991ab6d69ee648b, type: 3}
+  - {fileID: 21300000, guid: bad17172b42bbd545ab3f4c4a3015567, type: 3}
+  - {fileID: 21300000, guid: d02f3ad3df9f18d4f8d20faf4c15f1b9, type: 3}
+  - {fileID: 21300000, guid: 4d6ca844512386c45b0fbff831e58afb, type: 3}
+  - {fileID: 21300000, guid: 25e24d4c8bfcaf64f97ff21f276f74cc, type: 3}
+  - {fileID: 21300000, guid: 777a9f2889174b646acbd5ecba028e13, type: 3}
+  - {fileID: 21300000, guid: df2085a5ef00cd3438c3494c77616a1c, type: 3}
+  m_MinSpeed: 3
+  m_MaxSpeed: 3
+  m_AnimationStartTime: 0
+  m_AnimationStartFrame: 0
+  m_TileColliderType: 0
+  m_TileAnimationFlags: 0
