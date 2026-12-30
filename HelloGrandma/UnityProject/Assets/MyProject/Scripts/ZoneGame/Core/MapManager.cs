@@ -149,7 +149,7 @@ public class MapManager : MonoBehaviour
 
                 ResourcesGenerator.Instance.Init();
 
-                startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.Village, startPos);
+                //startPos = MapDebugTools.GoTo(map, zone => ZoneVault.GetZoneType(zone) == ZoneType.Village, startPos);
 
                 if (!playerManager.SetPlayersMapPosition(startPos))
                     return;
