@@ -1306,6 +1306,14 @@ public class Player : NetworkBehaviour
         }
     }
 
+    public void RefreshSamePlayerRole(PlayerRole playerRole)
+    {
+        roleSelectionVisuals.UpdateSamePlayer(
+            playerRole,
+            SelectionRolType.Select
+        );
+    }
+
     public void RefreshDifferentPlayerRole(
         PlayerRole playerRole,
         string playerName)
