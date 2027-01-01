@@ -10,7 +10,7 @@ public class SwampDialogue : MonoBehaviour
 
     private GameObject stolenItemBox, recoverItemBox, itemRecovered, stolenItems;
 
-    private TextMeshProUGUI recoverSwampMsg, countStolenText;
+    private TextMeshProUGUI recoverSwampMsg, recoveredMessage, countStolenText;
 
     private Image stolenItemBoxItemImg, recoverItemBoxItemImg;
 
@@ -30,6 +30,7 @@ public class SwampDialogue : MonoBehaviour
         recoverItemBox = swampDialogue.transform.Find("RecoverItemBox").gameObject;
         itemRecovered = recoverItemBox.transform.Find("ItemRecovered").gameObject;
         recoverSwampMsg = recoverItemBox.transform.Find("SwampMsg").GetComponent<TextMeshProUGUI>();
+        recoveredMessage = itemRecovered.transform.Find("SwampMsg").GetComponent<TextMeshProUGUI>();
         recoverItemBoxItemImg = itemRecovered.transform.Find("ItemImage").GetComponent<Image>();
     }
 
@@ -61,6 +62,7 @@ public class SwampDialogue : MonoBehaviour
 
         recoverItemBoxItemImg.sprite = ItemVault.GetItemSprite(item);
         amountText.SetText("x{0}", amount);
+        recoveredMessage.text = GetRecoveredItemMsg(RecoveryState.ItemRecovered);
     }
 
     private void OnDestroy()
@@ -75,9 +77,15 @@ public class SwampDialogue : MonoBehaviour
 
     private void OnLocaleChanged(Locale locale)
     {
-        if (recoverItemBox.activeInHierarchy &&
-            recoverSwampMsg.gameObject.activeSelf &&
-            currentRecoveryState != RecoveryState.ItemRecovered)
+        if (!recoverItemBox.activeInHierarchy)
+            return;
+
+        if (currentRecoveryState == RecoveryState.ItemRecovered &&
+            itemRecovered.activeSelf)
+        {
+            recoveredMessage.text = GetRecoveredItemMsg(RecoveryState.ItemRecovered);
+        }
+        else if (recoverSwampMsg.gameObject.activeSelf)
         {
             recoverSwampMsg.text = GetRecoveredItemMsg(currentRecoveryState);
         }
@@ -91,6 +99,7 @@ public class SwampDialogue : MonoBehaviour
             RecoveryState.ProbToRecoverFailed => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.RecoveryFailed),
             RecoveryState.NoSpaceInInventory => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.InventoryFull),
             RecoveryState.NoItemsStolen => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.NothingStolen),
+            RecoveryState.ItemRecovered => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.RecoveredMessage),
             _ => ""
         };
     }
