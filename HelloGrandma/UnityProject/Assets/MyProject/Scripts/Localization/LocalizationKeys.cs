@@ -20,6 +20,37 @@ public static class LocalizationKeys
         public const string AncestralNecklace = "ancestral_necklace.name";
         public const string AgilityPotion = "agility_potion.name";
         public const string LuckPotion = "luck_potion.name";
+
+        public static class Descriptions
+        {
+            public const string Flower = "flower.description";
+            public const string Branch = "branch.description";
+            public const string Coin = "coin.description";
+            public const string Meat = "meat.description";
+            public const string Bouquet = "bouquet.description";
+            public const string Log = "log.description";
+            public const string PurificationFragment = "purification_fragment.description";
+            public const string RunicKey = "runic_key.description";
+            public const string AncestralTalisman = "ancestral_talisman.description";
+            public const string Bestiary = "bestiary.description";
+            public const string Map = "map.description";
+            public const string AncientRelic = "ancient_relic.description";
+            public const string AncestralNecklace = "ancestral_necklace.description";
+            public const string AgilityPotion = "agility_potion.description";
+            public const string LuckPotion = "luck_potion.description";
+        }
+
+        public static class Categories
+        {
+            public const string CraftingResource = "category.crafting_resource";
+            public const string SaleItem = "category.sale_item";
+            public const string Consumable = "category.consumable";
+            public const string QuestItem = "category.quest_item";
+            public const string PurificationItem = "category.purification_item";
+            public const string HelpItem = "category.help_item";
+            public const string ProtectionItem = "category.protection_item";
+            public const string PermanentUpgrade = "category.permanent_upgrade";
+        }
     }
 
     public static class Zones

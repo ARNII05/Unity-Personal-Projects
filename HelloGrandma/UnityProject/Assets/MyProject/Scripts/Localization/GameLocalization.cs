@@ -1,3 +1,4 @@
+using System.Globalization;
 using UnityEngine;
 using UnityEngine.Localization;
 using UnityEngine.Localization.Settings;
@@ -5,6 +6,11 @@ using UnityEngine.Localization.Tables;
 
 public static class GameLocalization
 {
+    public static string Get(string tableName, string key, params object[] arguments)
+    {
+        return string.Format(CultureInfo.InvariantCulture, Get(tableName, key), arguments);
+    }
+
     // Existing vault APIs return strings synchronously. Load on demand as a
     // safeguard even when a caller runs before the startup hook.
     public static string Get(string tableName, string key)

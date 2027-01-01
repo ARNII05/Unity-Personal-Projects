@@ -52,49 +52,61 @@ public static class ItemVault
 
     public static string GetItemDescription(ItemType itemType)
     {
+        string key = itemType switch
+        {
+            ItemType.Flower => LocalizationKeys.Items.Descriptions.Flower,
+            ItemType.Branch => LocalizationKeys.Items.Descriptions.Branch,
+            ItemType.Coin => LocalizationKeys.Items.Descriptions.Coin,
+            ItemType.Meat => LocalizationKeys.Items.Descriptions.Meat,
+            ItemType.Bouquet => LocalizationKeys.Items.Descriptions.Bouquet,
+            ItemType.Log => LocalizationKeys.Items.Descriptions.Log,
+            ItemType.PurificationFragment => LocalizationKeys.Items.Descriptions.PurificationFragment,
+            ItemType.RunicKey => LocalizationKeys.Items.Descriptions.RunicKey,
+            ItemType.AncestralTalisman => LocalizationKeys.Items.Descriptions.AncestralTalisman,
+            ItemType.Bestiary => LocalizationKeys.Items.Descriptions.Bestiary,
+            ItemType.Map => LocalizationKeys.Items.Descriptions.Map,
+            ItemType.AncientRelic => LocalizationKeys.Items.Descriptions.AncientRelic,
+            ItemType.AncestralNecklace => LocalizationKeys.Items.Descriptions.AncestralNecklace,
+            ItemType.AgilityPotion => LocalizationKeys.Items.Descriptions.AgilityPotion,
+            ItemType.LuckPotion => LocalizationKeys.Items.Descriptions.LuckPotion,
+            _ => null
+        };
+
+        if (key == null)
+            return string.Empty;
+
         return itemType switch
         {
-            ItemType.Flower => "Se utiliza para fabricar Ramos de Flores.",
-            ItemType.Branch => "Se utiliza para fabricar Troncos.",
-            ItemType.Coin => "Se utiliza para comprar objetos.",
-            ItemType.Meat => "Sirve para distraer al lobo y evitar que te robe otros objetos",
-            ItemType.Bouquet => "Un ramo de flores para entregárselo a la abuela.",
-            ItemType.PurificationFragment => "Un fragmento extraño para poder fabricar el Amuleto de Purificación",
-            ItemType.RunicKey => "Una antigua llave mágica capaz de romper una barrera de rocas malditas.",
-            ItemType.AncestralTalisman => $"{GetBuffValue(itemType, BuffApplierType.Owl)}% de probabilidad de purificar la maldición del búho automáticamente.",
-            ItemType.Log => "Permite cruzar los ríos.",
-            ItemType.Bestiary => "Un libro mágico que muestra información sobre el estado y la actividad de los enemigos.",
-            ItemType.Map => "Muestra las zonas adyacentes a tu posición.",
-            ItemType.AncientRelic => "Una reliquia necesaria para abrir el cofre ancestral.",
-            ItemType.AncestralNecklace => $"Protege contra el lobo y el pantano: " +
-                $"{GetBuffValue(itemType, BuffApplierType.Wolf)} y {GetBuffValue(itemType, BuffApplierType.Swamp)}%, respectivamente.",
-            ItemType.AgilityPotion => $"Aumenta tu velocidad de movimiento un {GetBuffValue(itemType, BuffApplierType.Movement)}%.",
-            ItemType.LuckPotion => $"Otorga un {GetBuffValue(itemType, BuffApplierType.Items)}% de probabilidad de duplicar cada flor, rama o moneda que todavía no haya sido recogida.",
-            _ => ""
+            ItemType.AncestralTalisman => GameLocalization.Get(
+                LocalizationKeys.ItemsTable, key, GetBuffValue(itemType, BuffApplierType.Owl)),
+            ItemType.AncestralNecklace => GameLocalization.Get(
+                LocalizationKeys.ItemsTable, key,
+                GetBuffValue(itemType, BuffApplierType.Wolf),
+                GetBuffValue(itemType, BuffApplierType.Swamp)),
+            ItemType.AgilityPotion => GameLocalization.Get(
+                LocalizationKeys.ItemsTable, key, GetBuffValue(itemType, BuffApplierType.Movement)),
+            ItemType.LuckPotion => GameLocalization.Get(
+                LocalizationKeys.ItemsTable, key, GetBuffValue(itemType, BuffApplierType.Items)),
+            _ => GameLocalization.Get(LocalizationKeys.ItemsTable, key)
         };
     }
 
     public static string GetItemType(ItemType itemType)
     {
-        return itemType switch
+        string key = itemType switch
         {
-            ItemType.Flower => "Recurso de fabricación",
-            ItemType.Branch => "Recurso de fabricación",
-            ItemType.Coin => "Objeto para venta",
-            ItemType.Meat => "Consumible",
-            ItemType.Bouquet => "Objeto de misión",
-            ItemType.Log => "Recurso de fabricación",
-            ItemType.PurificationFragment => "Recurso de fabricación",
-            ItemType.RunicKey => "Objeto de purificación",
-            ItemType.Bestiary => "Objeto de ayuda",
-            ItemType.Map => "Objeto de ayuda",
-            ItemType.AncientRelic => "Objeto de misión",
-            ItemType.AncestralNecklace => "Objeto de protección",
-            ItemType.AncestralTalisman => "Objeto de protección",
-            ItemType.AgilityPotion => "Mejora permanente",
-            ItemType.LuckPotion => "Mejora permanente",
-            _ => ""
+            ItemType.Flower or ItemType.Branch or ItemType.Log or ItemType.PurificationFragment => LocalizationKeys.Items.Categories.CraftingResource,
+            ItemType.Coin => LocalizationKeys.Items.Categories.SaleItem,
+            ItemType.Meat => LocalizationKeys.Items.Categories.Consumable,
+            ItemType.Bouquet or ItemType.AncientRelic => LocalizationKeys.Items.Categories.QuestItem,
+            ItemType.RunicKey => LocalizationKeys.Items.Categories.PurificationItem,
+            ItemType.Bestiary or ItemType.Map => LocalizationKeys.Items.Categories.HelpItem,
+            ItemType.AncestralNecklace or ItemType.AncestralTalisman => LocalizationKeys.Items.Categories.ProtectionItem,
+            ItemType.AgilityPotion or ItemType.LuckPotion => LocalizationKeys.Items.Categories.PermanentUpgrade,
+            _ => null
         };
+
+        return key == null ? string.Empty : GameLocalization.Get(LocalizationKeys.ItemsTable, key);
     }
 
     public static int MaxAmountOf(ItemType itemType, int maxCountToSteal)
