@@ -2,6 +2,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class TooltipUI : MonoBehaviour
 {
@@ -17,6 +19,9 @@ public class TooltipUI : MonoBehaviour
 
     [SerializeField] private float mouseOffset = 15f;
 
+    private ItemType currentItem = ItemType.None;
+    private int currentAmount;
+
     private void Awake()
     {
         toolTipUI = transform.Find("TooltipUI").gameObject;
@@ -30,6 +35,7 @@ public class TooltipUI : MonoBehaviour
         lockImg = toolTipUI.transform.Find("LockImg").GetComponent<Image>();
 
         toolTipUI.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
 
@@ -103,24 +109,47 @@ public class TooltipUI : MonoBehaviour
 
     public void ShowTooltip(ItemType item, int amount, RectTransform slotRect)
     {
+        currentItem = item;
+        currentAmount = amount;
         toolTipUI.SetActive(true);
         UpdateTooltipPosition(slotRect);
-    
-        if (item == ItemType.None)
+
+        if (currentItem == ItemType.None)
         {
             HideTooltip();
             return;
         }
 
-        itemName.text = ItemVault.GetItemName(item);
-        itemType.text = ItemVault.GetItemType(item);
-        itemCount.text = !ItemVault.IsBuff(item) ? $"x{amount}" : "x1";
-        itemDesc.text = ItemVault.GetItemDescription(item);
-        lockImg.gameObject.SetActive(!ItemVault.IsTransferable(item));
+        RefreshTooltipText();
+    }
+
+    private void RefreshTooltipText()
+    {
+        if (currentItem == ItemType.None)
+            return;
+
+        itemName.text = ItemVault.GetItemName(currentItem);
+        itemType.text = ItemVault.GetItemType(currentItem);
+        itemCount.text = !ItemVault.IsBuff(currentItem) ? $"x{currentAmount}" : "x1";
+        itemDesc.text = ItemVault.GetItemDescription(currentItem);
+        lockImg.gameObject.SetActive(!ItemVault.IsTransferable(currentItem));
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (toolTipUI != null && toolTipUI.activeSelf)
+            RefreshTooltipText();
     }
 
     public void HideTooltip()
     {
+        currentItem = ItemType.None;
+        currentAmount = 0;
         toolTipUI.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
     }
 }
