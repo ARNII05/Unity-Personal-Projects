@@ -5,6 +5,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 using UnityEngine.XR;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class MapUI : MonoBehaviour
 {
@@ -63,6 +65,7 @@ public class MapUI : MonoBehaviour
         chestObj = mapUI.transform.Find("ChestImg").gameObject;
 
         mapUI.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
     public void Init(Player player)
@@ -89,10 +92,30 @@ public class MapUI : MonoBehaviour
 
         EnemyType enemyType = MapManager.Instance.enemyType;
 
-        enemyName.text = enemyType == EnemyType.Wolf ? "Lobo" : "Fragmento cercano";
+        RefreshEnemyName();
         enemyImg.sprite = enemyType == EnemyType.Wolf
             ? Resources.Load<Sprite>("Prefabs/ZoneIcons/WolfDen")
             : Resources.Load<Sprite>("Prefabs/ItemsImg/PurificationFragment");
+    }
+
+    private void RefreshEnemyName()
+    {
+        if (enemyName == null || MapManager.Instance == null)
+            return;
+
+        enemyName.text = GameLocalization.Get(
+            LocalizationKeys.UITable,
+            MapManager.Instance.enemyType == EnemyType.Wolf
+                ? LocalizationKeys.Map.EnemyWolf
+                : LocalizationKeys.Map.EnemyFragment);
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        RefreshEnemyName();
+
+        if (mapUI != null && mapUI.activeSelf)
+            UpdateMap();
     }
 
     private IEnumerator WaitForMapReady()
@@ -265,7 +288,7 @@ public class MapUI : MonoBehaviour
         }
 
         return nearestDistance == new Vector2Int(-1, -1)
-            ? "Sin fragmentos"
+            ? GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Map.NoFragments)
             : $"{nearestDistance.x + 1}, {nearestDistance.y + 1}";
     }
 
@@ -366,6 +389,7 @@ public class MapUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         UnsubscribeEvents();
         if (Instance == this)
             Instance = null;
