@@ -143,7 +143,7 @@ public class RoleSelectorUI : MonoBehaviour
 
     private void RefreshPlayerRole(Player targetPlayer)
     {
-        if (player == null || targetPlayer == null || targetPlayer == player)
+        if (player == null || targetPlayer == null)
             return;
 
         PlayerRole currentRole = targetPlayer.Role.Value;
@@ -151,16 +151,26 @@ public class RoleSelectorUI : MonoBehaviour
         if (currentRole == PlayerRole.None)
             return;
 
+        // Rebuild the role label for both players. The local player's role
+        // can be selected before this UI finishes initializing, so its
+        // original selection RPC may have arrived too early to update it.
         CommonActions(
             targetPlayer.OwnerClientId,
             currentRole,
             SelectionRolType.Select
         );
 
-        player.RefreshDifferentPlayerRole(
-            currentRole,
-            targetPlayer.name
-        );
+        if (targetPlayer == player)
+        {
+            targetPlayer.RefreshSamePlayerRole(currentRole);
+        }
+        else
+        {
+            player.RefreshDifferentPlayerRole(
+                currentRole,
+                targetPlayer.name
+            );
+        }
     }
 
     private void UpdateOtherPlayer()
