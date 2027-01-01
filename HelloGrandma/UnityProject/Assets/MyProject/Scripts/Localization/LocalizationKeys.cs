@@ -15,6 +15,7 @@ public static class LocalizationKeys
         public const string CommonReject = "common.reject";
         public const string CommonEnabled = "common.enabled";
         public const string CommonDisabled = "common.disabled";
+        public const string CommonCancel = "common.cancel";
         public const string MenuCredit = "menu.credit";
         public const string MenuVersion = "menu.version";
         public const string MenuOptions = "menu.options";
@@ -119,6 +120,12 @@ public static class LocalizationKeys
         public const string WolfNear = "bestiary.wolf.near";
         public const string WolfDetected = "bestiary.wolf.detected";
         public const string WolfNoTrace = "bestiary.wolf.no_trace";
+        public const string State = "bestiary.state";
+        public const string OwlName = "bestiary.owl_name";
+        public const string WolfName = "bestiary.wolf_name";
+        public const string Proximity = "bestiary.proximity";
+        public const string FragmentsTitle = "bestiary.fragments_title";
+        public const string DenItemsTitle = "bestiary.den_items_title";
     }
 
     public static class Role
@@ -128,6 +135,12 @@ public static class LocalizationKeys
         public const string None = "role.none";
         public const string WaitingPlayer = "role.waiting_player";
         public const string SelectionMessage = "role.selection_message";
+        public const string BuilderDescription = "role.builder_description";
+        public const string GardenerDescription = "role.gardener_description";
+        public const string BestiaryHint = "role.bestiary_hint";
+        public const string StartGame = "role.start_game";
+        public const string JoinCode = "role.join_code";
+        public const string CodeCopied = "role.code_copied";
     }
 
     public static class Pause
@@ -141,6 +154,7 @@ public static class LocalizationKeys
         public const string Congratulations = "endgame.congratulations";
         public const string Completed = "endgame.completed";
         public const string Thanks = "endgame.thanks";
+        public const string TotalTime = "endgame.total_time";
     }
 
     public static class Swamp
@@ -150,6 +164,11 @@ public static class LocalizationKeys
         public const string InventoryFull = "swamp.inventory_full";
         public const string NothingStolen = "swamp.nothing_stolen";
         public const string StolenMessage = "swamp.stolen_message";
+    }
+
+    public static class Recovery
+    {
+        public const string Activated = "recovery.activated";
     }
 
     public static class GrandmaDialogue
