@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class SwampDialogue : MonoBehaviour
 {
@@ -12,8 +14,12 @@ public class SwampDialogue : MonoBehaviour
 
     private Image stolenItemBoxItemImg, recoverItemBoxItemImg;
 
+    private RecoveryState currentRecoveryState;
+
     private void Awake()
     {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+
         swampDialogue.SetActive(false);
 
         stolenItemBox = swampDialogue.transform.Find("StolenItemBox").gameObject;
@@ -41,6 +47,7 @@ public class SwampDialogue : MonoBehaviour
 
     public void ShowRecoveredItem(ItemType item, int amount, RecoveryState recoveryState)
     {
+        currentRecoveryState = recoveryState;
         itemRecovered.SetActive(recoveryState == RecoveryState.ItemRecovered);
         recoverSwampMsg.gameObject.SetActive(recoveryState != RecoveryState.ItemRecovered);
 
@@ -56,19 +63,34 @@ public class SwampDialogue : MonoBehaviour
         amountText.SetText("x{0}", amount);
     }
 
+    private void OnDestroy()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+
     public void Close()
     {
         swampDialogue.SetActive(false);
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (swampDialogue.activeSelf &&
+            recoverSwampMsg.gameObject.activeSelf &&
+            currentRecoveryState != RecoveryState.ItemRecovered)
+        {
+            recoverSwampMsg.text = GetRecoveredItemMsg(currentRecoveryState);
+        }
     }
 
     private string GetRecoveredItemMsg(RecoveryState recoveryState)
     {
         return recoveryState switch
         {
-            RecoveryState.NoItemsToRecover => "Rebuscas entre las aguas turbias, pero no encuentras nada que recuperar.",
-            RecoveryState.ProbToRecoverFailed => "Buscas entre las aguas turbias, pero el pantano se queda con tus pertenencias.",
-            RecoveryState.NoSpaceInInventory => "Encuentras tus pertenencias, pero no tienes espacio en el inventario para recuperarlas.",
-            RecoveryState.NoItemsStolen => "Rebuscas entre las aguas turbias, pero no has perdido nada que puedas recuperar.",
+            RecoveryState.NoItemsToRecover => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.NoItemsToRecover),
+            RecoveryState.ProbToRecoverFailed => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.RecoveryFailed),
+            RecoveryState.NoSpaceInInventory => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.InventoryFull),
+            RecoveryState.NoItemsStolen => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Swamp.NothingStolen),
             _ => ""
         };
     }
