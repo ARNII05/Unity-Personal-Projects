@@ -132,6 +132,14 @@ public static class LocalizationKeys
         public const string Thanks = "endgame.thanks";
     }
 
+    public static class Swamp
+    {
+        public const string NoItemsToRecover = "swamp.no_items_to_recover";
+        public const string RecoveryFailed = "swamp.recovery_failed";
+        public const string InventoryFull = "swamp.inventory_full";
+        public const string NothingStolen = "swamp.nothing_stolen";
+    }
+
     public static class Inventory
     {
         public const string CraftingTitle = "crafting.title";
