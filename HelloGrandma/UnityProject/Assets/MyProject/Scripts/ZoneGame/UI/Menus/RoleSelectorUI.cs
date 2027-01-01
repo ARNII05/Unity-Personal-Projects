@@ -301,7 +301,7 @@ public class RoleSelectorUI : MonoBehaviour
         player2NameText.text = GetPlayerDisplayName(player2);
     }
 
-    public string GetPlayerDisplayName(Player targetPlayer)
+    public static string GetPlayerDisplayName(Player targetPlayer)
     {
         if (targetPlayer == null)
         {
