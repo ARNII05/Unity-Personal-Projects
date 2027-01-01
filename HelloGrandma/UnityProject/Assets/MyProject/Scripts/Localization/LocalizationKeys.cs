@@ -125,6 +125,13 @@ public static class LocalizationKeys
         public const string ConfirmMenu = "pause.confirm_menu";
     }
 
+    public static class Endgame
+    {
+        public const string Congratulations = "endgame.congratulations";
+        public const string Completed = "endgame.completed";
+        public const string Thanks = "endgame.thanks";
+    }
+
     public static class Inventory
     {
         public const string CraftingTitle = "crafting.title";
