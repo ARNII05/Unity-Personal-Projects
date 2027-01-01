@@ -103,6 +103,28 @@ public static class LocalizationKeys
         public const string Error = "trade.error";
     }
 
+    public static class Bestiary
+    {
+        public const string OwlResting = "bestiary.owl.resting";
+        public const string OwlWaiting = "bestiary.owl.waiting";
+        public const string OwlCursing = "bestiary.owl.cursing";
+        public const string OwlUnknown = "bestiary.owl.unknown";
+        public const string WolfRoaming = "bestiary.wolf.roaming";
+        public const string WolfChasing = "bestiary.wolf.chasing";
+        public const string WolfReturning = "bestiary.wolf.returning";
+        public const string WolfUnknown = "bestiary.wolf.unknown";
+        public const string WolfStalking = "bestiary.wolf.stalking";
+        public const string WolfNear = "bestiary.wolf.near";
+        public const string WolfDetected = "bestiary.wolf.detected";
+        public const string WolfNoTrace = "bestiary.wolf.no_trace";
+    }
+
+    public static class Pause
+    {
+        public const string ConfirmExit = "pause.confirm_exit";
+        public const string ConfirmMenu = "pause.confirm_menu";
+    }
+
     public static class Inventory
     {
         public const string CraftingTitle = "crafting.title";
