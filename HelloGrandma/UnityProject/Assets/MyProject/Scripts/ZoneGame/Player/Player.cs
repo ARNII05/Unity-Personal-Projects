@@ -1294,7 +1294,7 @@ public class Player : NetworkBehaviour
             roleSelectionVisuals.UpdateDifferentPlayer(
                 playerRole,
                 selectionRolType,
-                RoleSelectorUI.Instance.GetPlayerDisplayName(this)
+                RoleSelectorUI.GetPlayerDisplayName(this)
             );
         }
         else
