@@ -1,0 +1,100 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Inventory Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Inventory
+  m_TableCollectionNameGuidString: 7533399d2a332874493c7261e53d7308
+  m_Entries:
+  - m_Id: 486952960
+    m_Key: crafting.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284608
+    m_Key: crafting.craft
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284609
+    m_Key: chest.title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284610
+    m_Key: inventory.transfer_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284611
+    m_Key: inventory.transfer_all
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284612
+    m_Key: inventory.no_buffs
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284613
+    m_Key: crafting.bridge_built
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284614
+    m_Key: crafting.missing_logs_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284615
+    m_Key: crafting.missing_logs_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284616
+    m_Key: chest.ancient_relic_one
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284617
+    m_Key: chest.ancient_relic_many
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284618
+    m_Key: interaction.open_chest
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284619
+    m_Key: interaction.build_bridge
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284620
+    m_Key: summary.items_collected
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284621
+    m_Key: summary.items_crafted
+    m_Metadata:
+      m_Items: []
+  - m_Id: 537284622
+    m_Key: summary.items_lost
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2115703820288
+    m_Key: crafting.bouquets_ready
+    m_Metadata:
+      m_Items: []
+  - m_Id: 2115741569024
+    m_Key: crafting.bridge_ready
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385944671102697508
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385944671102697508
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798830856271

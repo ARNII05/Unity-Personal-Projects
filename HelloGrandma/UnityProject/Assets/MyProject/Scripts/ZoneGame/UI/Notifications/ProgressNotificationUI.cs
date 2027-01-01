@@ -154,8 +154,10 @@ public class ProgressNotificationUI : NetworkBehaviour
     {
         string text = progressNotification switch
         {
-            ProgressNotification.BouquetsReady => "¡Ya tenéis los dos ramos!\nBuscad la casa de la abuela y entregádselos.",
-            _ => "¡Ya podéis construir un puente!\nEl Constructor tiene los troncos necesarios para cruzar un río."
+            ProgressNotification.BouquetsReady => GameLocalization.Get(
+                LocalizationKeys.InventoryTable, LocalizationKeys.Inventory.BouquetsReady),
+            _ => GameLocalization.Get(
+                LocalizationKeys.InventoryTable, LocalizationKeys.Inventory.BridgeReady)
         };
 
         ShowNotificationMsg(text);

@@ -124,10 +124,10 @@ public class PlayerNearbyObjects : MonoBehaviour
     private string GetInteractionMessage()
     {
         if (CurrentRiverInteraction != null)
-            return "E - Construir puente";
+            return GameLocalization.Get(LocalizationKeys.InventoryTable, LocalizationKeys.Inventory.BuildBridge);
 
         if (NearbyChest != null)
-            return "E - Abrir cofre";
+            return GameLocalization.Get(LocalizationKeys.InventoryTable, LocalizationKeys.Inventory.OpenChest);
 
         if (NearbyGrandma != null)
             return "E - Hablar con la abuela";

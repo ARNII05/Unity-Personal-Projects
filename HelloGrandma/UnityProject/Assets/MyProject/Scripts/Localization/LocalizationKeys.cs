@@ -3,6 +3,7 @@ public static class LocalizationKeys
     public const string ItemsTable = "Items";
     public const string ZonesTable = "Zones";
     public const string UITable = "UI";
+    public const string InventoryTable = "Inventory";
 
     public static class UI
     {
@@ -79,6 +80,28 @@ public static class LocalizationKeys
         public const string ControlsBuffs = "controls.buffs";
         public const string ControlsInitial = "controls.initial";
         public const string ControlsPanels = "controls.panels";
+    }
+
+    public static class Inventory
+    {
+        public const string CraftingTitle = "crafting.title";
+        public const string Craft = "crafting.craft";
+        public const string BouquetsReady = "crafting.bouquets_ready";
+        public const string BridgeReady = "crafting.bridge_ready";
+        public const string ChestTitle = "chest.title";
+        public const string TransferOne = "inventory.transfer_one";
+        public const string TransferAll = "inventory.transfer_all";
+        public const string NoBuffs = "inventory.no_buffs";
+        public const string BridgeBuilt = "crafting.bridge_built";
+        public const string MissingLogsOne = "crafting.missing_logs_one";
+        public const string MissingLogsMany = "crafting.missing_logs_many";
+        public const string AncientRelicOne = "chest.ancient_relic_one";
+        public const string AncientRelicMany = "chest.ancient_relic_many";
+        public const string OpenChest = "interaction.open_chest";
+        public const string BuildBridge = "interaction.build_bridge";
+        public const string ItemsCollected = "summary.items_collected";
+        public const string ItemsCrafted = "summary.items_crafted";
+        public const string ItemsLost = "summary.items_lost";
     }
 
     public static class Items

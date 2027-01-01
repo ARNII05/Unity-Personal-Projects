@@ -57,9 +57,11 @@ public class MissingLogsUI : MonoBehaviour
 
         itemCount.SetText("{0} / {1}", playerLogs, necessaryLogs);
         
-        mainText.text = missingLogs == 1
-            ? "Te falta 1 tronco para construir el puente"
-            : $"Te faltan {missingLogs} troncos para construir el puente";
+        string requirementKey = missingLogs == 1
+            ? LocalizationKeys.Inventory.MissingLogsOne
+            : LocalizationKeys.Inventory.MissingLogsMany;
+        mainText.text = GameLocalization.Get(
+            LocalizationKeys.InventoryTable, requirementKey, missingLogs);
     }
 
     public void Close()

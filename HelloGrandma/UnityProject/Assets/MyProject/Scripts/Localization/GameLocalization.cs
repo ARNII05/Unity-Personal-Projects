@@ -42,6 +42,7 @@ public static class GameLocalization
         LoadTable(LocalizationKeys.ItemsTable, locale);
         LoadTable(LocalizationKeys.ZonesTable, locale);
         LoadTable(LocalizationKeys.UITable, locale);
+        LoadTable(LocalizationKeys.InventoryTable, locale);
     }
 
     private static StringTable LoadTable(string tableName, Locale locale)

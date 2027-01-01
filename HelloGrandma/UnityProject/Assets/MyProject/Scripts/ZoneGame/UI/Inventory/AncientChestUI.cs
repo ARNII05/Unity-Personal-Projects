@@ -44,7 +44,11 @@ public class AncientChestUI : MonoBehaviour
         TMP_Text mainText = ancientChestUI.transform.Find("MainText").GetComponent<TMP_Text>();
         TMP_Text itemAmountText = ancientChestUI.transform.Find("ItemBox").GetComponentInChildren<TMP_Text>();
 
-        mainText.SetText("Se necesitan {0} reliquia(s) para abrir el cofre ancestral", ancientRelicsPerChest);
+        string requirementKey = ancientRelicsPerChest == 1
+            ? LocalizationKeys.Inventory.AncientRelicOne
+            : LocalizationKeys.Inventory.AncientRelicMany;
+        mainText.text = GameLocalization.Get(
+            LocalizationKeys.InventoryTable, requirementKey, ancientRelicsPerChest);
         itemAmountText.SetText("{0} / {1}", amountOfAncientRelics, ancientRelicsPerChest);
     }
 
