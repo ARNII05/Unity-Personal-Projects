@@ -2,6 +2,84 @@ public static class LocalizationKeys
 {
     public const string ItemsTable = "Items";
     public const string ZonesTable = "Zones";
+    public const string UITable = "UI";
+
+    public static class UI
+    {
+        public const string CommonApply = "common.apply";
+        public const string CommonConfirm = "common.confirm";
+        public const string CommonAccept = "common.accept";
+        public const string CommonBack = "common.back";
+        public const string CommonReject = "common.reject";
+        public const string CommonEnabled = "common.enabled";
+        public const string CommonDisabled = "common.disabled";
+        public const string MenuCredit = "menu.credit";
+        public const string MenuVersion = "menu.version";
+        public const string MenuOptions = "menu.options";
+        public const string MenuQuit = "menu.quit";
+        public const string MenuCreate = "menu.create";
+        public const string MenuJoin = "menu.join";
+        public const string MenuPlay = "menu.play";
+        public const string MenuCustom = "menu.custom";
+        public const string MenuSeed = "menu.seed";
+        public const string MenuSeedHint = "menu.seed_hint";
+        public const string MenuEnemy = "menu.enemy";
+        public const string MenuRandom = "menu.random";
+        public const string MenuWolf = "menu.wolf";
+        public const string MenuOwl = "menu.owl";
+        public const string MenuJoinPrompt = "menu.join_prompt";
+        public const string MenuNamePrompt = "menu.name_prompt";
+        public const string MenuNamePlaceholder = "menu.name_placeholder";
+        public const string MenuSeedError = "menu.seed_error";
+        public const string MenuInvalidSeed = "menu.invalid_seed";
+        public const string MenuInvalidCode = "menu.invalid_code";
+        public const string JoinServicesFailed = "join.services_failed";
+        public const string JoinCreateFailed = "join.create_failed";
+        public const string JoinServicesNotReady = "join.services_not_ready";
+        public const string JoinCodeRequired = "join.code_required";
+        public const string JoinNotFound = "join.not_found";
+        public const string JoinConnectFailed = "join.connect_failed";
+        public const string OptionsTitle = "options.title";
+        public const string OptionsAudio = "options.audio";
+        public const string OptionsControls = "options.controls";
+        public const string OptionsPlayer = "options.player";
+        public const string OptionsVideo = "options.video";
+        public const string OptionsPerformance = "options.performance";
+        public const string OptionsLanguage = "options.language";
+        public const string OptionsName = "options.name";
+        public const string OptionsPlayerLocked = "options.player_locked";
+        public const string OptionsExitHint = "options.exit_hint";
+        public const string AudioMaster = "audio.master";
+        public const string AudioSfx = "audio.sfx";
+        public const string AudioAmbience = "audio.ambience";
+        public const string VideoResolution = "video.resolution";
+        public const string VideoScreenMode = "video.screen_mode";
+        public const string VideoVsync = "video.vsync";
+        public const string VideoFpsLimit = "video.fps_limit";
+        public const string VideoFullscreen = "video.fullscreen";
+        public const string VideoBorderless = "video.borderless";
+        public const string VideoWindowed = "video.windowed";
+        public const string VideoVsyncEvery = "video.vsync_every";
+        public const string VideoVsyncHalf = "video.vsync_half";
+        public const string VideoUnlimited = "video.unlimited";
+        public const string VideoConfirm = "video.confirm";
+        public const string VideoRevertOne = "video.revert_one";
+        public const string VideoRevert = "video.revert";
+        public const string PerformanceShowFps = "performance.show_fps";
+        public const string PerformanceShowPing = "performance.show_ping";
+        public const string PerformanceFps = "performance.fps";
+        public const string PerformancePingHost = "performance.ping_host";
+        public const string PerformancePingUnknown = "performance.ping_unknown";
+        public const string PerformancePing = "performance.ping";
+        public const string ControlsPickAll = "controls.pick_all";
+        public const string ControlsPickOne = "controls.pick_one";
+        public const string ControlsInteract = "controls.interact";
+        public const string ControlsMove = "controls.move";
+        public const string ControlsInventory = "controls.inventory";
+        public const string ControlsBuffs = "controls.buffs";
+        public const string ControlsInitial = "controls.initial";
+        public const string ControlsPanels = "controls.panels";
+    }
 
     public static class Items
     {

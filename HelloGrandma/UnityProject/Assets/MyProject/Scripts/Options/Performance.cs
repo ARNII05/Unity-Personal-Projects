@@ -4,6 +4,8 @@ using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class Performance : MonoBehaviour
 {
@@ -26,6 +28,7 @@ public class Performance : MonoBehaviour
     private float fpsTimer, pingTimer;
 
     private int frameCount;
+    private bool optionsInitialized;
 
     private const float FpsUpdateInterval = 0.5f;
     private const float PingUpdateInterval = 1f;
@@ -37,6 +40,34 @@ public class Performance : MonoBehaviour
         InitFps();
         InitPing();
         UpdateSettings();
+        optionsInitialized = true;
+    }
+
+    private void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+        if (optionsInitialized) RefreshOptionLabels();
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (optionsInitialized) RefreshOptionLabels();
+    }
+
+    private void RefreshOptionLabels()
+    {
+        InitFps();
+        InitPing();
+        fpsDropdown.SetValueWithoutNotify(actualFpsIndex);
+        pingDropdown.SetValueWithoutNotify(actualPingIndex);
+        fpsDropdown.RefreshShownValue();
+        pingDropdown.RefreshShownValue();
+        if (actualPingIndex == 0) UpdatePing();
     }
 
     private void Update()
@@ -66,7 +97,7 @@ public class Performance : MonoBehaviour
         {
             float fps = frameCount / fpsTimer;
 
-            fpsText.SetText("FPS: {0}", Mathf.RoundToInt(fps));
+            fpsText.text = GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.PerformanceFps, Mathf.RoundToInt(fps));
 
             fpsTimer -= FpsUpdateInterval;
             frameCount = 0;
@@ -82,25 +113,25 @@ public class Performance : MonoBehaviour
 
         if (networkManager == null || !networkManager.IsListening)
         {
-            pingText.text = "PING: —";
+            pingText.text = GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.PerformancePingUnknown);
             return;
         }
 
         if (networkManager.IsHost)
         {
-            pingText.text = "PING: HOST";
+            pingText.text = GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.PerformancePingHost);
             return;
         }
 
         if (!networkManager.IsClient || !networkManager.IsConnectedClient)
         {
-            pingText.text = "PING: —";
+            pingText.text = GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.PerformancePingUnknown);
             return;
         }
 
         if (networkManager.NetworkConfig.NetworkTransport == null)
         {
-            pingText.text = "PING: —";
+            pingText.text = GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.PerformancePingUnknown);
             return;
         }
 
@@ -108,8 +139,8 @@ public class Performance : MonoBehaviour
             .GetCurrentRtt(NetworkManager.ServerClientId);
 
         pingText.text = ping > 0
-            ? $"PING: {ping} ms"
-            : "PING: —";
+            ? GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.PerformancePing, ping)
+            : GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.PerformancePingUnknown);
     }
 
     private void InitFps()
@@ -118,8 +149,8 @@ public class Performance : MonoBehaviour
 
         List<string> options = new()
         {
-            "Activado",
-            "Desactivado",
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.CommonEnabled),
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.CommonDisabled),
         };
 
         fpsDropdown.AddOptions(options);
@@ -131,8 +162,8 @@ public class Performance : MonoBehaviour
 
         List<string> options = new()
         {
-            "Activado",
-            "Desactivado",
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.CommonEnabled),
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.CommonDisabled),
         };
 
         pingDropdown.AddOptions(options);

@@ -70,7 +70,7 @@ public class CustomGame : MonoBehaviour
         {
             if (!int.TryParse(text, out int parsedSeed))
             {
-                InitErrorCoroutine("La semilla está fuera del rango permitido.");
+                InitErrorCoroutine(GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.MenuSeedError));
                 return;
             }
 

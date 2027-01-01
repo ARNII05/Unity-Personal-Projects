@@ -97,7 +97,7 @@ public class RelayManager : MonoBehaviour
         {
             Debug.LogError($"Error al inicializar Unity Services: {e}");
 
-            ShowJoinError("No se han podido inicializar los servicios online.");
+            ShowJoinError(GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.JoinServicesFailed));
         }
     }
 
@@ -117,7 +117,7 @@ public class RelayManager : MonoBehaviour
         {
             Debug.LogError($"Error al crear Relay: {e}");
 
-            ShowJoinError("No se ha podido crear la partida.");
+            ShowJoinError(GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.JoinCreateFailed));
 
             createRelayButton.interactable = true;
             joinRelayButton.interactable = true;
@@ -128,7 +128,7 @@ public class RelayManager : MonoBehaviour
     {
         if (!servicesReady)
         {
-            ShowJoinError("Los servicios online todavía no están preparados.");
+            ShowJoinError(GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.JoinServicesNotReady));
             return;
         }
 
@@ -136,7 +136,7 @@ public class RelayManager : MonoBehaviour
 
         if (string.IsNullOrWhiteSpace(code))
         {
-            ShowJoinError("Introduce un código de partida.");
+            ShowJoinError(GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.JoinCodeRequired));
             return;
         }
 
@@ -152,7 +152,7 @@ public class RelayManager : MonoBehaviour
             Debug.LogError($"Error de Relay: {e}");
 
             ShowJoinError(
-                "No se ha podido encontrar o acceder a la partida. Comprueba el código."
+                GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.JoinNotFound)
             );
 
             createRelayButton.interactable = true;
@@ -162,7 +162,7 @@ public class RelayManager : MonoBehaviour
         {
             Debug.LogError($"Error al unirse a Relay: {e}");
 
-            ShowJoinError("No se ha podido conectar a la partida.");
+            ShowJoinError(GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.JoinConnectFailed));
 
             createRelayButton.interactable = true;
             joinRelayButton.interactable = true;

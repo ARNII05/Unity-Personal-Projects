@@ -5,6 +5,8 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class VideoSettings : MonoBehaviour
 {
@@ -41,6 +43,7 @@ public class VideoSettings : MonoBehaviour
     private const int confirmPanelTime = 15;
 
     private Coroutine confirmSettingCoroutine;
+    private bool optionsInitialized;
 
     private readonly HashSet<VideoSetting> changedSettings = new();
 
@@ -58,6 +61,36 @@ public class VideoSettings : MonoBehaviour
         InitFPS();
 
         LoadVideoSettings();
+        optionsInitialized = true;
+    }
+
+    private void OnEnable()
+    {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+        if (optionsInitialized) RefreshOptionLabels();
+    }
+
+    private void OnDisable()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (optionsInitialized) RefreshOptionLabels();
+    }
+
+    private void RefreshOptionLabels()
+    {
+        InitScreenTypes();
+        InitVsync();
+        InitFPS();
+        modeDropdown.SetValueWithoutNotify(actualScreenIndex);
+        vSyncDropdown.SetValueWithoutNotify(actualVsyncIndex);
+        fpsDropdown.SetValueWithoutNotify(actualFpsIndex);
+        modeDropdown.RefreshShownValue();
+        vSyncDropdown.RefreshShownValue();
+        fpsDropdown.RefreshShownValue();
     }
 
     private void InitResolutions()
@@ -93,9 +126,9 @@ public class VideoSettings : MonoBehaviour
 
         List<string> options = new()
         {
-            "Pantalla completa",
-            "Ventana sin bordes",
-            "Ventana",
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.VideoFullscreen),
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.VideoBorderless),
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.VideoWindowed),
         };
 
         modeDropdown.AddOptions(options);
@@ -107,9 +140,9 @@ public class VideoSettings : MonoBehaviour
 
         List<string> options = new()
         {
-            "Desactivado",
-            "Cada refresco",
-            "Cada 2 refrescos",
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.CommonDisabled),
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.VideoVsyncEvery),
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.VideoVsyncHalf),
         };
 
         vSyncDropdown.AddOptions(options);
@@ -126,7 +159,7 @@ public class VideoSettings : MonoBehaviour
             "90 FPS",
             "120 FPS",
             "144 FPS",
-            "Ilimitados"
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.UI.VideoUnlimited)
         };
 
         fpsDropdown.AddOptions(options);
@@ -299,8 +332,9 @@ public class VideoSettings : MonoBehaviour
 
         while (timeLeft >= 0)
         {
-            confirmPanelSecondsLeftText.SetText(
-                "La pantalla volverá a la configuración anterior en {0} segundos.",
+            confirmPanelSecondsLeftText.text = GameLocalization.Get(
+                LocalizationKeys.UITable,
+                timeLeft == 1 ? LocalizationKeys.UI.VideoRevertOne : LocalizationKeys.UI.VideoRevert,
                 timeLeft);
 
             yield return _waitForSecondsRealtime;
