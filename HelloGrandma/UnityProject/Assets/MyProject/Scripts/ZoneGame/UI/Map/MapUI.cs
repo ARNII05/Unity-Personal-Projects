@@ -100,7 +100,8 @@ public class MapUI : MonoBehaviour
 
     private void RefreshEnemyName()
     {
-        if (enemyName == null || MapManager.Instance == null)
+        if (enemyName == null || MapManager.Instance == null ||
+            MapManager.Instance.enemyType == EnemyType.None)
             return;
 
         enemyName.text = GameLocalization.Get(
