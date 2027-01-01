@@ -40,14 +40,22 @@ public class PlayerRoleSelectionVisuals : MonoBehaviour
         switch (selectionRolType)
         {
             case SelectionRolType.Select:
-                string roleName = isGardener
-                    ? "Jardinero"
-                    : "Constructor";
+                string roleName = GameLocalization.Get(
+                    LocalizationKeys.UITable,
+                    isGardener
+                        ? LocalizationKeys.Role.Gardener
+                        : LocalizationKeys.Role.Builder);
+
+                string selectionMessage = GameLocalization.Get(
+                    LocalizationKeys.UITable,
+                    LocalizationKeys.Role.SelectionMessage,
+                    playerName,
+                    roleName);
 
                 RoleSelectorUI.Instance.SetRoleTextBox(
                     roleObject,
                     true,
-                    $"{playerName} ha escogido el rol de {roleName}"
+                    selectionMessage
                 );
                 break;
 
