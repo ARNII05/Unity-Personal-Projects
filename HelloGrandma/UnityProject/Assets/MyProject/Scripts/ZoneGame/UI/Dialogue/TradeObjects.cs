@@ -3,6 +3,8 @@ using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class TradeObjects : MonoBehaviour
 {
@@ -26,10 +28,15 @@ public class TradeObjects : MonoBehaviour
 
     private TradeMode tradeMode;
 
+    private PurchaseResult lastAdviceResult;
+    private bool lastAdviceWasRpc;
+
     private Vector2Int villagePos;
 
     private void Awake()
     {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+
         tradeUI = transform.Find("TradeUI").gameObject;
 
         shopText = tradeUI.transform.Find("TextPanel").GetComponentInChildren<TextMeshProUGUI>();
@@ -91,6 +98,13 @@ public class TradeObjects : MonoBehaviour
         this.tradeMode = tradeMode;
         this.villagePos = villagePos;
 
+        RefreshTradeLabels();
+
+        UpdateUI();
+    }
+    
+    private void RefreshTradeLabels()
+    {
         shopText.text = GameLocalization.Get(
             LocalizationKeys.ShopsTable,
             tradeMode == TradeMode.Buy
@@ -103,10 +117,19 @@ public class TradeObjects : MonoBehaviour
                 tradeMode == TradeMode.Buy
                     ? LocalizationKeys.Shops.BuyButton
                     : LocalizationKeys.Shops.SellButton);
-
-        UpdateUI();
     }
-    
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (!tradeUI.activeSelf)
+            return;
+
+        RefreshTradeLabels();
+
+        if (adviceText.gameObject.activeSelf)
+            WriteOnAdviceText(lastAdviceResult, lastAdviceWasRpc);
+    }
+
     public void ClosePanel()
     {
         selectedItem = ItemType.None;
@@ -227,6 +250,9 @@ public class TradeObjects : MonoBehaviour
         PurchaseResult purchaseResult,
         bool callingInRpc = false)
     {
+        lastAdviceResult = purchaseResult;
+        lastAdviceWasRpc = callingInRpc;
+
         string newMessage = purchaseResult switch
         {
             PurchaseResult.InventoryFull => GameLocalization.Get(
@@ -323,6 +349,11 @@ public class TradeObjects : MonoBehaviour
         actualAmount--;
 
         UpdateBuyBox();
+    }
+
+    private void OnDestroy()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
     }
 
     private PurchaseResult GetPurchaseResult()
