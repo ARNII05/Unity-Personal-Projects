@@ -1,5 +1,7 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class AncientChestUI : MonoBehaviour
 {
@@ -8,6 +10,7 @@ public class AncientChestUI : MonoBehaviour
     private GameObject ancientChestUI;
 
     private Player player;
+    private int currentAmountOfAncientRelics;
 
     private void Awake()
     {
@@ -21,6 +24,7 @@ public class AncientChestUI : MonoBehaviour
 
         ancientChestUI = transform.GetChild(0).gameObject;
         ancientChestUI.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
     public void InitPlayer(Player player)
@@ -30,6 +34,7 @@ public class AncientChestUI : MonoBehaviour
 
     public void ShowPanel(int amountOfAncientRelics)
     {
+        currentAmountOfAncientRelics = amountOfAncientRelics;
         player.SetState(PlayerState.AncientChestUI);
 
         ancientChestUI.SetActive(true);
@@ -52,10 +57,22 @@ public class AncientChestUI : MonoBehaviour
         itemAmountText.SetText("{0} / {1}", amountOfAncientRelics, ancientRelicsPerChest);
     }
 
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (ancientChestUI != null && ancientChestUI.activeSelf)
+            FillUI(currentAmountOfAncientRelics);
+    }
+
     public void HidePanel()
     {
         player.SetState(PlayerState.Normal);
-
         ancientChestUI.SetActive(false);
+    }
+
+    private void OnDestroy()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+        if (Instance == this)
+            Instance = null;
     }
 }
