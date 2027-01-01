@@ -140,6 +140,25 @@ public static class LocalizationKeys
         public const string NothingStolen = "swamp.nothing_stolen";
     }
 
+    public static class GrandmaDialogue
+    {
+        public const string Greeting = "grandma.greeting";
+        public const string Requirements = "grandma.requirements";
+        public const string Enter = "grandma.enter";
+        public const string Leave = "grandma.leave";
+    }
+
+    public static class WolfDialogue
+    {
+        public const string NoSpaceTease = "wolf.no_space_tease";
+        public const string DenFull = "wolf.den_full";
+        public const string NothingToSteal = "wolf.nothing_to_steal";
+        public const string WastedTime = "wolf.wasted_time";
+        public const string NextTime = "wolf.next_time";
+        public const string Stolen = "wolf.stolen";
+        public const string ExitHint = "wolf.exit_hint";
+    }
+
     public static class Inventory
     {
         public const string CraftingTitle = "crafting.title";
