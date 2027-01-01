@@ -149,7 +149,15 @@ public class RoleSelectorUI : MonoBehaviour
         PlayerRole currentRole = targetPlayer.Role.Value;
 
         if (currentRole == PlayerRole.None)
+        {
+            // Keep the initial "not selected" label localized before either player chooses a role.
+            CommonActions(
+                targetPlayer.OwnerClientId,
+                PlayerRole.None,
+                SelectionRolType.Deselect
+            );
             return;
+        }
 
         // Rebuild the role label for both players. The local player's role
         // can be selected before this UI finishes initializing, so its
