@@ -1,6 +1,8 @@
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class PauseMenuUI : MonoBehaviour
 {
@@ -20,6 +22,7 @@ public class PauseMenuUI : MonoBehaviour
 
     private void Awake()
     {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
         pausePanel = transform.GetChild(0).gameObject;
         optionsUI = FindFirstObjectByType<OptionsUI>();
 
@@ -79,15 +82,28 @@ public class PauseMenuUI : MonoBehaviour
     {
         currentAction = action;
 
-        confirmationPanelText.text = action switch
-        {
-            ConfirmationAction.ExitGame => "¿Estás seguro de que quieres salir del juego?",
-            _ => "¿Estás seguro de que quieres volver al menú principal?"
-        };
+        RefreshConfirmationText();
 
         confirmationPanel.SetActive(true);
     }
     
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (confirmationPanel.activeSelf)
+            RefreshConfirmationText();
+    }
+
+    private void RefreshConfirmationText()
+    {
+        confirmationPanelText.text = currentAction switch
+        {
+            ConfirmationAction.ExitGame => GameLocalization.Get(
+                LocalizationKeys.UITable, LocalizationKeys.Pause.ConfirmExit),
+            _ => GameLocalization.Get(
+                LocalizationKeys.UITable, LocalizationKeys.Pause.ConfirmMenu)
+        };
+    }
+
     public void ConfirmAction()
     {
         switch (currentAction)
@@ -116,6 +132,11 @@ public class PauseMenuUI : MonoBehaviour
     public void ReturnToMainMenu()
     {
         PersistentNetworkManager.Instance.ReturnToMainMenu("", false);
+    }
+
+    private void OnDestroy()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
     }
 
     public enum ConfirmationAction
