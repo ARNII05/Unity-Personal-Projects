@@ -168,7 +168,7 @@ public class RoleSelectorUI : MonoBehaviour
         {
             player.RefreshDifferentPlayerRole(
                 currentRole,
-                targetPlayer.name
+                GetPlayerDisplayName(targetPlayer)
             );
         }
     }
@@ -297,8 +297,27 @@ public class RoleSelectorUI : MonoBehaviour
         Player player1 = playerManager?.ServerPlayer;
         Player player2 = player1 != null ? playerManager.ClientPlayer : null;
 
-        player1NameText.text = player1 != null ? player1.name : GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Role.WaitingPlayer);
-        player2NameText.text = player2 != null ? player2.name : GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Role.WaitingPlayer);
+        player1NameText.text = GetPlayerDisplayName(player1);
+        player2NameText.text = GetPlayerDisplayName(player2);
+    }
+
+    public string GetPlayerDisplayName(Player targetPlayer)
+    {
+        if (targetPlayer == null)
+        {
+            return GameLocalization.Get(
+                LocalizationKeys.UITable,
+                LocalizationKeys.Role.WaitingPlayer);
+        }
+
+        if (!string.IsNullOrWhiteSpace(targetPlayer.name))
+            return targetPlayer.name;
+
+        string fallbackKey = targetPlayer.OwnerClientId == NetworkManager.ServerClientId
+            ? LocalizationKeys.Role.PlayerOne
+            : LocalizationKeys.Role.PlayerTwo;
+
+        return GameLocalization.Get(LocalizationKeys.UITable, fallbackKey);
     }
 
     public void StartGame()
