@@ -313,9 +313,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.audio
+  tableName: UI
 --- !u!1 &158486262614955891
 GameObject:
   m_ObjectHideFlags: 0
@@ -463,8 +464,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: -132.5, y: -37.5}
-  m_SizeDelta: {x: -265, y: 75}
+  m_AnchoredPosition: {x: -67.35498, y: -37.5}
+  m_SizeDelta: {x: -134.71, y: 75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7414976697493452305
 CanvasRenderer:
@@ -576,9 +577,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: audio.master
+  tableName: UI
 --- !u!1 &198078539203221273
 GameObject:
   m_ObjectHideFlags: 0
@@ -1016,8 +1018,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.20120595, y: 0.8812857}
   m_AnchorMax: {x: 0.20120595, y: 0.8812857}
-  m_AnchoredPosition: {x: 68.85489, y: -11.629242}
-  m_SizeDelta: {x: 286.88, y: 49.999992}
+  m_AnchoredPosition: {x: 110.77188, y: -11.629242}
+  m_SizeDelta: {x: 370.71, y: 50}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &4715404074808982773
 CanvasRenderer:
@@ -1129,9 +1131,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.name
+  tableName: UI
 --- !u!1 &324775096778466493
 GameObject:
   m_ObjectHideFlags: 0
@@ -1316,9 +1319,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.controls
+  tableName: UI
 --- !u!1 &445886082145933879
 GameObject:
   m_ObjectHideFlags: 0
@@ -2194,9 +2198,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: video.resolution
+  tableName: UI
 --- !u!1 &798360208044148887
 GameObject:
   m_ObjectHideFlags: 0
@@ -2345,9 +2350,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.title
+  tableName: UI
 --- !u!1 &891545993304358275
 GameObject:
   m_ObjectHideFlags: 0
@@ -2470,7 +2476,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &5077967091573230514
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2778,9 +2784,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.player
+  tableName: UI
 --- !u!1 &1009903994127396936
 GameObject:
   m_ObjectHideFlags: 0
@@ -2966,9 +2973,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: video.vsync
+  tableName: UI
 --- !u!1 &1114011884476871598
 GameObject:
   m_ObjectHideFlags: 0
@@ -3263,9 +3271,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: video.confirm
+  tableName: UI
 --- !u!1 &1169356606580618378
 GameObject:
   m_ObjectHideFlags: 0
@@ -3499,8 +3508,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 1149244082174945674}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.01, y: 0}
-  m_AnchorMax: {x: 0.01, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 19.5, y: 0}
   m_SizeDelta: {x: 59, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3574,8 +3583,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 423181320481405104}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.01, y: 0}
-  m_AnchorMax: {x: 0.01, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 19.5, y: 0}
   m_SizeDelta: {x: 59, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -3858,7 +3867,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: ""
+  m_text: 
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
@@ -4078,9 +4087,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.performance
+  tableName: UI
 --- !u!1 &1497023995099471882
 GameObject:
   m_ObjectHideFlags: 0
@@ -4301,9 +4311,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: common.apply
+  tableName: UI
 --- !u!1 &1595633022193892647
 GameObject:
   m_ObjectHideFlags: 0
@@ -5070,7 +5081,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 0
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -5140,9 +5151,9 @@ RectTransform:
   - {fileID: 102463580774432569}
   m_Father: {fileID: 8809045277777354121}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 267.85495, y: -219.71999}
   m_SizeDelta: {x: 495.7099, y: 147}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2566451593606967408
@@ -5331,9 +5342,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: video.screen_mode
+  tableName: UI
 --- !u!1 &2715639398149915678
 GameObject:
   m_ObjectHideFlags: 0
@@ -5769,9 +5781,9 @@ RectTransform:
   - {fileID: 7356522697693152285}
   m_Father: {fileID: 7245080703328086978}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 278.21442, y: -631.31116}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 495.7099, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &2913997775628413896
@@ -5807,9 +5819,9 @@ RectTransform:
   - {fileID: 5592701870918403773}
   m_Father: {fileID: 7245080703328086978}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 278.21442, y: -426.3112}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 495.7099, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &3015988311114246902
@@ -6036,9 +6048,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: common.apply
+  tableName: UI
 --- !u!1 &3321543984541472567
 GameObject:
   m_ObjectHideFlags: 0
@@ -6505,7 +6518,7 @@ RectTransform:
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: 0, y: -31.806335}
-  m_SizeDelta: {x: 0.0002, y: 63.613}
+  m_SizeDelta: {x: 0.00021362, y: 63.613}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1544104962935985894
 CanvasRenderer:
@@ -6617,9 +6630,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.language
+  tableName: UI
 --- !u!1 &3555411745218218153
 GameObject:
   m_ObjectHideFlags: 0
@@ -6772,7 +6786,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &4661959823103523048
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6941,9 +6955,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: common.confirm
+  tableName: UI
 --- !u!1 &3717046306663830372
 GameObject:
   m_ObjectHideFlags: 0
@@ -8389,8 +8404,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -36.5}
-  m_SizeDelta: {x: 0, y: 73}
+  m_AnchoredPosition: {x: -62.45038, y: -36.5}
+  m_SizeDelta: {x: -124.9, y: 73}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7498968948987478459
 CanvasRenderer:
@@ -8502,9 +8517,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: audio.sfx
+  tableName: UI
 --- !u!1 &5330036140873637246
 GameObject:
   m_ObjectHideFlags: 0
@@ -8537,9 +8553,9 @@ RectTransform:
   - {fileID: 2013989414579153707}
   m_Father: {fileID: 8809045277777354121}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0, y: 0}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 205.36, y: -78.10999}
   m_SizeDelta: {x: 370.72, y: 116.219986}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &5336215552090182357
@@ -9692,9 +9708,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: common.apply
+  tableName: UI
 --- !u!1 &5769478952920102303
 GameObject:
   m_ObjectHideFlags: 0
@@ -10309,9 +10326,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: performance.show_fps
+  tableName: UI
 --- !u!1 &5989343148570338395
 GameObject:
   m_ObjectHideFlags: 0
@@ -11219,9 +11237,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: video.fps_limit
+  tableName: UI
 --- !u!1 &6298111518379814067
 GameObject:
   m_ObjectHideFlags: 0
@@ -11480,8 +11499,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -36.5}
-  m_SizeDelta: {x: 0, y: 73}
+  m_AnchoredPosition: {x: -62.45038, y: -36.5}
+  m_SizeDelta: {x: -124.9, y: 73}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &2108009571217596910
 CanvasRenderer:
@@ -11593,9 +11612,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: audio.ambience
+  tableName: UI
 --- !u!1 &6425112087782486572
 GameObject:
   m_ObjectHideFlags: 0
@@ -11628,8 +11648,8 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 766927456736176872}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.01, y: 0}
-  m_AnchorMax: {x: 0.01, y: 1}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 19.5, y: 0}
   m_SizeDelta: {x: 59, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12039,9 +12059,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.player_locked
+  tableName: UI
 --- !u!1 &6581598564574910911
 GameObject:
   m_ObjectHideFlags: 0
@@ -12316,7 +12337,7 @@ RectTransform:
   m_Father: {fileID: 4826673853301843740}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.01, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12770,7 +12791,7 @@ RectTransform:
   m_Father: {fileID: 5480108021433198491}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.01, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -12960,9 +12981,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: performance.show_ping
+  tableName: UI
 --- !u!1 &7445517464223292525
 GameObject:
   m_ObjectHideFlags: 0
@@ -13984,9 +14006,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.exit_hint
+  tableName: UI
 --- !u!1 &8072239127959492671
 GameObject:
   m_ObjectHideFlags: 0
@@ -14893,9 +14916,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: options.video
+  tableName: UI
 --- !u!1 &8645057063026616992
 GameObject:
   m_ObjectHideFlags: 0
@@ -15156,9 +15180,9 @@ RectTransform:
   - {fileID: 1150478176003455623}
   m_Father: {fileID: 7245080703328086978}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 278.21442, y: -221.31119}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 495.7099, y: 175}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &8730087639943302935
@@ -15194,7 +15218,7 @@ RectTransform:
   m_Father: {fileID: 773360332771295356}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 0.01, y: 1}
+  m_AnchorMax: {x: 0, y: 0}
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 10, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
@@ -15412,7 +15436,7 @@ MonoBehaviour:
   m_fontSizeMin: 18
   m_fontSizeMax: 72
   m_fontStyle: 2
-  m_HorizontalAlignment: 2
+  m_HorizontalAlignment: 1
   m_VerticalAlignment: 512
   m_textAlignment: 65535
   m_characterSpacing: 0
@@ -15450,19 +15474,6 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
---- !u!114 &777000000000025
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8813159999927056171}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
-  key: menu.name_placeholder
 --- !u!114 &6836166915608650910
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -15483,6 +15494,20 @@ MonoBehaviour:
   m_FlexibleWidth: -1
   m_FlexibleHeight: -1
   m_LayoutPriority: 1
+--- !u!114 &777000000000025
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8813159999927056171}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: menu.name_placeholder
+  tableName: UI
 --- !u!1 &8840407089476183107
 GameObject:
   m_ObjectHideFlags: 0
@@ -16095,9 +16120,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
+  m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: common.reject
+  tableName: UI
 --- !u!1 &9043845295608267389
 GameObject:
   m_ObjectHideFlags: 0
