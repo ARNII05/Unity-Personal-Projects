@@ -1294,7 +1294,7 @@ public class Player : NetworkBehaviour
             roleSelectionVisuals.UpdateDifferentPlayer(
                 playerRole,
                 selectionRolType,
-                name
+                RoleSelectorUI.Instance.GetPlayerDisplayName(this)
             );
         }
         else
@@ -1468,12 +1468,9 @@ public class Player : NetworkBehaviour
         if (!IsOwner)
             return;
 
-        string fallbackName = GameLocalization.Get(
-            LocalizationKeys.UITable,
-            OwnerClientId == NetworkManager.ServerClientId
-                ? LocalizationKeys.Role.PlayerOne
-                : LocalizationKeys.Role.PlayerTwo);
-        string playerName = PlayerPrefs.GetString("PlayerName", fallbackName);
+        // Keep the synchronized player name independent of the local UI language.
+        // Each client localizes the Player 1/2 fallback in RoleSelectorUI.
+        string playerName = PlayerPrefs.GetString("PlayerName", string.Empty);
 
         name = playerName;
         SyncPlayerNameRpc(playerName);
