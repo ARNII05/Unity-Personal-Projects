@@ -138,6 +138,7 @@ public static class LocalizationKeys
         public const string RecoveryFailed = "swamp.recovery_failed";
         public const string InventoryFull = "swamp.inventory_full";
         public const string NothingStolen = "swamp.nothing_stolen";
+        public const string StolenMessage = "swamp.stolen_message";
     }
 
     public static class GrandmaDialogue
@@ -157,6 +158,11 @@ public static class LocalizationKeys
         public const string NextTime = "wolf.next_time";
         public const string Stolen = "wolf.stolen";
         public const string ExitHint = "wolf.exit_hint";
+    }
+
+    public static class Dialogue
+    {
+        public const string ExitHint = "dialogue.exit_hint";
     }
 
     public static class Inventory
