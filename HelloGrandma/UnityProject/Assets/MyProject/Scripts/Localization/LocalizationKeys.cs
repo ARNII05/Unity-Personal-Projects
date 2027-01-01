@@ -121,6 +121,15 @@ public static class LocalizationKeys
         public const string WolfNoTrace = "bestiary.wolf.no_trace";
     }
 
+    public static class Role
+    {
+        public const string Builder = "role.builder";
+        public const string Gardener = "role.gardener";
+        public const string None = "role.none";
+        public const string WaitingPlayer = "role.waiting_player";
+        public const string SelectionMessage = "role.selection_message";
+    }
+
     public static class Pause
     {
         public const string ConfirmExit = "pause.confirm_exit";
