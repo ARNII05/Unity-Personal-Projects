@@ -40,13 +40,15 @@ public class EndgameUI : NetworkBehaviour
         Player player = PlayerManager.Instance.ServerPlayer;
         Player player2 = PlayerManager.Instance.ClientPlayer;
 
-        gardenerName.text = player.Role.Value == PlayerRole.Gardener
-            ? player.name
-            : player2.name;
+        Player gardenerPlayer = player.Role.Value == PlayerRole.Gardener
+            ? player
+            : player2;
+        Player builderPlayer = player.Role.Value == PlayerRole.Builder
+            ? player
+            : player2;
 
-        builderName.text = player.Role.Value == PlayerRole.Builder
-            ? player.name
-            : player2.name;
+        gardenerName.text = RoleSelectorUI.GetPlayerDisplayName(gardenerPlayer);
+        builderName.text = RoleSelectorUI.GetPlayerDisplayName(builderPlayer);
 
         int minutes = Mathf.FloorToInt(gameTime / 60f);
         int seconds = Mathf.FloorToInt(gameTime % 60f);
