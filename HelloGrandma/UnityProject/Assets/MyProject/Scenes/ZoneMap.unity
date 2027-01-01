@@ -5421,6 +5421,7 @@ GameObject:
   - component: {fileID: 231047693}
   - component: {fileID: 231047695}
   - component: {fileID: 231047694}
+  - component: {fileID: 889000000001011}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -15640,6 +15641,7 @@ GameObject:
   - component: {fileID: 709017862}
   - component: {fileID: 709017864}
   - component: {fileID: 709017863}
+  - component: {fileID: 889000000001013}
   m_Layer: 5
   m_Name: SwampMsg
   m_TagString: Untagged
@@ -46577,6 +46579,7 @@ GameObject:
   - component: {fileID: 2133658575}
   - component: {fileID: 2133658577}
   - component: {fileID: 2133658576}
+  - component: {fileID: 889000000001012}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -47670,3 +47673,45 @@ MonoBehaviour:
   m_Name:
   m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
   key: wolf.exit_hint
+
+--- !u!114 &889000000001011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 231047692}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: dialogue.exit_hint
+
+--- !u!114 &889000000001012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2133658574}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: dialogue.exit_hint
+
+--- !u!114 &889000000001013
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 709017861}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: swamp.stolen_message
