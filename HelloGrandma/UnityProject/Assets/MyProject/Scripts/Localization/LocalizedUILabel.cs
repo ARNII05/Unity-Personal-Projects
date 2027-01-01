@@ -8,6 +8,7 @@ using UnityEngine.Localization.Settings;
 public class LocalizedUILabel : MonoBehaviour
 {
     [SerializeField] private string key;
+    [SerializeField] private string tableName = "UI";
 
     private TMP_Text label;
     private Coroutine initialization;
@@ -41,7 +42,7 @@ public class LocalizedUILabel : MonoBehaviour
     private void RefreshText()
     {
         if (label != null && !string.IsNullOrEmpty(key))
-            label.text = GameLocalization.Get(LocalizationKeys.UITable, key);
+            label.text = GameLocalization.Get(tableName, key);
     }
 
     private void OnDisable()
