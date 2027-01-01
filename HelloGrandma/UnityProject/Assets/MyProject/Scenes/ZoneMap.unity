@@ -3940,6 +3940,7 @@ GameObject:
   - component: {fileID: 162730501}
   - component: {fileID: 162730503}
   - component: {fileID: 162730502}
+  - component: {fileID: 889000000000002}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -8893,6 +8894,7 @@ GameObject:
   - component: {fileID: 424417905}
   - component: {fileID: 424417907}
   - component: {fileID: 424417906}
+  - component: {fileID: 889000000000006}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -11374,6 +11376,7 @@ GameObject:
   - component: {fileID: 554424465}
   - component: {fileID: 554424467}
   - component: {fileID: 554424466}
+  - component: {fileID: 889000000000005}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -14331,6 +14334,7 @@ GameObject:
   - component: {fileID: 649465177}
   - component: {fileID: 649465179}
   - component: {fileID: 649465178}
+  - component: {fileID: 889000000000008}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -16518,6 +16522,7 @@ GameObject:
   - component: {fileID: 739355410}
   - component: {fileID: 739355412}
   - component: {fileID: 739355411}
+  - component: {fileID: 889000000000011}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -19835,6 +19840,7 @@ GameObject:
   - component: {fileID: 904325205}
   - component: {fileID: 904325207}
   - component: {fileID: 904325206}
+  - component: {fileID: 889000000000003}
   m_Layer: 5
   m_Name: Text (TMP) (3)
   m_TagString: Untagged
@@ -26967,6 +26973,7 @@ GameObject:
   - component: {fileID: 1213158385}
   - component: {fileID: 1213158387}
   - component: {fileID: 1213158386}
+  - component: {fileID: 889000000000007}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -27378,6 +27385,7 @@ GameObject:
   - component: {fileID: 1240270801}
   - component: {fileID: 1240270803}
   - component: {fileID: 1240270802}
+  - component: {fileID: 889000000000004}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -34099,6 +34107,7 @@ GameObject:
   - component: {fileID: 1620851103}
   - component: {fileID: 1620851105}
   - component: {fileID: 1620851104}
+  - component: {fileID: 889000000000012}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -37112,6 +37121,7 @@ GameObject:
   - component: {fileID: 1748216704}
   - component: {fileID: 1748216706}
   - component: {fileID: 1748216705}
+  - component: {fileID: 889000000000009}
   m_Layer: 5
   m_Name: Text (TMP) (1)
   m_TagString: Untagged
@@ -38294,6 +38304,7 @@ GameObject:
   - component: {fileID: 1796129033}
   - component: {fileID: 1796129035}
   - component: {fileID: 1796129034}
+  - component: {fileID: 889000000000010}
   m_Layer: 5
   m_Name: Text (TMP) (2)
   m_TagString: Untagged
@@ -47505,3 +47516,157 @@ SceneRoots:
   - {fileID: 1325587966}
   - {fileID: 126938448}
   - {fileID: 121941804}
+
+--- !u!114 &889000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 162730500}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: grandma.greeting
+
+--- !u!114 &889000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 904325204}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: grandma.requirements
+
+--- !u!114 &889000000000004
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1240270800}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: grandma.enter
+
+--- !u!114 &889000000000005
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 554424464}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: grandma.leave
+
+--- !u!114 &889000000000006
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 424417904}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: wolf.no_space_tease
+
+--- !u!114 &889000000000007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1213158384}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: wolf.den_full
+
+--- !u!114 &889000000000008
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 649465176}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: wolf.nothing_to_steal
+
+--- !u!114 &889000000000009
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1748216703}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: wolf.wasted_time
+
+--- !u!114 &889000000000010
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1796129032}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: wolf.next_time
+
+--- !u!114 &889000000000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 739355409}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: wolf.stolen
+
+--- !u!114 &889000000000012
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1620851102}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: wolf.exit_hint
