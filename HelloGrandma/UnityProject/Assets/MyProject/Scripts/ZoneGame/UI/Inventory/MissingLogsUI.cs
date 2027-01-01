@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class MissingLogsUI : MonoBehaviour
 {
@@ -8,6 +10,9 @@ public class MissingLogsUI : MonoBehaviour
     private GameObject missingLogsUI, bridged, notBridged;
 
     private Player player;
+
+    private int currentMissingLogs, currentPlayerLogs;
+    private InteractResult currentInteractResult;
 
     private void Awake()
     {
@@ -26,6 +31,7 @@ public class MissingLogsUI : MonoBehaviour
         missingLogsUI.SetActive(false);
         bridged.SetActive(false);
         notBridged.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
     public void Init(Player player)
@@ -36,6 +42,10 @@ public class MissingLogsUI : MonoBehaviour
     public void ShowMissingLogs(int missingLogs, int playerLogs, InteractResult interactResult)
     {
         player.SetState(PlayerState.MissingLogsUI);
+
+        currentMissingLogs = missingLogs;
+        currentPlayerLogs = playerLogs;
+        currentInteractResult = interactResult;
 
         missingLogsUI.SetActive(true);
         notBridged.SetActive(false);
@@ -48,20 +58,38 @@ public class MissingLogsUI : MonoBehaviour
         }
 
         notBridged.SetActive(true);
+        RefreshMissingLogsText();
+    }
 
+    private void RefreshMissingLogsText()
+    {
         int necessaryLogs = CraftingSystem.logsForBridge;
 
         TMP_Text mainText = notBridged.transform.Find("MainText").GetComponent<TMP_Text>();
         GameObject itemBox = notBridged.transform.Find("ItemBox").gameObject;
         TMP_Text itemCount = itemBox.transform.Find("ItemCount").GetComponent<TMP_Text>();
 
-        itemCount.SetText("{0} / {1}", playerLogs, necessaryLogs);
-        
-        string requirementKey = missingLogs == 1
+        itemCount.SetText("{0} / {1}", currentPlayerLogs, necessaryLogs);
+
+        string requirementKey = currentMissingLogs == 1
             ? LocalizationKeys.Inventory.MissingLogsOne
             : LocalizationKeys.Inventory.MissingLogsMany;
         mainText.text = GameLocalization.Get(
-            LocalizationKeys.InventoryTable, requirementKey, missingLogs);
+            LocalizationKeys.InventoryTable, requirementKey, currentMissingLogs);
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (missingLogsUI.activeSelf && notBridged.activeSelf)
+            RefreshMissingLogsText();
+    }
+
+    private void OnDestroy()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+
+        if (Instance == this)
+            Instance = null;
     }
 
     public void Close()
