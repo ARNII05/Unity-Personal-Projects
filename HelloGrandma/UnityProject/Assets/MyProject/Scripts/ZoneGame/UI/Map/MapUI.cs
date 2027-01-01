@@ -114,9 +114,20 @@ public class MapUI : MonoBehaviour
     private void OnLocaleChanged(Locale locale)
     {
         RefreshEnemyName();
+        RefreshPlayerNames();
 
         if (mapUI != null && mapUI.activeSelf)
             UpdateMap();
+    }
+
+    private void RefreshPlayerNames()
+    {
+        if (p1Name == null || p2Name == null ||
+            mapPlayer == null || otherPlayer == null)
+            return;
+
+        p1Name.text = RoleSelectorUI.GetPlayerDisplayName(mapPlayer);
+        p2Name.text = RoleSelectorUI.GetPlayerDisplayName(otherPlayer);
     }
 
     private IEnumerator WaitForMapReady()
@@ -158,8 +169,7 @@ public class MapUI : MonoBehaviour
             ? HexToColor(gardenerRolColor)
             : HexToColor(builderRolColor);
 
-        p1Name.text = RoleSelectorUI.GetPlayerDisplayName(mapPlayer);
-        p2Name.text = RoleSelectorUI.GetPlayerDisplayName(otherPlayer);
+        RefreshPlayerNames();
 
         p1Name.color = p1Color;
         p2Name.color = p2Color;
