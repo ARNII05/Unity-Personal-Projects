@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Zones Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Zones
+  m_TableCollectionNameGuidString: 57433e0f76c78434bbf263809bab502b
+  m_Entries:
+  - m_Id: 147214336
+    m_Key: mom_house.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797248
+    m_Key: mom_house.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797249
+    m_Key: mom_house.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797250
+    m_Key: forest.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797251
+    m_Key: forest.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797252
+    m_Key: forest.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797253
+    m_Key: grandma_house.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797254
+    m_Key: grandma_house.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797255
+    m_Key: grandma_house.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797256
+    m_Key: forgotten_crossroads.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797257
+    m_Key: forgotten_crossroads.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797258
+    m_Key: forgotten_crossroads.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797259
+    m_Key: flower_field.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797260
+    m_Key: flower_field.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797261
+    m_Key: flower_field.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797262
+    m_Key: ruins.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797263
+    m_Key: ruins.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797264
+    m_Key: ruins.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797265
+    m_Key: swamp.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797266
+    m_Key: swamp.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797267
+    m_Key: swamp.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797268
+    m_Key: village.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797269
+    m_Key: village.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797270
+    m_Key: village.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797271
+    m_Key: camp.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797272
+    m_Key: camp.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797273
+    m_Key: river.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797274
+    m_Key: river.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797275
+    m_Key: river.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797276
+    m_Key: wolf_den.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797277
+    m_Key: wolf_den.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797278
+    m_Key: wolf_den.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797279
+    m_Key: unknown.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797280
+    m_Key: unknown.type
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797281
+    m_Key: unknown.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797282
+    m_Key: camp.description.wolf
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797283
+    m_Key: camp.description.owl
+    m_Metadata:
+      m_Items: []
+  - m_Id: 159797284
+    m_Key: camp.description.other
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385944669419208729
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385944669419208729
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798824350946

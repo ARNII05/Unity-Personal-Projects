@@ -27,25 +27,27 @@ public static class ItemVault
 
     public static string GetItemName(ItemType itemType)
     {
-        return itemType switch
+        string key = itemType switch
         {
-            ItemType.Flower => "Flor",
-            ItemType.Branch => "Rama",
-            ItemType.Coin => "Moneda",
-            ItemType.Meat => "Carne",
-            ItemType.Bouquet => "Ramo de Flores",
-            ItemType.Log => "Tronco",
-            ItemType.PurificationFragment => "Fragmento de Purificación",
-            ItemType.RunicKey => "Llave rúnica",
-            ItemType.AncestralTalisman => "Talismán Ancestral",
-            ItemType.Bestiary => "Libro de las Bestias",
-            ItemType.Map => "Mapa",
-            ItemType.AncientRelic => "Reliquia Antigua",
-            ItemType.AncestralNecklace => "Collar Ancestral",
-            ItemType.AgilityPotion => "Poción de Agilidad",
-            ItemType.LuckPotion => "Poción de Suerte",
-            _ => ""
+            ItemType.Flower => LocalizationKeys.Items.Flower,
+            ItemType.Branch => LocalizationKeys.Items.Branch,
+            ItemType.Coin => LocalizationKeys.Items.Coin,
+            ItemType.Meat => LocalizationKeys.Items.Meat,
+            ItemType.Bouquet => LocalizationKeys.Items.Bouquet,
+            ItemType.Log => LocalizationKeys.Items.Log,
+            ItemType.PurificationFragment => LocalizationKeys.Items.PurificationFragment,
+            ItemType.RunicKey => LocalizationKeys.Items.RunicKey,
+            ItemType.AncestralTalisman => LocalizationKeys.Items.AncestralTalisman,
+            ItemType.Bestiary => LocalizationKeys.Items.Bestiary,
+            ItemType.Map => LocalizationKeys.Items.Map,
+            ItemType.AncientRelic => LocalizationKeys.Items.AncientRelic,
+            ItemType.AncestralNecklace => LocalizationKeys.Items.AncestralNecklace,
+            ItemType.AgilityPotion => LocalizationKeys.Items.AgilityPotion,
+            ItemType.LuckPotion => LocalizationKeys.Items.LuckPotion,
+            _ => null
         };
+
+        return key == null ? string.Empty : GameLocalization.Get(LocalizationKeys.ItemsTable, key);
     }
 
     public static string GetItemDescription(ItemType itemType)
