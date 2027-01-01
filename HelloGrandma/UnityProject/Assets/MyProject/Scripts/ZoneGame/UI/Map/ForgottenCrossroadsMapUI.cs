@@ -20,7 +20,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     private Button tpButton;
 
-    private TextMeshProUGUI zoneName, zoneDesc, chestState, tpCd;
+    private TextMeshProUGUI zoneName, zoneDesc, chestState, tpCd, teleportButtonText;
 
     private ZoneData[,] map;
 
@@ -56,7 +56,9 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         chestState = zoneInfo.transform.Find("ChestState").GetComponent<TextMeshProUGUI>();
         tpCd = zoneInfo.transform.Find("ForgottenCrossroadsCd").GetComponent<TextMeshProUGUI>();
         tpButton = zoneInfo.transform.Find("TpButton").GetComponent<Button>();
+        teleportButtonText = tpButton.transform.Find("CanvasGroup/Text").GetComponent<TextMeshProUGUI>();
         lockObj = tpButton.transform.Find("Lock").gameObject;
+        RefreshTeleportButtonLabel();
 
         zoneZellPrefab = Resources.Load<GameObject>("Prefabs/Objects/ZoneZell");
 
@@ -341,8 +343,20 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         }
     }
 
+    private void RefreshTeleportButtonLabel()
+    {
+        if (teleportButtonText == null)
+            return;
+
+        teleportButtonText.text = GameLocalization.Get(
+            LocalizationKeys.UITable,
+            LocalizationKeys.Map.TeleportButton);
+    }
+
     private void OnLocaleChanged(Locale locale)
     {
+        RefreshTeleportButtonLabel();
+
         if (crossroadsMap != null && crossroadsMap.activeSelf && selectedZone != null)
             SetZoneInfo(true, selectedZone.name);
     }
