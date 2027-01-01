@@ -74,6 +74,9 @@ public class UserName : MonoBehaviour
         PlayerPrefs.SetString("PlayerName", newName);
 
         UpdatePlayerName(newName);
+
+        // The saved name now matches the input, so there is no pending change.
+        OnNameChanged();
     }
 
     private bool NameIsValid(string newName)
