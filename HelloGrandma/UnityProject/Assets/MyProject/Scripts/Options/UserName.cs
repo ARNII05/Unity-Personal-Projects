@@ -52,6 +52,7 @@ public class UserName : MonoBehaviour
         isSettingsLocked = locked;
 
         errorText.gameObject.SetActive(locked);
+        inputField.interactable = !locked;
 
         OnNameChanged();
     }
