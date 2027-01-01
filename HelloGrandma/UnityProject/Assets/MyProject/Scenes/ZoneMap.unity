@@ -11796,7 +11796,6 @@ GameObject:
   - component: {fileID: 575578060}
   - component: {fileID: 575578062}
   - component: {fileID: 575578061}
-  - component: {fileID: 889000000001028}
   m_Layer: 5
   m_Name: PlayerName
   m_TagString: Untagged
@@ -15114,7 +15113,6 @@ GameObject:
   - component: {fileID: 685276627}
   - component: {fileID: 685276629}
   - component: {fileID: 685276628}
-  - component: {fileID: 889000000001029}
   m_Layer: 5
   m_Name: PlayerName
   m_TagString: Untagged
@@ -22931,7 +22929,6 @@ GameObject:
   - component: {fileID: 1052481736}
   - component: {fileID: 1052481738}
   - component: {fileID: 1052481737}
-  - component: {fileID: 889000000001030}
   m_Layer: 5
   m_Name: PlayerName
   m_TagString: Untagged
@@ -39135,7 +39132,6 @@ GameObject:
   - component: {fileID: 1852770739}
   - component: {fileID: 1852770741}
   - component: {fileID: 1852770740}
-  - component: {fileID: 889000000001031}
   m_Layer: 5
   m_Name: PlayerName
   m_TagString: Untagged
@@ -47948,65 +47944,9 @@ MonoBehaviour:
   key: role.select_prompt
   tableName: UI
 
---- !u!114 &889000000001028
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 575578059}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
-  key: role.player_two
-  tableName: UI
 
---- !u!114 &889000000001029
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 685276626}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
-  key: role.player_one
-  tableName: UI
 
---- !u!114 &889000000001030
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1052481735}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
-  key: role.player_one
-  tableName: UI
 
---- !u!114 &889000000001031
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1852770738}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
-  m_Name:
-  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
-  key: role.player_one
-  tableName: UI
 
 --- !u!114 &889000000001032
 MonoBehaviour:
@@ -48089,7 +48029,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 1}
   m_AnchorMax: {x: 0.5, y: 1}
-  m_AnchoredPosition: {x: 400, y: -42}
+  m_AnchoredPosition: {x: 0, y: -42}
   m_SizeDelta: {x: 500, y: 72}
   m_Pivot: {x: 0.5, y: 0.5}
 
