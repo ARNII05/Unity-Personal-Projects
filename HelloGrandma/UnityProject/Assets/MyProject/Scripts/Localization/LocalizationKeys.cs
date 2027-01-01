@@ -4,6 +4,7 @@ public static class LocalizationKeys
     public const string ZonesTable = "Zones";
     public const string UITable = "UI";
     public const string InventoryTable = "Inventory";
+    public const string ShopsTable = "Shops";
 
     public static class UI
     {
@@ -80,6 +81,26 @@ public static class LocalizationKeys
         public const string ControlsBuffs = "controls.buffs";
         public const string ControlsInitial = "controls.initial";
         public const string ControlsPanels = "controls.panels";
+    }
+
+    public static class Shops
+    {
+        public const string TradePrompt = "interaction.trade";
+        public const string Greeting = "dialogue.greeting";
+        public const string DialogueBuy = "dialogue.buy_items";
+        public const string DialogueSell = "dialogue.sell_items";
+        public const string BuyTitle = "trade.buy_title";
+        public const string SellTitle = "trade.sell_title";
+        public const string BuyButton = "trade.buy_button";
+        public const string SellButton = "trade.sell_button";
+        public const string InventoryFull = "trade.inventory_full";
+        public const string OutOfStock = "trade.out_of_stock";
+        public const string InvalidAmount = "trade.invalid_amount";
+        public const string BuySuccess = "trade.buy_success";
+        public const string SellSuccess = "trade.sell_success";
+        public const string InsufficientCoins = "trade.insufficient_coins";
+        public const string InsufficientItems = "trade.insufficient_items";
+        public const string Error = "trade.error";
     }
 
     public static class Inventory

@@ -91,17 +91,18 @@ public class TradeObjects : MonoBehaviour
         this.tradeMode = tradeMode;
         this.villagePos = villagePos;
 
-        shopText.text = tradeMode switch
-        {
-            TradeMode.Buy => "Comprar objetos",
-            _ => "Vender objetos"
-        };
+        shopText.text = GameLocalization.Get(
+            LocalizationKeys.ShopsTable,
+            tradeMode == TradeMode.Buy
+                ? LocalizationKeys.Shops.BuyTitle
+                : LocalizationKeys.Shops.SellTitle);
 
-        tradeButton.transform.GetComponentInChildren<TextMeshProUGUI>().text = tradeMode switch
-        {
-            TradeMode.Buy => "Comprar",
-            _ => "Vender"
-        };
+        tradeButton.transform.GetComponentInChildren<TextMeshProUGUI>().text =
+            GameLocalization.Get(
+                LocalizationKeys.ShopsTable,
+                tradeMode == TradeMode.Buy
+                    ? LocalizationKeys.Shops.BuyButton
+                    : LocalizationKeys.Shops.SellButton);
 
         UpdateUI();
     }
@@ -228,12 +229,26 @@ public class TradeObjects : MonoBehaviour
     {
         string newMessage = purchaseResult switch
         {
-            PurchaseResult.InventoryFull => "Sin espacio en el inventario",
-            PurchaseResult.OutOfStock => "No hay stock suficiente",
-            PurchaseResult.InvalidAmount => "Cantidad inválida",
-            PurchaseResult.Success => callingInRpc ? (tradeMode == TradeMode.Buy ? "Se ha completado la compra" : "Se ha completado la venta") : "",
-            PurchaseResult.NotEnoughItems => "No tienes objetos suficientes",
-            _ => "Ha ocurrido un error"
+            PurchaseResult.InventoryFull => GameLocalization.Get(
+                LocalizationKeys.ShopsTable, LocalizationKeys.Shops.InventoryFull),
+            PurchaseResult.OutOfStock => GameLocalization.Get(
+                LocalizationKeys.ShopsTable, LocalizationKeys.Shops.OutOfStock),
+            PurchaseResult.InvalidAmount => GameLocalization.Get(
+                LocalizationKeys.ShopsTable, LocalizationKeys.Shops.InvalidAmount),
+            PurchaseResult.Success => callingInRpc
+                ? GameLocalization.Get(
+                    LocalizationKeys.ShopsTable,
+                    tradeMode == TradeMode.Buy
+                        ? LocalizationKeys.Shops.BuySuccess
+                        : LocalizationKeys.Shops.SellSuccess)
+                : "",
+            PurchaseResult.NotEnoughItems => GameLocalization.Get(
+                LocalizationKeys.ShopsTable,
+                tradeMode == TradeMode.Buy
+                    ? LocalizationKeys.Shops.InsufficientCoins
+                    : LocalizationKeys.Shops.InsufficientItems),
+            _ => GameLocalization.Get(
+                LocalizationKeys.ShopsTable, LocalizationKeys.Shops.Error)
         };
 
         if (adviceCoroutine != null)

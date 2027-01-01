@@ -1,0 +1,92 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Shops Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Shops
+  m_TableCollectionNameGuidString: fe43404532ab1444b9b14018c1bc1520
+  m_Entries:
+  - m_Id: 432427008
+    m_Key: interaction.trade
+    m_Metadata:
+      m_Items: []
+  - m_Id: 470175744
+    m_Key: dialogue.greeting
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370048
+    m_Key: dialogue.buy_items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370049
+    m_Key: dialogue.sell_items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370050
+    m_Key: trade.buy_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370051
+    m_Key: trade.sell_title
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370052
+    m_Key: trade.buy_button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370053
+    m_Key: trade.sell_button
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370054
+    m_Key: trade.inventory_full
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370055
+    m_Key: trade.out_of_stock
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370056
+    m_Key: trade.invalid_amount
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370057
+    m_Key: trade.buy_success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370058
+    m_Key: trade.sell_success
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370059
+    m_Key: trade.insufficient_coins
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370060
+    m_Key: trade.insufficient_items
+    m_Metadata:
+      m_Items: []
+  - m_Id: 474370061
+    m_Key: trade.error
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385944671403900964
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385944671403900964
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798831995377

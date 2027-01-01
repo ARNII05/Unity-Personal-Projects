@@ -9555,6 +9555,7 @@ GameObject:
   - component: {fileID: 453726686}
   - component: {fileID: 453726688}
   - component: {fileID: 453726687}
+  - component: {fileID: 889000000000001}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -9673,6 +9674,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &889000000000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 453726685}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: dialogue.greeting
 --- !u!222 &453726688
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -19596,6 +19610,7 @@ GameObject:
   - component: {fileID: 885409335}
   - component: {fileID: 885409337}
   - component: {fileID: 885409336}
+  - component: {fileID: 889000000000003}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -19714,6 +19729,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &889000000000003
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 885409334}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: dialogue.sell_items
 --- !u!222 &885409337
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -39214,6 +39242,7 @@ GameObject:
   - component: {fileID: 1855913942}
   - component: {fileID: 1855913944}
   - component: {fileID: 1855913943}
+  - component: {fileID: 889000000000002}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -39332,6 +39361,19 @@ MonoBehaviour:
   m_hasFontAssetChanged: 0
   m_baseMaterial: {fileID: 0}
   m_maskOffset: {x: 0, y: 0, z: 0, w: 0}
+--- !u!114 &889000000000002
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1855913941}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4114f4af7d6d6adb7d149b553861a8df, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::LocalizedUILabel
+  key: dialogue.buy_items
 --- !u!222 &1855913944
 CanvasRenderer:
   m_ObjectHideFlags: 0

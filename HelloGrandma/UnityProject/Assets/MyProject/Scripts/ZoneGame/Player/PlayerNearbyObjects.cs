@@ -136,7 +136,7 @@ public class PlayerNearbyObjects : MonoBehaviour
             return "E - Abrir el mapa";
 
         if (tradeCollider != null)
-            return "E - Comerciar";
+            return GameLocalization.Get(LocalizationKeys.ShopsTable, LocalizationKeys.Shops.TradePrompt);
 
         if (cursedArea != null && player.inventory.Has(ItemType.RunicKey))
             return "E - Desbloquear camino";

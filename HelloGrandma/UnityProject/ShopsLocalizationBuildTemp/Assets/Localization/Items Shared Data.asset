@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5b11a58205ec3474ca216360e9fa74a8, type: 3}
+  m_Name: Items Shared Data
+  m_EditorClassIdentifier: Unity.Localization::UnityEngine.Localization.Tables.SharedTableData
+  m_TableCollectionName: Items
+  m_TableCollectionNameGuidString: b9d275001153c8245b2ce97c49695e02
+  m_Entries:
+  - m_Id: 717639680
+    m_Key: flower.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 759582720
+    m_Key: branch.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777024
+    m_Key: coin.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777025
+    m_Key: meat.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777026
+    m_Key: bouquet.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777027
+    m_Key: log.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777028
+    m_Key: purification_fragment.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777029
+    m_Key: runic_key.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777030
+    m_Key: ancestral_talisman.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777031
+    m_Key: bestiary.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777032
+    m_Key: map.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777033
+    m_Key: ancient_relic.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777034
+    m_Key: ancestral_necklace.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777035
+    m_Key: agility_potion.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777036
+    m_Key: luck_potion.name
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777037
+    m_Key: flower.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777038
+    m_Key: branch.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777039
+    m_Key: coin.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777040
+    m_Key: meat.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777041
+    m_Key: bouquet.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777042
+    m_Key: log.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777043
+    m_Key: purification_fragment.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777044
+    m_Key: runic_key.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777045
+    m_Key: ancestral_talisman.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777046
+    m_Key: bestiary.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777047
+    m_Key: map.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777048
+    m_Key: ancient_relic.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777049
+    m_Key: ancestral_necklace.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777050
+    m_Key: agility_potion.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777051
+    m_Key: luck_potion.description
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777052
+    m_Key: category.crafting_resource
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777053
+    m_Key: category.sale_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777054
+    m_Key: category.consumable
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777055
+    m_Key: category.quest_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777056
+    m_Key: category.purification_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777057
+    m_Key: category.help_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777058
+    m_Key: category.protection_item
+    m_Metadata:
+      m_Items: []
+  - m_Id: 763777059
+    m_Key: category.permanent_upgrade
+    m_Metadata:
+      m_Items: []
+  m_Metadata:
+    m_Items: []
+  m_KeyGenerator:
+    rid: 2385944669419208728
+  references:
+    version: 2
+    RefIds:
+    - rid: 2385944669419208728
+      type: {class: DistributedUIDGenerator, ns: UnityEngine.Localization.Tables, asm: Unity.Localization}
+      data:
+        m_CustomEpoch: 1798824350763
