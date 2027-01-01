@@ -91,9 +91,12 @@ public class EndgameUI : NetworkBehaviour
     [Rpc(SendTo.Everyone)]
     private void ShowWinPanelInMenuClientRpc()
     {
-        string winMessage = "¡Enhorabuena!\n\n" +
-                    "¡Habéis completado Hello Grandma!\n\n" +
-                    "Muchas gracias por jugar. ¡Espero que hayáis disfrutado de la aventura!";
+        string winMessage =
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Endgame.Congratulations) +
+            "\n\n" +
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Endgame.Completed) +
+            "\n\n" +
+            GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Endgame.Thanks);
 
         PersistentNetworkManager.Instance.ReturnToMainMenu(winMessage, isErrorMsg: false);
     }
