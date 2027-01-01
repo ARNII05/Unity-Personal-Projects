@@ -130,16 +130,16 @@ public class PlayerNearbyObjects : MonoBehaviour
             return GameLocalization.Get(LocalizationKeys.InventoryTable, LocalizationKeys.Inventory.OpenChest);
 
         if (NearbyGrandma != null)
-            return "E - Hablar con la abuela";
+            return GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Interaction.TalkToGrandma);
 
         if (ForgottenCrossroads != null)
-            return "E - Abrir el mapa";
+            return GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Interaction.OpenMap);
 
         if (tradeCollider != null)
             return GameLocalization.Get(LocalizationKeys.ShopsTable, LocalizationKeys.Shops.TradePrompt);
 
         if (cursedArea != null && player.inventory.Has(ItemType.RunicKey))
-            return "E - Desbloquear camino";
+            return GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Interaction.UnlockPath);
 
         return null;
     }
