@@ -158,8 +158,8 @@ public class MapUI : MonoBehaviour
             ? HexToColor(gardenerRolColor)
             : HexToColor(builderRolColor);
 
-        p1Name.text = mapPlayer.name;
-        p2Name.text = otherPlayer.name;
+        p1Name.text = RoleSelectorUI.GetPlayerDisplayName(mapPlayer);
+        p2Name.text = RoleSelectorUI.GetPlayerDisplayName(otherPlayer);
 
         p1Name.color = p1Color;
         p2Name.color = p2Color;
