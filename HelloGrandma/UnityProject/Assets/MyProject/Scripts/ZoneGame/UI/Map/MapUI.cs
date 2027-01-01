@@ -200,6 +200,9 @@ public class MapUI : MonoBehaviour
 
         mapUI.SetActive(true);
 
+        // Refresh dynamic map labels when opening so they use the current locale.
+        UpdateMap();
+
         StartCoroutine(HideTooltipNextFrame());
     }
 
