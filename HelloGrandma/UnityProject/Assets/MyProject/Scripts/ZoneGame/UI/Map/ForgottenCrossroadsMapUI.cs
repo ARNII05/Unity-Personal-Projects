@@ -4,6 +4,8 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class ForgottenCrossroadsMapUI : MonoBehaviour
 {
@@ -59,6 +61,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         zoneZellPrefab = Resources.Load<GameObject>("Prefabs/Objects/ZoneZell");
 
         crossroadsMap.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
     private void Update()
@@ -72,9 +75,9 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
         tpCd.text = (IsInSameZone, remaining > 0) switch
         {
-            (true, _) => "Teletransporte no disponible",
-            (false, true) => $"Cooldown: {Mathf.CeilToInt(remaining)}s",
-            _ => "Teletransporte disponible"
+            (true, _) => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Map.TeleportUnavailable),
+            (false, true) => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Map.TeleportCooldown, Mathf.CeilToInt(remaining)),
+            _ => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Map.TeleportAvailable)
         };
 
         tpCd.color = (IsInSameZone, remaining > 0) switch
@@ -101,6 +104,8 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     public void Init(Player player)
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+
         if (subscribedMapManager != null)
             subscribedMapManager.OnChestOpened -= UpdateZoneInfo;
 
@@ -152,7 +157,7 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         if (zonePos != position)
             return;
 
-        chestState.text = $"Cofre abierto";
+        chestState.text = GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Map.ChestOpen);
     }
 
     public void TpToZone()
@@ -194,8 +199,10 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
         zoneDesc.text = ZoneVault.GetZoneDescription(ZoneVault.GetZoneType(zone));
         chestState.text = zone.chestExists switch
         {
-            false => "No hay cofre en esta zona",
-            _ => $"Cofre {(zone.chestOpened ? "abierto" : "sin abrir")}"
+            false => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Map.NoChest),
+            _ => GameLocalization.Get(LocalizationKeys.UITable, zone.chestOpened
+                ? LocalizationKeys.Map.ChestOpen
+                : LocalizationKeys.Map.ChestUnopened)
         };
     }
 
@@ -334,6 +341,12 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
                 sameCurseSide
             );
         }
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (crossroadsMap != null && crossroadsMap.activeSelf && selectedZone != null)
+            SetZoneInfo(true, selectedZone.name);
     }
 
     private void OnDestroy()
