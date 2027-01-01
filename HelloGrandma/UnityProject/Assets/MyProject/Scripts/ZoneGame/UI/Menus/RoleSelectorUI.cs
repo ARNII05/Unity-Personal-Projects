@@ -92,9 +92,7 @@ public class RoleSelectorUI : MonoBehaviour
             copyCodeBtn.SetActive(NetworkManager.Singleton.IsServer);
 
             if (NetworkManager.Singleton.IsServer)
-            {
-                relayCodeText.text = $"Código: {RelayManager.CurrentJoinCode}";
-            }
+                RefreshRelayCode();
 
             roleSelectorInitialized = true;
         }
@@ -324,9 +322,23 @@ public class RoleSelectorUI : MonoBehaviour
         player.DeselectRoleServerRpc(PlayerRole.Builder);
     }
 
+    private void RefreshRelayCode()
+    {
+        if (relayCodeText == null ||
+            NetworkManager.Singleton == null ||
+            !NetworkManager.Singleton.IsServer)
+            return;
+
+        relayCodeText.text = GameLocalization.Get(
+            LocalizationKeys.UITable,
+            LocalizationKeys.Role.JoinCode,
+            RelayManager.CurrentJoinCode);
+    }
+
     private void OnLocaleChanged(Locale locale)
     {
         RefreshPlayers();
+        RefreshRelayCode();
     }
 
     private void OnDestroy()
