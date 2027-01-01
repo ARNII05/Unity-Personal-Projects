@@ -40,6 +40,8 @@ public static class LocalizationKeys
         public const string JoinServicesNotReady = "join.services_not_ready";
         public const string JoinCodeRequired = "join.code_required";
         public const string JoinNotFound = "join.not_found";
+        public const string HostLeft = "network.host_left";
+        public const string PlayerLeft = "network.player_left";
         public const string JoinConnectFailed = "join.connect_failed";
         public const string OptionsTitle = "options.title";
         public const string OptionsAudio = "options.audio";
