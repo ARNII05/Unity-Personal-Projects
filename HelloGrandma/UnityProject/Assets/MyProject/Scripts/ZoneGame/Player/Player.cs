@@ -1468,7 +1468,12 @@ public class Player : NetworkBehaviour
         if (!IsOwner)
             return;
 
-        string playerName = PlayerPrefs.GetString("PlayerName", "Esperando jugador...");
+        string fallbackName = GameLocalization.Get(
+            LocalizationKeys.UITable,
+            OwnerClientId == NetworkManager.ServerClientId
+                ? LocalizationKeys.Role.PlayerOne
+                : LocalizationKeys.Role.PlayerTwo);
+        string playerName = PlayerPrefs.GetString("PlayerName", fallbackName);
 
         name = playerName;
         SyncPlayerNameRpc(playerName);
