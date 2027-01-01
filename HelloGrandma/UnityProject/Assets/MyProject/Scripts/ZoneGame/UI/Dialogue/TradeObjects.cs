@@ -20,7 +20,7 @@ public class TradeObjects : MonoBehaviour
 
     private GameObject comercialBox,
         comercialBoxItemsGrid, buyBox, gridUI, buyBoxItemsGrid;
-    private TextMeshProUGUI playerCoinsText, adviceText, shopText;
+    private TextMeshProUGUI playerCoinsText, adviceText, shopText, exitHintText;
 
     private Button tradeButton;
 
@@ -40,6 +40,7 @@ public class TradeObjects : MonoBehaviour
         tradeUI = transform.Find("TradeUI").gameObject;
 
         shopText = tradeUI.transform.Find("TextPanel").GetComponentInChildren<TextMeshProUGUI>();
+        exitHintText = tradeUI.transform.Find("Text (TMP)").GetComponent<TextMeshProUGUI>();
         playerCoinsText = tradeUI.transform.Find("PlayerCoins").GetComponentInChildren<TextMeshProUGUI>();
         comercialBox = tradeUI.transform.Find("ComercialBox").gameObject;
         comercialBoxItemsGrid = comercialBox.transform.Find("ItemsGrid").gameObject;
@@ -117,6 +118,10 @@ public class TradeObjects : MonoBehaviour
                 tradeMode == TradeMode.Buy
                     ? LocalizationKeys.Shops.BuyButton
                     : LocalizationKeys.Shops.SellButton);
+
+        exitHintText.text = GameLocalization.Get(
+            LocalizationKeys.UITable,
+            LocalizationKeys.Dialogue.ExitHint);
     }
 
     private void OnLocaleChanged(Locale locale)
