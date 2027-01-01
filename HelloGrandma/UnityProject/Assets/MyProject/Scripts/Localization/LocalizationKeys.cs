@@ -167,6 +167,26 @@ public static class LocalizationKeys
         public const string ExitHint = "dialogue.exit_hint";
     }
 
+    public static class Map
+    {
+        public const string EnemyWolf = "map.enemy_wolf";
+        public const string EnemyFragment = "map.enemy_fragment";
+        public const string NoFragments = "map.no_fragments";
+        public const string TeleportUnavailable = "map.teleport_unavailable";
+        public const string TeleportCooldown = "map.teleport_cooldown";
+        public const string TeleportAvailable = "map.teleport_available";
+        public const string ChestOpen = "map.chest_open";
+        public const string NoChest = "map.no_chest";
+        public const string ChestUnopened = "map.chest_unopened";
+    }
+
+    public static class Interaction
+    {
+        public const string TalkToGrandma = "interaction.talk_grandma";
+        public const string OpenMap = "interaction.open_map";
+        public const string UnlockPath = "interaction.unlock_path";
+    }
+
     public static class Inventory
     {
         public const string CraftingTitle = "crafting.title";
