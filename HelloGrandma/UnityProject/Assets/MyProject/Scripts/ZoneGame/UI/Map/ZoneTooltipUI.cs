@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class ZoneTooltipUI : MonoBehaviour
 {
@@ -32,6 +34,7 @@ public class ZoneTooltipUI : MonoBehaviour
         chestImg = toolTipUI.transform.Find("ChestImg").GetComponent<Image>();
 
         toolTipUI.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
     public void Init(Player player)
@@ -118,11 +121,25 @@ public class ZoneTooltipUI : MonoBehaviour
 
         UpdateTooltipPosition(slotRect);
 
-        zoneName.text = ZoneVault.GetZoneName(zone);
-        zoneType.text = ZoneVault.GetZoneType(ZoneVault.GetZoneType(zone));
-        zoneDesc.text = ZoneVault.GetZoneDescription(ZoneVault.GetZoneType(zone));
-
+        RefreshZoneText();
         UpdateChestIcon();
+    }
+
+    private void RefreshZoneText()
+    {
+        if (currentZone == null)
+            return;
+
+        ZoneType zoneTypeValue = ZoneVault.GetZoneType(currentZone);
+        zoneName.text = ZoneVault.GetZoneName(currentZone);
+        zoneType.text = ZoneVault.GetZoneType(zoneTypeValue);
+        zoneDesc.text = ZoneVault.GetZoneDescription(zoneTypeValue);
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (toolTipUI != null && toolTipUI.activeSelf && currentZone != null)
+            RefreshZoneText();
     }
 
     private void UpdateChestIcon()
@@ -140,6 +157,8 @@ public class ZoneTooltipUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+
         if (player != null)
         {
             player.OnChestInventoryChanged -= UpdateChestIcon;
