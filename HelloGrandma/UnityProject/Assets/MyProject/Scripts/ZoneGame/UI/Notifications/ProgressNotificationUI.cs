@@ -203,12 +203,14 @@ public class ProgressNotificationUI : NetworkBehaviour
             notiText.text = GetProgressNotificationText(currentNotification.Value);
     }
 
-    private void OnDestroy()
+    public override void OnDestroy()
     {
         LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
 
         if (Instance == this)
             Instance = null;
+
+        base.OnDestroy();
     }
 
     private enum ProgressNotification
