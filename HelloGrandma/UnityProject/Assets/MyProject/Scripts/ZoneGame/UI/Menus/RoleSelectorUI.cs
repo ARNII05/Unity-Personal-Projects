@@ -5,6 +5,8 @@ using TMPro;
 using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.UI;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class RoleSelectorUI : MonoBehaviour
 {
@@ -37,6 +39,7 @@ public class RoleSelectorUI : MonoBehaviour
         }
 
         Instance = this;
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
 
         roleLobbyUI = transform.Find("RoleLobbyUI").gameObject;
         background = roleLobbyUI.transform.Find("Background").gameObject;
@@ -90,7 +93,7 @@ public class RoleSelectorUI : MonoBehaviour
 
             if (NetworkManager.Singleton.IsServer)
             {
-                relayCodeText.text = $"Código: {RelayManager.CurrentJoinCode}";
+                relayCodeText.text = $"CÃ³digo: {RelayManager.CurrentJoinCode}";
             }
 
             roleSelectorInitialized = true;
@@ -206,7 +209,7 @@ public class RoleSelectorUI : MonoBehaviour
             .Find("RolName")
             .GetComponent<TextMeshProUGUI>();
 
-        roleNameText.text = "Sin escoger";
+        roleNameText.text = GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Role.None);
     }
 
     private void OnRoleChanged(PlayerRole previousValue, PlayerRole newValue)
@@ -266,8 +269,12 @@ public class RoleSelectorUI : MonoBehaviour
             roleName.GetComponent<TextMeshProUGUI>();
 
         playerRolNameText.text = isSelectionType
-            ? (playerRole == PlayerRole.Builder ? "Constructor" : "Jardinero")
-            : "Sin escoger";
+            ? GameLocalization.Get(
+                LocalizationKeys.UITable,
+                playerRole == PlayerRole.Builder
+                    ? LocalizationKeys.Role.Builder
+                    : LocalizationKeys.Role.Gardener)
+            : GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Role.None);
     }
 
     public void UpdatePlayerBoxes()
@@ -283,7 +290,7 @@ public class RoleSelectorUI : MonoBehaviour
         Player player2 = player1 != null ? playerManager.ClientPlayer : null;
 
         player1NameText.text = player1 != null ? player1.name : "Esperando jugador...";
-        player2NameText.text = player2 != null ? player2.name : "Esperando jugador...";
+        player2NameText.text = player2 != null ? player2.name : GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Role.WaitingPlayer);
     }
 
     public void StartGame()
@@ -317,8 +324,15 @@ public class RoleSelectorUI : MonoBehaviour
         player.DeselectRoleServerRpc(PlayerRole.Builder);
     }
 
+    private void OnLocaleChanged(Locale locale)
+    {
+        RefreshPlayers();
+    }
+
     private void OnDestroy()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+
         if (player != null)
             player.Role.OnValueChanged -= OnRoleChanged;
 
