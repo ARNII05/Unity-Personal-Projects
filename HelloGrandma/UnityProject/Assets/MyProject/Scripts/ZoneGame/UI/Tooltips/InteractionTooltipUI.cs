@@ -1,5 +1,7 @@
 using UnityEngine;
 using TMPro;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class InteractionTooltipUI : MonoBehaviour
 {
@@ -28,6 +30,7 @@ public class InteractionTooltipUI : MonoBehaviour
         interactionText.text = string.Empty;
 
         tooltipUI.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
     public void Init(Player player)
@@ -71,8 +74,15 @@ public class InteractionTooltipUI : MonoBehaviour
         UpdateVisibility(player.LocalState);
     }
 
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (hasInteraction && player != null && player.NearbyObjects != null)
+            player.NearbyObjects.UpdateInteractionTooltip();
+    }
+
     private void OnDestroy()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         if (Instance == this)
             Instance = null;
     }
