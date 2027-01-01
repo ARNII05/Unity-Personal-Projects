@@ -289,7 +289,7 @@ public class RoleSelectorUI : MonoBehaviour
         Player player1 = playerManager?.ServerPlayer;
         Player player2 = player1 != null ? playerManager.ClientPlayer : null;
 
-        player1NameText.text = player1 != null ? player1.name : "Esperando jugador...";
+        player1NameText.text = player1 != null ? player1.name : GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Role.WaitingPlayer);
         player2NameText.text = player2 != null ? player2.name : GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Role.WaitingPlayer);
     }
 
