@@ -1,6 +1,8 @@
 using TMPro;
 using UnityEngine;
 using UnityEngine.Video;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class BestiaryUI : MonoBehaviour
 {
@@ -34,6 +36,8 @@ public class BestiaryUI : MonoBehaviour
 
     private void Start()
     {
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
+
         wolf = EnemyManager.Instance.Wolf;
         owl = EnemyManager.Instance.Owl;
 
@@ -114,6 +118,12 @@ public class BestiaryUI : MonoBehaviour
             playerWithBestiary.GetPurificationsFragmentsRpc();
     }
 
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (playerWithBestiary != null)
+            UpdateBestiary();
+    }
+
     private void OnNetworkVariableChanged<T>(T oldValue, T newValue)
     {
         UpdateBestiary();
@@ -181,10 +191,10 @@ public class BestiaryUI : MonoBehaviour
 
         enemyStatusText.text = owl.State.Value switch
         {
-            OwlState.Resting => "Descansando",
-            OwlState.WaitingForPurification => "Esperando la purificación",
-            OwlState.Cursing => "Maldiciendo",
-            _ => "Desconocido"
+            OwlState.Resting => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.OwlResting),
+            OwlState.WaitingForPurification => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.OwlWaiting),
+            OwlState.Cursing => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.OwlCursing),
+            _ => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.OwlUnknown)
         };
 
         enemyStatusText.color = isCurseActive || isCursing
@@ -217,10 +227,10 @@ public class BestiaryUI : MonoBehaviour
     {
         enemyStatusText.text = wolf.wolfState.Value switch
         {
-            WolfState.MovingRandom => "Merodeando",
-            WolfState.MovingToPlayer => "Persiguiendo a un jugador",
-            WolfState.MovingToDen => "Regresando a la cueva",
-            _ => "Desconocido"
+            WolfState.MovingRandom => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfRoaming),
+            WolfState.MovingToPlayer => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfChasing),
+            WolfState.MovingToDen => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfReturning),
+            _ => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfUnknown)
         };
 
         enemyStatusText.color = wolf.wolfState.Value switch
@@ -240,10 +250,10 @@ public class BestiaryUI : MonoBehaviour
 
         infoText.text = distance switch
         {
-            <= 1 => "Al acecho",
-            <= 3 => "Cerca",
-            <= 5 => "Lobo detectado",
-            _ => "Sin rastro"
+            <= 1 => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfStalking),
+            <= 3 => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfNear),
+            <= 5 => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfDetected),
+            _ => GameLocalization.Get(LocalizationKeys.UITable, LocalizationKeys.Bestiary.WolfNoTrace)
         };
 
         infoText.color = distance switch
@@ -303,6 +313,7 @@ public class BestiaryUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
         UnsubscribeEvents();
     }
 }
