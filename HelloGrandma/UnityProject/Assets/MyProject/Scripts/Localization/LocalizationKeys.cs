@@ -134,6 +134,8 @@ public static class LocalizationKeys
         public const string Gardener = "role.gardener";
         public const string None = "role.none";
         public const string WaitingPlayer = "role.waiting_player";
+        public const string PlayerOne = "role.player_one";
+        public const string PlayerTwo = "role.player_two";
         public const string SelectionMessage = "role.selection_message";
         public const string BuilderDescription = "role.builder_description";
         public const string GardenerDescription = "role.gardener_description";
