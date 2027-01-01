@@ -90,18 +90,11 @@ public class PlayerManager : MonoBehaviour
         else
             ClientPlayer = player;
 
-        string fallbackName = GameLocalization.Get(
-            LocalizationKeys.UITable,
-            player.OwnerClientId == NetworkManager.ServerClientId
-                ? LocalizationKeys.Role.PlayerOne
-                : LocalizationKeys.Role.PlayerTwo);
-        string waitingName = GameLocalization.Get(
-            LocalizationKeys.UITable,
-            LocalizationKeys.Role.WaitingPlayer);
-
+        // Player names are synchronized only when custom names exist.
+        // Empty names are rendered with the local client's translated fallback.
         player.name = player.IsOwner
-            ? PlayerPrefs.GetString("PlayerName", fallbackName)
-            : waitingName;
+            ? PlayerPrefs.GetString("PlayerName", string.Empty)
+            : string.Empty;
 
         if (RoleSelectorUI.Instance != null)
             RoleSelectorUI.Instance.RefreshPlayers();
