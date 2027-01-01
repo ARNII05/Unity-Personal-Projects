@@ -104,8 +104,6 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     public void Init(Player player)
     {
-        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
-
         if (subscribedMapManager != null)
             subscribedMapManager.OnChestOpened -= UpdateZoneInfo;
 
@@ -351,6 +349,8 @@ public class ForgottenCrossroadsMapUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+
         if (subscribedMapManager != null)
             subscribedMapManager.OnChestOpened -= UpdateZoneInfo;
 
