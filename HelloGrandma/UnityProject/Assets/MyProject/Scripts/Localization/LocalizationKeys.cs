@@ -166,6 +166,7 @@ public static class LocalizationKeys
         public const string InventoryFull = "swamp.inventory_full";
         public const string NothingStolen = "swamp.nothing_stolen";
         public const string StolenMessage = "swamp.stolen_message";
+        public const string RecoveredMessage = "swamp.recovered_message";
     }
 
     public static class Recovery
@@ -205,6 +206,7 @@ public static class LocalizationKeys
         public const string TeleportUnavailable = "map.teleport_unavailable";
         public const string TeleportCooldown = "map.teleport_cooldown";
         public const string TeleportAvailable = "map.teleport_available";
+        public const string TeleportButton = "map.teleport_button";
         public const string ChestOpen = "map.chest_open";
         public const string NoChest = "map.no_chest";
         public const string ChestUnopened = "map.chest_unopened";
