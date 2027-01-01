@@ -12,7 +12,6 @@ public class MissingLogsUI : MonoBehaviour
     private Player player;
 
     private int currentMissingLogs, currentPlayerLogs;
-    private InteractResult currentInteractResult;
 
     private void Awake()
     {
@@ -45,7 +44,6 @@ public class MissingLogsUI : MonoBehaviour
 
         currentMissingLogs = missingLogs;
         currentPlayerLogs = playerLogs;
-        currentInteractResult = interactResult;
 
         missingLogsUI.SetActive(true);
         notBridged.SetActive(false);
