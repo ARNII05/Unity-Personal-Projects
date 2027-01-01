@@ -75,7 +75,7 @@ public class SwampDialogue : MonoBehaviour
 
     private void OnLocaleChanged(Locale locale)
     {
-        if (swampDialogue.activeSelf &&
+        if (recoverItemBox.activeInHierarchy &&
             recoverSwampMsg.gameObject.activeSelf &&
             currentRecoveryState != RecoveryState.ItemRecovered)
         {
