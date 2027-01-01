@@ -3,6 +3,8 @@ using System.Collections.Generic;
 using TMPro;
 using Unity.Netcode;
 using UnityEngine;
+using UnityEngine.Localization;
+using UnityEngine.Localization.Settings;
 
 public class ProgressNotificationUI : NetworkBehaviour
 {
@@ -17,7 +19,8 @@ public class ProgressNotificationUI : NetworkBehaviour
 
     private TMP_Text notiText;
 
-    private readonly Queue<(string msg, float time)> notificationQueue = new();
+    private readonly Queue<(ProgressNotification notification, float time)> notificationQueue = new();
+    private ProgressNotification? currentNotification;
     private Coroutine notificationCoroutine;
     private Coroutine waitForOtherPlayerCoroutine;
 
@@ -36,6 +39,7 @@ public class ProgressNotificationUI : NetworkBehaviour
         notiText = progressionNotificationUI.transform.Find("NotiText").GetComponent<TMP_Text>();
 
         progressionNotificationUI.SetActive(false);
+        LocalizationSettings.SelectedLocaleChanged += OnLocaleChanged;
     }
 
     public void Init(Player player)
@@ -152,20 +156,23 @@ public class ProgressNotificationUI : NetworkBehaviour
 
     private void ShowProgressNotification(ProgressNotification progressNotification)
     {
-        string text = progressNotification switch
+        ShowNotificationMsg(progressNotification);
+    }
+
+    private string GetProgressNotificationText(ProgressNotification progressNotification)
+    {
+        return progressNotification switch
         {
             ProgressNotification.BouquetsReady => GameLocalization.Get(
                 LocalizationKeys.InventoryTable, LocalizationKeys.Inventory.BouquetsReady),
             _ => GameLocalization.Get(
                 LocalizationKeys.InventoryTable, LocalizationKeys.Inventory.BridgeReady)
         };
-
-        ShowNotificationMsg(text);
     }
 
-    private void ShowNotificationMsg(string msg, float time = 4f)
+    private void ShowNotificationMsg(ProgressNotification notification, float time = 4f)
     {
-        notificationQueue.Enqueue((msg, time));
+        notificationQueue.Enqueue((notification, time));
 
         notificationCoroutine ??= StartCoroutine(ProcessNotificationQueue());
     }
@@ -174,18 +181,34 @@ public class ProgressNotificationUI : NetworkBehaviour
     {
         while (notificationQueue.Count > 0)
         {
-            var (msg, time) = notificationQueue.Dequeue();
+            var (notification, time) = notificationQueue.Dequeue();
+            currentNotification = notification;
 
             progressionNotificationUI.SetActive(true);
-            notiText.text = msg;
+            notiText.text = GetProgressNotificationText(notification);
 
             yield return new WaitForSeconds(time);
 
             progressionNotificationUI.SetActive(false);
             notiText.text = string.Empty;
+            currentNotification = null;
         }
 
         notificationCoroutine = null;
+    }
+
+    private void OnLocaleChanged(Locale locale)
+    {
+        if (currentNotification.HasValue && progressionNotificationUI.activeSelf)
+            notiText.text = GetProgressNotificationText(currentNotification.Value);
+    }
+
+    private void OnDestroy()
+    {
+        LocalizationSettings.SelectedLocaleChanged -= OnLocaleChanged;
+
+        if (Instance == this)
+            Instance = null;
     }
 
     private enum ProgressNotification
