@@ -90,9 +90,18 @@ public class PlayerManager : MonoBehaviour
         else
             ClientPlayer = player;
 
+        string fallbackName = GameLocalization.Get(
+            LocalizationKeys.UITable,
+            player.OwnerClientId == NetworkManager.ServerClientId
+                ? LocalizationKeys.Role.PlayerOne
+                : LocalizationKeys.Role.PlayerTwo);
+        string waitingName = GameLocalization.Get(
+            LocalizationKeys.UITable,
+            LocalizationKeys.Role.WaitingPlayer);
+
         player.name = player.IsOwner
-            ? PlayerPrefs.GetString("PlayerName", player.OwnerClientId == NetworkManager.ServerClientId ? "Player 1" : "Player 2")
-            : "Esperando jugador...";
+            ? PlayerPrefs.GetString("PlayerName", fallbackName)
+            : waitingName;
 
         if (RoleSelectorUI.Instance != null)
             RoleSelectorUI.Instance.RefreshPlayers();
