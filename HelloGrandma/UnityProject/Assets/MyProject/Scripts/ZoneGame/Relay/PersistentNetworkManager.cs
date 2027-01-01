@@ -92,7 +92,8 @@ public class PersistentNetworkManager : MonoBehaviour
             {
                 Debug.Log("El cliente ha perdido la conexión con el host.");
 
-                ReturnToMainMenu("El host ha abandonado la partida");
+                ReturnToMainMenu(GameLocalization.Get(
+                    LocalizationKeys.UITable, LocalizationKeys.UI.HostLeft));
             }
 
             return;
@@ -102,7 +103,8 @@ public class PersistentNetworkManager : MonoBehaviour
         if (GameManager.Instance != null &&
             GameManager.Instance.IsGameStarted)
         {
-            ReturnToMainMenu("El otro jugador ha abandonado la partida");
+            ReturnToMainMenu(GameLocalization.Get(
+                LocalizationKeys.UITable, LocalizationKeys.UI.PlayerLeft));
             return;
         }
 
